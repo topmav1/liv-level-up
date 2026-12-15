@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shoresh Quest: Down by the Nile</title>
+<meta name="description" content="Learn and memorize the 9 shorashim from Shemot perek 2, pesukim 6 to 10: the story, memory tricks, games and a practice test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Noto+Serif+Hebrew:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#FBF7EF,#14110C);--paper:light-dark(#FFFFFF,#211C14);--ink:light-dark(#2A2216,#F4ECDD);--muted:light-dark(#6B604E,#BDB199);
+  --line:light-dark(#E7DCC6,#3A3226);--nile:#0E6E8C;--nile2:light-dark(#D7EEF4,#12323C);--sand:#E9B949;--reed:#3E8E41;
+  --pop:light-dark(#7A3FC4,#C39BFF);--root:light-dark(#C2410C,#FF9C66);--good:light-dark(#177A4B,#4FD08F);--bad:light-dark(#C0283D,#FF7086);
+  --chip:light-dark(#F1E8D6,#2E271C);
+  --f-d:"Fredoka","Trebuchet MS",system-ui,sans-serif;--f-b:"Nunito","Segoe UI",system-ui,sans-serif;--f-h:"Fredoka","Arial Hebrew",system-ui,sans-serif;--f-p:"Noto Serif Hebrew","Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-b);overflow-x:clip}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.he{font-family:var(--f-h);direction:rtl;unicode-bidi:isolate;font-weight:700}
+.ps{font-family:var(--f-p);direction:rtl;unicode-bidi:isolate}
+
+/* hero */
+.hero{background:linear-gradient(180deg,#0B4F66,#0E6E8C 70%,#1683A3);color:#fff;padding:20px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));position:relative;overflow:hidden}
+.hero .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:end;position:relative}
+.hero h1{font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.05}
+.hero h1 span{color:var(--sand)}
+.hero p{color:#D4EEF5;margin-top:8px;max-width:50ch}
+.hero .txt{padding-bottom:22px;display:grid;gap:12px}
+.purse{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.coin{display:inline-flex;align-items:center;gap:8px;background:var(--sand);color:#3A2A00;border-radius:999px;padding:4px 14px 4px 6px;font-weight:800;font-family:var(--f-d);font-size:1.1rem}
+.coin svg{width:24px;height:24px;display:block}
+.rank{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;font-weight:700}
+.art{display:flex;justify-content:center}
+.art svg{width:100%;max-width:280px;height:auto;display:block}
+.trail{max-width:1100px;margin:0 auto;padding:10px 0 16px;display:flex;align-items:center;gap:6px;overflow-x:auto;position:relative}
+.trail .leg{flex:1;min-width:12px;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
+.trail .leg.on{background:var(--sand)}
+.trail button{flex:none;border:0;border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:.92rem;display:flex;gap:6px;align-items:center;min-height:44px}
+.trail button .n{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-family:var(--f-d)}
+.trail button.done .n{background:var(--sand);color:#3A2A00}
+.trail button[aria-selected=true]{background:#fff;color:#0B4F66}
+@media(max-width:720px){.hero .in{grid-template-columns:1fr}.art{order:-1}.art svg{max-width:190px}.hero .txt{padding-bottom:0}}
+
+main{max-width:1100px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left));display:grid;gap:18px}
+.lead{display:grid;gap:6px}
+.lead .k{font:700 .85rem var(--f-d);letter-spacing:.08em;text-transform:uppercase;color:var(--nile)}
+@media(prefers-color-scheme:dark){.lead .k{color:#6FC6E0}}
+.lead h2{font-size:clamp(1.6rem,4vw,2.1rem)}
+.lead p{color:var(--muted);max-width:70ch}
+.box{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+.box h3{font-size:1.3rem}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:8px 16px;font-weight:800;min-height:44px}
+.btn.pri{background:var(--nile);border-color:var(--nile);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.chip{background:var(--chip);border-radius:8px;padding:2px 10px;font-weight:700;white-space:nowrap;display:inline-block}
+.msg{font-weight:700;min-height:1.6em}
+.msg.good{color:var(--good)}.msg.bad{color:var(--bad)}
+.next{justify-self:start}
+.tip{border-inline-start:5px solid var(--sand);background:var(--chip);border-radius:10px;padding:10px 14px}
+
+/* check questions */
+.q{display:grid;gap:10px}
+.q .opts{display:flex;gap:10px;flex-wrap:wrap}
+.opt{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 16px;min-height:48px;font-weight:700}
+.opt .he{font-size:1.5rem}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--paper))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+
+/* root display */
+.big{font-size:clamp(2.6rem,9vw,4rem);line-height:1.1;letter-spacing:.06em}
+.r{color:var(--root)}
+.fam{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.fam div{background:var(--chip);border-radius:12px;padding:10px;text-align:center}
+.fam .ps{font-size:1.9rem;display:block}
+
+/* story */
+.scene{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:640px){.scene{grid-template-columns:1fr}}
+.scene svg{width:100%;height:auto;border-radius:12px;display:block;max-width:240px}
+.pasuk{font-size:clamp(1.35rem,3.6vw,1.7rem);line-height:2.1;background:var(--chip);border-radius:12px;padding:10px 14px}
+.pasuk .n{font-family:var(--f-d);font-size:.9rem;color:var(--muted);margin-inline-start:6px}
+.w{border:0;background:color-mix(in srgb,var(--sand) 35%,transparent);border-radius:8px;padding:0 4px;font:inherit;border-bottom:3px solid var(--sand)}
+.w[aria-pressed=true]{background:var(--sand);color:#2A1E00}
+.pop{min-height:3.2em;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pop .he{font-size:2rem;color:var(--root)}
+
+/* memory cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.mcard{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px;display:grid;gap:6px;align-content:start}
+.mcard .top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.mcard .he{font-size:2.4rem;color:var(--root)}
+.mcard .emo{font-size:2.2rem}
+.mcard .en{font:700 1.4rem var(--f-d)}
+.mcard .say{color:var(--muted);font-size:.95rem}
+.mcard .hook{font-size:.98rem}
+.mcard .fam1{font-size:.95rem;color:var(--muted)}
+.mcard .fam1 .ps{font-size:1.2rem;color:var(--ink)}
+
+/* flashcards */
+.flip{perspective:900px;width:min(100%,360px);height:220px;margin:0 auto;border:0;background:none;padding:0}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.flip.on .in{transform:rotateY(180deg)}
+.flip .f,.flip .b{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;display:grid;place-items:center;align-content:center;gap:6px;border:3px solid var(--nile);background:var(--paper)}
+.flip .b{transform:rotateY(180deg);background:var(--nile2)}
+.flip .f .he{font-size:4.2rem;color:var(--root)}
+.flip .b .en{font:700 2.4rem var(--f-d)}
+.flip .hint{font-size:.85rem;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.flip .in{transition:none}}
+.pile{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.pile span{width:14px;height:14px;border-radius:50%;background:var(--line)}
+.pile span.ok{background:var(--good)}
+
+/* match */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.tile{min-height:64px;border:2px solid var(--line);background:var(--paper);border-radius:12px;font-weight:800;font-size:1.15rem;padding:6px}
+.tile .he{font-size:1.9rem}
+.tile.sel{border-color:var(--pop);background:color-mix(in srgb,var(--pop) 14%,var(--paper))}
+.tile.gone{visibility:hidden}
+.tile.oops{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* detective */
+.word{font-size:clamp(2.8rem,10vw,4.2rem);line-height:1.5;text-align:center}
+.word .r{border-bottom:4px solid var(--root)}
+.ghost{display:inline-block;border:2px dashed var(--root);color:var(--root);border-radius:8px;padding:0 8px;font-family:var(--f-h);font-weight:700;font-size:1.4rem}
+
+/* builder */
+.slots{display:flex;gap:10px;justify-content:center;direction:rtl}
+.slot{width:70px;height:80px;border:3px dashed var(--line);border-radius:14px;display:grid;place-items:center;font:700 2.6rem var(--f-h);color:var(--root)}
+.slot.full{border-style:solid;border-color:var(--root)}
+.bank{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;direction:rtl}
+.bank button{width:58px;height:58px;border:2px solid var(--ink);border-radius:12px;background:var(--paper);font:700 2rem var(--f-h)}
+.bank button:disabled{opacity:.25}
+
+/* test */
+.tq{display:grid;gap:10px;border-bottom:2px dashed var(--line);padding-bottom:14px}
+.tq:last-child{border-bottom:0}
+.tq .stem{font:700 1.25rem var(--f-d)}
+.tq .stem .he{font-size:1.8rem}
+.abcd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:520px}
+.abcd .opt{display:flex;gap:10px;align-items:center;justify-content:flex-start;text-align:start}
+.abcd .opt b{font-family:var(--f-d);width:28px;height:28px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;flex:none;font-size:.95rem}
+.result{text-align:center;display:grid;gap:8px;justify-items:center}
+.result .score{font:700 3rem var(--f-d);color:var(--nile)}
+.badge svg{width:140px;height:140px}
+</style>
+</head>
+<body>
+<nav style="background:#1d2b4f;padding:8px 14px"><a id="trail-home" href="../index.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 2px;color:#fff;font:700 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Liv Level Up</a></nav>
+<header class="hero">
+  <div class="in">
+    <div class="txt">
+      <h1>Shoresh Quest: <span>Down by the Nile</span></h1>
+      <p>Bat Paroh finds a baby in a basket. Learn the 9 shorashim from <span dir="rtl" lang="he">פרק ב׳ פסוקים ו׳–י׳</span>, lock them into your memory, then ace the test.</p>
+      <div class="purse">
+        <span class="coin" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#fff" stroke="#B07D00" stroke-width="1.5" stroke-linejoin="round"/></svg><span id="coins">0</span> stars</span>
+        <span class="rank" id="rank">Rank: Reed Gatherer</span>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 280 170">
+        <path d="M0 120c40-10 80 10 140 0s100-10 140 0v50H0z" fill="#0A5C76"/>
+        <path d="M0 132c40-8 80 8 140 0s100-8 140 0" stroke="#7FD1E8" stroke-width="3" fill="none" opacity=".6"/>
+        <g stroke="#3E8E41" stroke-width="4" stroke-linecap="round"><path d="M22 130V60M34 130V48M46 130V70M238 130V52M250 130V40M262 130V66"/></g>
+        <g fill="#8B5A2B"><ellipse cx="22" cy="58" rx="5" ry="12"/><ellipse cx="34" cy="46" rx="5" ry="12"/><ellipse cx="46" cy="68" rx="5" ry="12"/><ellipse cx="238" cy="50" rx="5" ry="12"/><ellipse cx="250" cy="38" rx="5" ry="12"/><ellipse cx="262" cy="64" rx="5" ry="12"/></g>
+        <path d="M95 104h90l-10 24h-70z" fill="#C8963E" stroke="#6E4A14" stroke-width="3" stroke-linejoin="round"/>
+        <g stroke="#6E4A14" stroke-width="2"><path d="M100 112h80M104 120h72"/></g>
+        <circle cx="140" cy="96" r="13" fill="#F2C9A0"/><path d="M118 104c4-10 40-10 44 0" fill="#fff"/>
+        <circle cx="135" cy="95" r="1.8" fill="#2A2216"/><circle cx="145" cy="95" r="1.8" fill="#2A2216"/><path d="M136 101q4 3 8 0" stroke="#2A2216" stroke-width="1.6" fill="none"/>
+        <circle cx="210" cy="28" r="16" fill="#E9B949"/>
+      </svg>
+    </div>
+  </div>
+  <div class="trail" id="trail" role="tablist" aria-label="Missions"></div>
+</header>
+<main id="main"></main>
+
+<script>
+{
+/* ---------- the 9 shorashim (same spelling as Liv's sheet: כ and נ, no final letters) ---------- */
+const R = [
+  {h:"גדל", e:"grow", say:"ga-DAL", emo:"🌱", hook:"Think <b>gadol</b> (big)! When you <b>grow</b>, you get gadol.", fam:["גָּדוֹל","big"]},
+  {h:"הלכ", e:"go", say:"ha-LACH", emo:"🚶‍♀️", hook:"<b>Ha-LACH</b> down the <b>hall</b>! You already know it from <b>holech</b>, \"going.\"", fam:["הוֹלֵךְ","going"]},
+  {h:"חמל", e:"pity", say:"cha-MAL", emo:"🥺", hook:"Cha-MAL sounds like <b>camel</b>. Picture a kind camel who feels <b>pity</b> for a crying baby.", fam:["חֶמְלָה","pity, mercy"]},
+  {h:"ינק", e:"nurse", say:"ya-NAK", emo:"🍼", hook:"A baby is a <b>tinok</b>. Hear the <b>נק</b>? A tinok is a little one who <b>nurses</b>!", fam:["תִּינוֹק","baby"]},
+  {h:"לקח", e:"take", say:"la-KACH", emo:"✋", hook:"La-KACH sounds like \"<b>Look, I catch!</b>\" When you catch something, you <b>take</b> it.", fam:["לוֹקֵחַ","taking"]},
+  {h:"נתנ", e:"give", say:"na-TAN", emo:"🎁", hook:"A gift is a <b>matanah</b>. Natan <b>gives</b> a matanah. (Yo-natan means \"Hashem gave.\")", fam:["מַתָּנָה","gift"]},
+  {h:"פתח", e:"open", say:"pa-TACH", emo:"🚪", hook:"A <b>petach</b> is a doorway, the <b>opening</b> you walk through. Say \"patach\" and your mouth opens wide: aah!", fam:["פֶּתַח","doorway"]},
+  {h:"קרא", e:"call", say:"ka-RA", emo:"📣", hook:"\"Ka-RA! Ka-RA!\" A crow <b>calls</b> out. In <b>Kriat Shema</b> we call out the Shema.", fam:["קְרִיאַת שְׁמַע","calling out Shema"]},
+  {h:"ראה", e:"see", say:"ra-AH", emo:"👀", hook:"\"Ra-AH! I <b>see</b> it!\" A <b>mar'ah</b> is a mirror, where you see yourself.", fam:["מַרְאָה","mirror"]}
+];
+const byH = Object.fromEntries(R.map(r => [r.h, r]));
+
+/* words from the pesukim: [] marks root letters; hide = root letter that disappeared */
+const WORDS = [
+  {w:"וַתִּ[פְ][תַּ][ח]", r:"פתח", m:"and she opened", p:6},
+  {w:"וַתִּ[רְ][אֵ]הוּ", r:"ראה", m:"and she saw him", p:6, hide:"ה", why:"The ה at the end of ראה slipped away, and הוּ (him) took its place."},
+  {w:"וַתַּ[חְ][מֹ][ל]", r:"חמל", m:"and she had pity", p:6},
+  {w:"הַאֵ[לֵ][ךְ]", r:"הלכ", m:"shall I go?", p:7, hide:"ה", why:"The first ה of הלכ hides. The הַ at the start means \"shall?\""},
+  {w:"וְ[קָ][רָ][א]תִי", r:"קרא", m:"and I will call", p:7},
+  {w:"מֵ[י][נֶ][קֶ]ת", r:"ינק", m:"a nurse (a woman who nurses)", p:7},
+  {w:"וְתֵ[י][נִ][ק]", r:"ינק", m:"and she will nurse", p:7},
+  {w:"[לֵ][כִ]י", r:"הלכ", m:"go!", p:8, hide:"ה", why:"The ה of הלכ hides again! Only ל and כ show."},
+  {w:"וַתֵּ[לֶ][ךְ]", r:"הלכ", m:"and she went", p:8, hide:"ה", why:"Same trick: the ה of הלכ hides."},
+  {w:"וַתִּ[קְ][רָ][א]", r:"קרא", m:"and she called", p:8},
+  {w:"וְהֵ[י][נִ][קִ]הוּ", r:"ינק", m:"and nurse him", p:9},
+  {w:"אֶ[תֵּ][ן]", r:"נתנ", m:"I will give", p:9, hide:"נ", why:"The first נ of נתנ hides. You can see it as the dot (dagesh) in the תּ!"},
+  {w:"וַתִּ[קַּ][ח]", r:"לקח", m:"and she took", p:9, hide:"ל", why:"The ל of לקח hides. The dot (dagesh) in the קּ is where it went."},
+  {w:"וַיִּ[גְ][דַּ][ל]", r:"גדל", m:"and he grew", p:10}
+];
+
+/* the 3 story scenes */
+const SCENES = [
+  {title:"Scene 1: A cry from the basket", pk:[
+    {n:"ו׳", t:"<w r=פתח>וַתִּפְתַּח</w> <w r=ראה>וַתִּרְאֵהוּ</w> אֶת־הַיֶּלֶד וְהִנֵּה־נַעַר בֹּכֶה <w r=חמל>וַתַּחְמֹל</w> עָלָיו וַתֹּאמֶר מִיַּלְדֵי הָעִבְרִים זֶה׃"}],
+    en:"Bat Paroh <b>opened</b> the basket and <b>saw</b> the baby. He was crying! She felt <b>pity</b> for him and said, \"This is one of the Hebrew children.\"",
+    art:"open", q:{s:"Bat Paroh felt sorry for the crying baby. Which shoresh means pity?", o:["חמל","פתח","ראה"], a:"חמל"}},
+  {title:"Scene 2: Miriam's quick idea", pk:[
+    {n:"ז׳", t:"וַתֹּאמֶר אֲחֹתוֹ אֶל־בַּת־פַּרְעֹה <w r=הלכ>הַאֵלֵךְ</w> <w r=קרא>וְקָרָאתִי</w> לָךְ אִשָּׁה <w r=ינק>מֵינֶקֶת</w> מִן הָעִבְרִיֹּת <w r=ינק>וְתֵינִק</w> לָךְ אֶת־הַיָּלֶד׃"},
+    {n:"ח׳", t:"וַתֹּאמֶר־לָהּ בַּת־פַּרְעֹה <w r=הלכ>לֵכִי</w> <w r=הלכ>וַתֵּלֶךְ</w> הָעַלְמָה <w r=קרא>וַתִּקְרָא</w> אֶת־אֵם הַיָּלֶד׃"}],
+    en:"His sister Miriam asked, \"Shall I <b>go</b> and <b>call</b> a Hebrew woman to <b>nurse</b> the baby for you?\" Bat Paroh said, \"<b>Go!</b>\" So the girl <b>went</b> and <b>called</b>... the baby's own mother!",
+    art:"run", q:{s:"Miriam went to call the baby's mother. Which shoresh means call?", o:["הלכ","קרא","ינק"], a:"קרא"}},
+  {title:"Scene 3: A name from the water", pk:[
+    {n:"ט׳", t:"וַתֹּאמֶר לָהּ בַּת־פַּרְעֹה הֵילִיכִי אֶת־הַיֶּלֶד הַזֶּה <w r=ינק>וְהֵינִקִהוּ</w> לִי וַאֲנִי <w r=נתנ>אֶתֵּן</w> אֶת־שְׂכָרֵךְ <w r=לקח>וַתִּקַּח</w> הָאִשָּׁה הַיֶּלֶד <w r=ינק>וַתְּנִיקֵהוּ</w>׃"},
+    {n:"י׳", t:"<w r=גדל>וַיִּגְדַּל</w> הַיֶּלֶד וַתְּבִאֵהוּ לְבַת־פַּרְעֹה וַיְהִי־לָהּ לְבֵן <w r=קרא>וַתִּקְרָא</w> שְׁמוֹ מֹשֶׁה וַתֹּאמֶר כִּי מִן־הַמַּיִם מְשִׁיתִהוּ׃"}],
+    en:"Bat Paroh said, \"Take this child and <b>nurse</b> him for me, and I will <b>give</b> you your pay.\" So the woman <b>took</b> the baby and nursed him. The boy <b>grew</b>, and Bat Paroh <b>called</b> him Moshe, \"because I pulled him from the water.\"",
+    art:"grow", q:{s:"Yocheved took the baby home. Which shoresh means take?", o:["נתנ","לקח","גדל"], a:"לקח"}}
+];
+
+/* the test: first 4 use the distractors from Liv's sheet */
+const SHEET = {"grow":["שבע","שחט","חרה"],"go":["נהג","לחצ","אכל"],"pity":["ברכ","נוף","שומ"],"nurse":["ישע","שרצ","נהג"]};
+const EXTRA = ["שמר","ירד","עשה","אמר","ילד","בכה","שלח","ישב","כתב","שמע","עבר","בנה","אהב","רחצ"];
+
+/* ---------- state ---------- */
+const KEY = "shoresh-quest-1";
+const S = {coins:0, done:{}, best:null, test:null, know:{}};
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const $ = (s, el = document) => el.querySelector(s);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = (a, n, not = []) => shuffle(a.filter(x => !not.includes(x))).slice(0, n);
+const he = s => `<span class="he">${s}</span>`;
+const RANKS = [[0,"Reed Gatherer"],[25,"Basket Weaver"],[60,"River Scout"],[110,"Shoresh Spotter"],[170,"Root Expert"],[240,"Shoresh Master"]];
+function addCoins(n) { S.coins += n; save(); paintPurse(); }
+function paintPurse() {
+  $("#coins").textContent = S.coins;
+  $("#rank").textContent = "Rank: " + RANKS.filter(r => S.coins >= r[0]).pop()[1];
+}
+
+/* a check question; first-try right = 2 stars */
+function quiz(el, stem, opts, ans, onRight, isHe = true) {
+  el.innerHTML = `<div class="q"><p><b>${stem}</b></p><div class="opts"></div><p class="msg" aria-live="polite"></p></div>`;
+  const box = $(".opts", el), msg = $(".msg", el); let tries = 0, over = false;
+  shuffle(opts).forEach(o => {
+    const b = document.createElement("button"); b.className = "opt"; b.innerHTML = isHe === "ps" ? `<span class="ps" style="font-size:1.5rem">${o}</span>` : isHe ? he(o) : o;
+    b.onclick = () => {
+      if (over) return; tries++;
+      if (o === ans) { over = true; b.classList.add("right"); msg.className = "msg good"; msg.textContent = tries === 1 ? "Yes! +2 stars" : "You got it! +1 star"; addCoins(tries === 1 ? 2 : 1); onRight && onRight(); }
+      else { b.classList.add("wrong"); b.disabled = true; msg.className = "msg bad"; msg.textContent = "Not that one. Try again!"; }
+    };
+    box.append(b);
+  });
+}
+
+/* ---------- missions ---------- */
+const M = [
+  {name:"What's a shoresh?", render: m1},
+  {name:"The story", render: m2},
+  {name:"Memory tricks", render: m3},
+  {name:"Flip cards", render: m4},
+  {name:"Match race", render: m5},
+  {name:"Root detective", render: m6},
+  {name:"Letter builder", render: m7},
+  {name:"Big test", render: m8}
+];
+let cur = Math.min(S.cur || 0, M.length - 1);
+const main = $("#main"), trail = $("#trail");
+function paintTrail() {
+  trail.innerHTML = "";
+  M.forEach((m, i) => {
+    if (i) { const l = document.createElement("span"); l.className = "leg" + (S.done[i - 1] ? " on" : ""); trail.append(l); }
+    const b = document.createElement("button");
+    b.setAttribute("role","tab"); b.setAttribute("aria-selected", i === cur); b.className = S.done[i] ? "done" : "";
+    b.innerHTML = `<span class="n">${S.done[i] ? "✓" : i + 1}</span>${m.name}`;
+    b.onclick = () => go(i); trail.append(b);
+  });
+  const a = trail.querySelector("[aria-selected=true]"); if (a) trail.scrollLeft = a.offsetLeft - 16;
+}
+function go(i) {
+  cur = i; S.cur = i; save(); paintTrail();
+  main.innerHTML = ""; M[i].render(main);
+  window.scrollTo({top: Math.max(0, trail.getBoundingClientRect().top + scrollY - 8), behavior: "smooth"});
+}
+function finish(i, el, label) {
+  const b = document.createElement("button"); b.className = "btn pri next";
+  b.textContent = i < M.length - 1 ? (label || `Next: ${M[i + 1].name} →`) : "Back to the start";
+  b.onclick = () => { if (!S.done[i]) { S.done[i] = true; addCoins(5); } go(i < M.length - 1 ? i + 1 : 0); };
+  el.append(b);
+}
+const lead = (k, t, p) => `<div class="lead"><span class="k">${k}</span><h2>${t}</h2><p>${p}</p></div>`;
+
+/* 1: what's a shoresh */
+function m1(el) {
+  el.innerHTML = lead("Mission 1", "What's a shoresh?", "Shoresh (שֹׁרֶשׁ) means <b>root</b>. Like a tree, lots of Hebrew words grow out of the same root.") + `
+  <div class="box"><h3>One root, a whole family of words</h3>
+    <p>Most shorashim have <b>3 letters</b>. Look at the root <span class="he r" style="font-size:1.4rem">כתב</span> (write). It's hiding inside all of these:</p>
+    <div class="fam">
+      <div><span class="ps"><span class="r">כּ</span>וֹ<span class="r">תֵ</span>ב</span>is writing</div>
+      <div><span class="ps">מִ<span class="r">כְ</span><span class="r">תָּ</span><span class="r">ב</span></span>a letter</div>
+      <div><span class="ps">וַיִּ<span class="r">כְ</span><span class="r">תֹּ</span><span class="r">ב</span></span>and he wrote</div>
+    </div>
+    <p>Find the 3 root letters and you know the word is about writing, even before you read the rest.</p>
+  </div>
+  <div class="box"><h3>Visitor letters</h3>
+    <p>Other letters <b>visit</b> the root at the start or end. They tell you <i>who</i> and <i>when</i>:</p>
+    <div class="fam">
+      <div><span class="ps">וַ</span>at the start = "and"</div>
+      <div><span class="ps">תִּ</span>at the start = "she" or "you"</div>
+      <div><span class="ps">הוּ</span>at the end = "him"</div>
+    </div>
+    <p>So in <span class="ps" style="font-size:1.4rem">וַתִּ<span class="r">פְתַּח</span></span> the visitors are וַתִּ, and the root is <span class="he r">פתח</span>.</p>
+    <p class="tip">On your sheet, shorashim are written without final letters: <b>ך becomes כ</b> and <b>ן becomes נ</b>. That's why it says <span class="he">הלכ</span> and <span class="he">נתנ</span>.</p>
+  </div>
+  <div class="box" id="c1"></div><div class="box" id="c2" hidden></div>`;
+  quiz($("#c1", el), "Which 3 letters are the shoresh in מִכְתָּב?", ["כתב","מכת","תבמ"], "כתב", () => { $("#c2", el).hidden = false; });
+  quiz($("#c2", el), "In וַתִּפְתַּח, which letters are just visitors?", ["וַתִּ","פְתַּח","תַּח"], "וַתִּ", () => finish(0, el), "ps");
+}
+
+/* 2: the story */
+const ART = {
+  open:`<svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200" height="140" fill="#BFE6F2"/><path d="M0 100c30-8 60 8 100 0s70-8 100 0v40H0z" fill="#0E6E8C"/><path d="M60 88h80l-8 20H68z" fill="#C8963E" stroke="#6E4A14" stroke-width="3"/><path d="M60 88l-14-24" stroke="#6E4A14" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="82" r="10" fill="#F2C9A0"/><path d="M96 86q4-3 8 0" stroke="#2A2216" stroke-width="1.5" fill="none"/><path d="M94 76l2 3M106 76l-2 3" stroke="#3B82F6" stroke-width="2"/><circle cx="160" cy="54" r="12" fill="#D9A877"/><path d="M146 52l14-14 14 14z" fill="#E9B949"/><path d="M148 66h24v30h-24z" fill="#fff" stroke="#E9B949" stroke-width="2"/><text x="20" y="34" font-size="26">💧</text></svg>`,
+  run:`<svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200" height="140" fill="#F7E7C4"/><path d="M0 110h200v30H0z" fill="#E1C48A"/><circle cx="60" cy="56" r="11" fill="#D9A877"/><path d="M50 50q10-14 22 0" fill="#5B3A1A"/><path d="M60 68l-4 26M60 74l-14 10M60 74l14-6M56 94l-10 16M56 94l10 14" stroke="#7A3FC4" stroke-width="5" stroke-linecap="round"/><path d="M84 70h20M80 80h16" stroke="#7A3FC4" stroke-width="3" stroke-linecap="round" opacity=".5"/><circle cx="150" cy="58" r="11" fill="#D9A877"/><path d="M138 70h24l6 40h-36z" fill="#3E8E41"/><text x="130" y="36" font-size="22">🏠</text></svg>`,
+  grow:`<svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200" height="140" fill="#FBEFD9"/><path d="M0 116h200v24H0z" fill="#E1C48A"/><circle cx="50" cy="96" r="9" fill="#F2C9A0"/><path d="M42 106h16v10H42z" fill="#fff"/><circle cx="140" cy="52" r="12" fill="#F2C9A0"/><path d="M128 66h24l4 50h-32z" fill="#fff" stroke="#E9B949" stroke-width="2"/><path d="M84 92l12 8-12 8" fill="none" stroke="#C2410C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="160" y="36" font-size="22">👑</text></svg>`
+};
+function m2(el) {
+  el.innerHTML = lead("Mission 2", "The story: Shemot perek 2, pesukim 6 to 10", "Read each scene. <b>Tap a yellow word</b> to see its shoresh. All 9 of your shorashim are hiding in these pesukim!");
+  let open = 0;
+  SCENES.forEach((s, i) => {
+    const box = document.createElement("div"); box.className = "box"; box.hidden = i > 0;
+    const pk = s.pk.map(p => `<p class="pasuk ps">${p.t.replace(/<w r=(\S+?)>(.*?)<\/w>/g, (m, r, w) => `<button class="w" data-r="${r}" aria-pressed="false">${w}</button>`)}<span class="n">(${p.n})</span></p>`).join("");
+    box.innerHTML = `<h3>${s.title}</h3><div class="scene">${ART[s.art]}<div style="display:grid;gap:10px">${pk}<div class="pop" aria-live="polite"><span style="color:var(--muted)">Tap a yellow word...</span></div><p>${s.en}</p></div></div><div class="cq"></div>`;
+    box.querySelectorAll(".w").forEach(b => b.onclick = () => {
+      box.querySelectorAll(".w").forEach(x => x.setAttribute("aria-pressed", x === b));
+      const r = byH[b.dataset.r];
+      $(".pop", box).innerHTML = `<span class="ps" style="font-size:1.6rem">${b.textContent}</span> <span>comes from</span> <span class="he">${r.h}</span> <span class="chip">${r.emo} ${r.e}</span>`;
+    });
+    quiz($(".cq", box), s.q.s, s.q.o, s.q.a, () => {
+      if (i < SCENES.length - 1) { el.children[i + 2].hidden = false; el.children[i + 2].scrollIntoView({behavior:"smooth", block:"start"}); }
+      else finish(1, el);
+    });
+    el.append(box);
+  });
+}
+
+/* 3: memory tricks */
+function m3(el) {
+  el.innerHTML = lead("Mission 3", "Memory tricks", "Each shoresh gets a picture and a silly trick. Say each one out loud. Silly tricks stick best!") +
+    `<div class="cards">${R.map(r => `<div class="mcard"><div class="top"><span class="he">${r.h}</span><span class="emo" aria-hidden="true">${r.emo}</span></div><span class="en">${r.e}</span><span class="say">say it: ${r.say}</span><p class="hook">${r.hook}</p><p class="fam1">Family word: <span class="ps">${r.fam[0]}</span> = ${r.fam[1]}</p></div>`).join("")}</div>
+    <div class="box"><h3>Quick check</h3><div id="mq"></div></div>`;
+  const qs = shuffle(R).slice(0, 4); let k = 0;
+  const ask = () => {
+    const r = qs[k];
+    quiz($("#mq", el), `${r.emo} Which shoresh means <u>${r.e}</u>? (${k + 1} of 4)`, [r.h, ...pick(R.map(x => x.h), 2, [r.h])], r.h, () => {
+      k++; setTimeout(() => k < qs.length ? ask() : finish(2, $(".box:last-child", el)), 700);
+    });
+  };
+  ask();
+}
+
+/* 4: flip cards (keep going until every card is "I knew it") */
+function m4(el) {
+  el.innerHTML = lead("Mission 4", "Flip cards", "Look at the Hebrew, <b>say the English out loud</b>, then flip to check. Be honest! Cards you miss come back until you know them all.") +
+    `<div class="box" style="justify-items:center"><div class="row"><span class="chip" id="side">Hebrew → English</span><button class="btn" id="swap">Switch sides</button></div>
+     <button class="flip" id="card" aria-label="Flip card"><div class="in"><div class="f"></div><div class="b"></div></div></button>
+     <div class="row" id="judge" hidden><button class="btn" id="no">Not yet</button><button class="btn pri" id="yes">I knew it!</button></div>
+     <div class="pile" id="pile"></div><p class="msg" id="fm"></p></div>`;
+  let enFirst = false, deck = shuffle(R), known = new Set(), card = null;
+  const paint = () => {
+    $("#pile", el).innerHTML = R.map(r => `<span class="${known.has(r.h) ? "ok" : ""}"></span>`).join("");
+    if (!deck.length) { $("#card", el).hidden = true; $("#judge", el).hidden = true; $("#fm", el).className = "msg good"; $("#fm", el).textContent = "All 9 cards known! Amazing memory."; if (!$(".next", el)) finish(3, $(".box", el)); return; }
+    card = deck[0]; $("#card", el).classList.remove("on"); $("#judge", el).hidden = true;
+    const H = `<span class="he">${card.h}</span><span class="hint">tap to flip</span>`, E = `<span class="emo" style="font-size:2.4rem">${card.emo}</span><span class="en">${card.e}</span>`;
+    setTimeout(() => { $(".f", el).innerHTML = enFirst ? E : H; $(".b", el).innerHTML = enFirst ? `<span class="he" style="font-size:4rem;color:var(--root)">${card.h}</span><span class="hint">${card.say}</span>` : E + `<span class="hint">${card.say}</span>`; }, 150);
+  };
+  $("#card", el).onclick = () => { $("#card", el).classList.toggle("on"); $("#judge", el).hidden = false; };
+  $("#yes", el).onclick = () => { known.add(card.h); deck.shift(); addCoins(1); paint(); };
+  $("#no", el).onclick = () => { deck.push(deck.shift()); if (deck.length > 2) deck.splice(2, 0, deck.pop()); paint(); };
+  $("#swap", el).onclick = () => { enFirst = !enFirst; $("#side", el).textContent = enFirst ? "English → Hebrew" : "Hebrew → English"; paint(); };
+  paint();
+}
+
+/* 5: match race */
+function m5(el) {
+  el.innerHTML = lead("Mission 5", "Match race", "Tap a Hebrew shoresh, then its English meaning. Match all 9 as fast as you can and beat your best time!") +
+    `<div class="box"><div class="row"><span class="chip">⏱ <span id="t">0.0</span>s</span><span class="chip">Best: <span id="bt">${S.best ? S.best.toFixed(1) + "s" : "none yet"}</span></span><button class="btn" id="again">Restart</button></div><div class="mgrid" id="mg"></div><p class="msg" id="mm" aria-live="polite"></p></div>`;
+  let t0, timer, sel = null, left;
+  const start = () => {
+    clearInterval(timer); t0 = null; sel = null; left = R.length; $("#t", el).textContent = "0.0"; $("#mm", el).textContent = "";
+    const tiles = shuffle([...R.map(r => ({k:r.h, he:true})), ...R.map(r => ({k:r.h, he:false}))]);
+    $("#mg", el).innerHTML = tiles.map(t => `<button class="tile" data-k="${t.k}" data-he="${t.he}">${t.he ? he(t.k) : byH[t.k].e}</button>`).join("");
+    $("#mg", el).querySelectorAll(".tile").forEach(b => b.onclick = () => {
+      if (!t0) { t0 = performance.now(); timer = setInterval(() => $("#t", el).textContent = ((performance.now() - t0) / 1000).toFixed(1), 100); }
+      if (!sel || sel.dataset.he === b.dataset.he) { sel && sel.classList.remove("sel"); sel = b; b.classList.add("sel"); return; }
+      if (sel.dataset.k === b.dataset.k) {
+        sel.classList.add("gone"); b.classList.add("gone"); sel = null; left--;
+        if (!left) {
+          clearInterval(timer); const s = (performance.now() - t0) / 1000;
+          const rec = !S.best || s < S.best; if (rec) { S.best = s; $("#bt", el).textContent = s.toFixed(1) + "s"; }
+          addCoins(rec ? 6 : 3); $("#mm", el).className = "msg good";
+          $("#mm", el).textContent = `Done in ${s.toFixed(1)} seconds! ${rec ? "New record! +6 stars" : "+3 stars"}${s > 30 ? " Can you get under 30?" : ""}`;
+          if (!$(".next", el)) finish(4, $(".box", el));
+        }
+      } else { [sel, b].forEach(x => { x.classList.add("oops"); setTimeout(() => x.classList.remove("oops", "sel"), 350); }); sel = null; }
+    });
+  };
+  $("#again", el).onclick = start; start();
+}
+
+/* 6: root detective */
+function m6(el) {
+  el.innerHTML = lead("Mission 6", "Root detective", "Here are real words from the pesukim. Peel off the visitor letters and find the shoresh inside. Watch out: sometimes a root letter <b>hides</b>!") +
+    `<div class="tip">Detective rule: if you only find 2 root letters, a third one is hiding. The letters that hide most often are <b>ה, נ, ל</b> and <b>י</b>.</div>
+     <div class="box"><span class="chip" id="dn" style="justify-self:start"></span><div class="word ps" id="dw"></div><p style="text-align:center;color:var(--muted)" id="dmean"></p><div id="dq"></div><div id="dwhy"></div></div>`;
+  const list = shuffle(WORDS).slice(0, 8); let k = 0, firstTries = 0;
+  const ask = () => {
+    const w = list[k];
+    $("#dn", el).textContent = `Word ${k + 1} of ${list.length} · pasuk ` ; $("#dn", el).insertAdjacentHTML("beforeend", he(["ו","ז","ח","ט","י"][w.p - 6] + "׳"));
+    $("#dw", el).innerHTML = w.w.replace(/\[|\]/g, ""); $("#dmean", el).textContent = ""; $("#dwhy", el).innerHTML = "";
+    quiz($("#dq", el), "What is the shoresh?", [w.r, ...pick(R.map(r => r.h), 2, [w.r])], w.r, () => {
+      $("#dw", el).innerHTML = w.w.replace(/\[(.*?)\]/g, '<span class="r">$1</span>');
+      $("#dmean", el).textContent = `"${w.m}"`;
+      $("#dwhy", el).innerHTML = `<div class="tip">${w.hide ? `<span class="ghost">${w.hide}</span> was hiding! ${w.why}` : `The orange letters are the root <b>${he(w.r)}</b> = ${byH[w.r].e}. Everything else is a visitor.`}</div>
+        <button class="btn pri" style="margin-top:10px">${k < list.length - 1 ? "Next word →" : "Finish"}</button>`;
+      $("#dwhy button", el).onclick = () => { k++; if (k < list.length) ask(); else { $("#dq", el).innerHTML = `<p class="msg good">Case closed! You cracked all ${list.length} words.</p>`; $("#dwhy", el).innerHTML = ""; finish(5, $(".box", el)); } };
+    });
+  };
+  ask();
+}
+
+/* 7: letter builder */
+const ALEF = "אבגדהוזחטיכלמנסעפצקרשת".split("");
+function m7(el) {
+  el.innerHTML = lead("Mission 7", "Letter builder", "Spelling it yourself is the strongest way to remember. Read the English, then tap the 3 letters of the shoresh <b>in order</b> (right to left, like Hebrew!).") +
+    `<div class="box" style="justify-items:center;text-align:center"><span class="chip" id="bn"></span><p style="font:700 2rem var(--f-d)" id="be"></p><div class="slots" id="sl"></div><div class="bank" id="bk"></div><div class="row"><button class="btn" id="undo">Undo</button><button class="btn" id="peek">Peek (costs 1 star)</button></div><p class="msg" id="bm" aria-live="polite"></p></div>`;
+  const list = shuffle(R); let k = 0, got = [], miss = 0;
+  const ask = () => {
+    const r = list[k]; got = []; miss = 0;
+    $("#bn", el).textContent = `${k + 1} of ${list.length}`; $("#be", el).innerHTML = `${r.emo} ${r.e}`; $("#bm", el).textContent = "";
+    const letters = shuffle([...r.h.split(""), ...pick(ALEF, 4, r.h.split(""))]);
+    $("#bk", el).innerHTML = letters.map(l => `<button>${l}</button>`).join("");
+    paint(r);
+    $("#bk", el).querySelectorAll("button").forEach(b => b.onclick = () => {
+      const need = r.h[got.length];
+      if (b.textContent === need) { got.push(need); b.disabled = true; paint(r);
+        if (got.length === 3) { addCoins(miss ? 1 : 2); $("#bm", el).className = "msg good"; $("#bm", el).innerHTML = `${he(r.h)} = ${r.e}! ${miss ? "+1 star" : "Perfect! +2 stars"}`; $("#bk", el).querySelectorAll("button").forEach(x => x.disabled = true);
+          setTimeout(() => { k++; if (k < list.length) ask(); else { $("#bm", el).textContent = "You spelled all 9 shorashim!"; $("#bk", el).innerHTML = ""; finish(6, $(".box", el)); } }, 1100); }
+      } else { miss++; b.classList.add("oops"); setTimeout(() => b.classList.remove("oops"), 350); $("#bm", el).className = "msg bad"; $("#bm", el).textContent = `Hmm, that's not letter ${got.length + 1}. Say "${r.say}" slowly and listen.`; }
+    });
+    $("#undo", el).onclick = () => { if (!got.length || got.length === 3) return; const l = got.pop(); const b = [...$("#bk", el).querySelectorAll("button")].find(x => x.disabled && x.textContent === l); if (b) b.disabled = false; paint(r); };
+    $("#peek", el).onclick = () => { if (got.length === 3) return; S.coins = Math.max(0, S.coins - 1); save(); paintPurse(); $("#bm", el).className = "msg"; $("#bm", el).innerHTML = `Peek: ${he(r.h)} (it disappears in 2 seconds)`; setTimeout(() => { if (got.length < 3) $("#bm", el).textContent = ""; }, 2000); };
+  };
+  const paint = r => { $("#sl", el).innerHTML = [0, 1, 2].map(i => `<div class="slot ${got[i] ? "full" : ""}">${got[i] || ""}</div>`).join(""); };
+  ask();
+}
+
+/* 8: big test, like the sheet */
+function m8(el) {
+  el.innerHTML = lead("Mission 8", "The big test", "Just like your sheet: choose A, B, C or D. Part 1 gives the English, Part 2 gives the Hebrew. No hints this time!") +
+    `<div class="box" id="tb"></div>`;
+  const qs = [];
+  R.forEach(r => { const d = SHEET[r.e] || pick([...EXTRA, ...R.map(x => x.h)], 3, [r.h]); qs.push({part:1, stem:`${r.e}`, ans:r.h, opts:shuffle([r.h, ...d]), he:true}); });
+  shuffle(R).forEach(r => qs.push({part:2, stem:he(r.h), ans:r.e, opts:shuffle([r.e, ...pick(R.map(x => x.e), 3, [r.e])]), he:false}));
+  const tb = $("#tb", el), picks = {};
+  tb.innerHTML = `<h3>Part 1: English → Hebrew</h3>` + qs.map((q, i) => (i === 9 ? `<h3>Part 2: Hebrew → English</h3>` : "") + `<div class="tq" data-i="${i}"><p class="stem">${(i % 9) + 1}. ${q.stem} ______</p><div class="abcd">${q.opts.map((o, j) => `<button class="opt" data-o="${o}"><b>${"ABCD"[j]}</b>${q.he ? he(o) : o}</button>`).join("")}</div></div>`).join("") +
+    `<button class="btn pri" id="grade" disabled>Check my test</button><div class="result" id="res"></div>`;
+  tb.querySelectorAll(".tq").forEach(t => t.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    if (tb.dataset.graded) return;
+    t.querySelectorAll(".opt").forEach(x => x.setAttribute("aria-pressed", x === b));
+    t.querySelectorAll(".opt").forEach(x => x.style.borderColor = x === b ? "var(--pop)" : "");
+    picks[t.dataset.i] = b.dataset.o;
+    $("#grade", el).disabled = Object.keys(picks).length < qs.length;
+    $("#grade", el).textContent = Object.keys(picks).length < qs.length ? `Answered ${Object.keys(picks).length} of ${qs.length}` : "Check my test";
+  }));
+  $("#grade", el).textContent = `Answered 0 of ${qs.length}`;
+  $("#grade", el).onclick = () => {
+    tb.dataset.graded = 1; let n = 0; const wrong = new Set();
+    tb.querySelectorAll(".tq").forEach(t => { const q = qs[t.dataset.i], p = picks[t.dataset.i];
+      if (p === q.ans) n++; else wrong.add(q.he ? q.ans : Object.keys(byH).find(h => byH[h].e === q.ans));
+      t.querySelectorAll(".opt").forEach(x => { x.style.borderColor = ""; if (x.dataset.o === q.ans) x.classList.add("right"); else if (x.dataset.o === p) x.classList.add("wrong"); }); });
+    const pct = Math.round(n / qs.length * 100), first = S.test === null;
+    S.test = Math.max(S.test || 0, pct); addCoins(n); save();
+    $("#grade", el).hidden = true;
+    $("#res", el).innerHTML = `<div class="score">${n} / ${qs.length}</div>
+      ${pct >= 90 ? `<div class="badge"><svg viewBox="0 0 140 140" aria-hidden="true"><circle cx="70" cy="70" r="62" fill="#E9B949" stroke="#B07D00" stroke-width="6"/><circle cx="70" cy="70" r="48" fill="#FFF6DA"/><path d="M70 104V62" stroke="#3E8E41" stroke-width="6" stroke-linecap="round"/><path d="M70 64c-16 0-24-12-24-24 14 0 24 8 24 24zM70 72c14 0 22-10 22-22-12 0-22 8-22 22z" fill="#3E8E41"/><path d="M70 104l-14 10M70 104l14 10M70 104v12" stroke="#8B5A2B" stroke-width="4" stroke-linecap="round"/></svg></div><p><b>Shoresh Master!</b> You know all of them. Show this to your teacher!</p>` :
+        `<p>${pct >= 70 ? "Great work! Almost there." : "Good start! Practice a little more and try again."}</p>`}
+      ${wrong.size ? `<p>Practice these: ${[...wrong].map(h => `<span class="chip">${he(h)} ${byH[h].e}</span>`).join(" ")}</p>` : ""}
+      <div class="row" style="justify-content:center"><button class="btn" id="retry">Take a new test</button></div>`;
+    $("#retry", el).onclick = () => go(7);
+    if (pct >= 70) finish(7, $("#res", el), "Finish the quest");
+    $("#res", el).scrollIntoView({behavior:"smooth", block:"center"});
+  };
+}
+
+paintPurse(); paintTrail(); main.innerHTML = ""; M[cur].render(main);
+}
+</script>
+</body>
+</html>

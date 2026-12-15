@@ -136,6 +136,16 @@ const LESSONS = [
     url: "rocket-math/index.html",
     about: "Master long multiplication: the tens row, fresh carries, and using an estimate to catch mistakes.",
     bits: ["6 short chapters with step-by-step demos", "Fact Fuel, Row Builder and Mistake Detective", "Launch Test: estimate, then solve on your own"]
+  },
+  {
+    id: "shoresh-quest",
+    title: "Shoresh Quest",
+    subject: "Chumash",
+    color: "#7A3FC4",
+    icon: "sprout",
+    url: "shoresh-quest/index.html",
+    about: "Bat Paroh finds baby Moshe by the Nile. Learn and memorize the 9 shorashim from perek 2, pesukim 6 to 10.",
+    bits: ["Read the pesukim and tap words to find their roots", "Memory tricks, flip cards, a match race and letter builder", "Root Detective and a big test just like the sheet"]
   }
 ];
 const COMING = 1; // how many "coming soon" flags to show after the real lessons
@@ -146,6 +156,7 @@ const ICONS = {
   numbers: c => `<rect x="10" y="10" width="64" height="64" rx="14" fill="#fff" stroke="${c}" stroke-width="6"/><path d="M28 30h28M42 16v28M26 56h32M26 66h32" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`,
   rocket: c => `<path d="M42 8c14 10 18 28 12 48H30C24 36 28 18 42 8z" fill="#fff" stroke="${c}" stroke-width="5"/><circle cx="42" cy="32" r="7" fill="${c}"/><path d="M30 56l-10 14h16M54 56l10 14H48" fill="${c}"/>`,
   leaf: c => `<path d="M16 68C16 36 36 16 70 14c0 34-20 54-50 54z" fill="#fff" stroke="${c}" stroke-width="6" stroke-linejoin="round"/><path d="M16 68L52 32" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`,
+  sprout: c => `<path d="M42 44V20" stroke="${c}" stroke-width="6" stroke-linecap="round"/><path d="M42 26c-14 0-20-8-20-18 12 0 20 6 20 18zM42 30c12 0 18-8 18-16-10 0-18 6-18 16z" fill="#fff" stroke="${c}" stroke-width="4" stroke-linejoin="round"/><path d="M12 44h60" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M42 44v26M42 52l-14 14M42 52l14 14M42 60l-8 14M42 60l8 14" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`,
   compass: c => `<circle cx="42" cy="42" r="32" fill="#fff" stroke="${c}" stroke-width="6"/><path d="M42 16l8 26-8 26-8-26z" fill="${c}"/><path d="M42 42l8 0-8 26-8-26z" fill="#fff" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><circle cx="42" cy="42" r="4" fill="#fff" stroke="${c}" stroke-width="3"/>`,
   question: c => `<circle cx="42" cy="42" r="32" fill="#fff" stroke="${c}" stroke-width="6"/><text x="42" y="56" font-size="40" font-family="Fredoka,sans-serif" font-weight="700" text-anchor="middle" fill="${c}">?</text>`
 };
