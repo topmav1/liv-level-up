@@ -1,7 +1,7 @@
 import re, shutil, sys, pathlib
 P = pathlib.Path("/mnt/project-files")
 S = pathlib.Path(sys.argv[1])
-for d in ("word-detective", "explorers-quest"):
+for d in ("word-detective", "explorers-quest", "energy-quest"):
     if (S/d).exists(): shutil.rmtree(S/d)
 S.mkdir(parents=True, exist_ok=True)
 BACK = '''<nav style="background:#1d2b4f;padding:8px 14px"><a id="trail-home" href="../index.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 2px;color:#fff;font:700 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Liv Level Up</a></nav>
@@ -18,6 +18,7 @@ def lesson(src, dest, extra=()):
         shutil.copytree(P/e, d/pathlib.Path(e).name)
 lesson("vocab-unit/word-detective.html", "word-detective")
 lesson("history-quest/explorers-quest.html", "explorers-quest", ["history-quest/videos"])
+lesson("ecosystems/energy-quest.html", "energy-quest")
 # The hub (index.html) is edited directly in this repo; only create it if missing.
 if not (S/"index.html").exists():
     hub = (P/"lesson-hub/index.html").read_text()
