@@ -1,0 +1,15 @@
+# Liv's Learning Trail
+
+A kid-friendly website with Liv's lessons. Open `index.html` (the trail map), pick a flag, and start a lesson.
+
+- `index.html`: the Learning Trail hub
+- `word-detective/`: Word Detective Academy (vocabulary)
+- `explorers-quest/`: Explorer's Quest (social studies), with narrated chapter videos in `videos/`
+
+## Adding a lesson
+
+1. Make a folder for it, such as `math-mission/`, with the lesson saved as `index.html` inside.
+2. In the root `index.html`, add one block to the `LESSONS` list, with `url: "math-mission/index.html"`, and lower `COMING` if needed.
+3. Commit. The site updates by itself in a minute or two.
+
+Everything is plain HTML with no build step, so any static host works.

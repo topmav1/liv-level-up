@@ -1,0 +1,1060 @@
+<title>Word Detective Academy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Special+Elite&display=swap">
+<style>
+/* Layout: a detective's case board. Badge header, numbered mission strip (the real lesson order), one mission open at a time. */
+:root{
+  --bg:#EAF1F8; --paper:#FFFFFF; --ink:#16233F; --muted:#56657F; --line:#C9D6E6;
+  --accent:#FFC93C; --accent-ink:#3A2A00; --clue:#E2573B; --good:#1E8F6E; --bad:#C9364A; --chip:#DDE8F5;
+  --f-display:"Fredoka","Trebuchet MS",system-ui,sans-serif;
+  --f-body:"Nunito","Segoe UI",system-ui,sans-serif;
+  --f-stamp:"Special Elite","Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1729; --paper:#1A2540; --ink:#EEF3FB; --muted:#A3B1C9; --line:#2E3C5E;
+  --accent:#FFC93C; --accent-ink:#2A1E00; --clue:#FF7A5C; --good:#3CC79D; --bad:#FF6B81; --chip:#24324F; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1729; --paper:#1A2540; --ink:#EEF3FB; --muted:#A3B1C9; --line:#2E3C5E;
+  --accent:#FFC93C; --accent-ink:#2A1E00; --clue:#FF7A5C; --good:#3CC79D; --bad:#FF6B81; --chip:#24324F; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1000px;margin:0 auto;display:grid;gap:20px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.15}
+h2{font-size:1.4rem} h3{font-size:1.15rem}
+p{margin:0}
+button,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--clue);outline-offset:2px}
+
+header.top{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.badge{width:72px;height:72px;flex:none;border-radius:50%;background:var(--accent);display:grid;place-items:center;box-shadow:0 0 0 5px var(--paper),0 0 0 8px var(--accent)}
+.badge svg{width:40px;height:40px}
+.top .txt{min-width:0;flex:1}
+.stamp{font-family:var(--f-stamp);color:var(--clue);letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+h1{font-size:clamp(1.8rem,5vw,2.6rem)}
+.top p{margin-top:4px;color:var(--muted)}
+
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap}
+nav.tabs button{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px 6px 6px;font-weight:800;display:flex;gap:8px;align-items:center;font-size:.95rem}
+nav.tabs button .n{width:26px;height:26px;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-family:var(--f-stamp);font-size:.85rem}
+nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav.tabs button[aria-selected="true"] .n{background:var(--accent);color:var(--accent-ink)}
+nav.tabs .teach{padding-left:14px}
+
+.panel{display:grid;gap:16px}
+.lead{display:grid;gap:4px}
+.lead p{color:var(--muted);max-width:68ch}
+.why{font-size:.85rem;font-family:var(--f-stamp);color:var(--clue)}
+.box{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:12px;min-width:0}
+.btn{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:8px 16px;font-weight:800}
+.btn.primary{background:var(--ink);color:var(--bg)}
+.btn.good{border-color:var(--good);color:var(--good)}
+.btn.bad{border-color:var(--bad);color:var(--bad)}
+.btn.warn{border-color:var(--clue);color:var(--clue)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chip{background:var(--chip);border-radius:8px;padding:2px 10px;font-weight:700}
+.pos{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:var(--chip);border-radius:999px;padding:2px 10px}
+
+/* illustrations */
+.il{width:100%;height:auto;display:block}
+.il .k{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.il .y{fill:var(--accent)} .il .r{fill:var(--clue)} .il .g{fill:var(--good)} .il .p{fill:var(--paper)} .il .i{fill:var(--ink)}
+.il .t{fill:var(--ink);font-family:var(--f-display);font-weight:700;font-size:16px}
+.art{background:var(--chip);border-radius:12px;padding:8px}
+
+/* story */
+.story{display:grid;gap:14px;font-size:1.08rem;line-height:1.75}
+.story h3{font-size:1.4rem}
+.cw{border:0;background:var(--accent);color:var(--accent-ink);font-weight:800;border-radius:6px;padding:0 6px;line-height:1.5;border-bottom:3px solid var(--clue)}
+.cw.solved{background:var(--good);color:var(--paper);border-bottom-color:var(--good)}
+.cw.active{outline:3px solid var(--clue)}
+.guess{border:2px dashed var(--clue);border-radius:14px;padding:14px;display:grid;gap:10px;font-size:1rem;line-height:1.5}
+.guess .opts{display:flex;flex-wrap:wrap;gap:8px}
+.guess .opts button{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 12px;text-align:left}
+.guess .opts button.right{border-color:var(--good);background:var(--good);color:var(--paper)}
+.guess .opts button.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.reveal{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center}
+.gtop{display:flex;justify-content:space-between;gap:10px;align-items:start}
+.x{border:0;background:none;font-size:1.4rem;line-height:1;padding:0 4px;color:var(--muted)}
+.autobar{height:4px;border-radius:2px;background:var(--line);overflow:hidden}.autobar i{display:block;height:100%;width:100%;background:var(--good);animation:shrink 5s linear forwards}
+@keyframes shrink{to{width:0}}
+.meter{display:flex;gap:4px;flex-wrap:wrap}
+.meter i{width:18px;height:10px;border-radius:3px;background:var(--line)}
+.meter i.on{background:var(--good)}
+
+/* evidence board */
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.wcard{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:14px;display:grid;gap:8px;align-content:start;min-width:0}
+.wcard .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.wcard h3{font-size:1.5rem;text-transform:capitalize}
+.say{font-family:var(--f-stamp);color:var(--muted);font-size:.9rem}
+.ex{font-style:italic}
+.ex b{font-style:normal;background:var(--accent);color:var(--accent-ink);padding:0 3px;border-radius:3px}
+.sa{display:flex;gap:6px;flex-wrap:wrap;font-size:.9rem}
+.sa span{border-radius:8px;padding:2px 8px;border:1.5px solid var(--line)}
+.sa .s b{color:var(--good)} .sa .a b{color:var(--clue)}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:.88rem}
+.yn div{border-radius:8px;padding:6px 8px;background:var(--bg)}
+.yn b{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em}
+.yn .y b{color:var(--good)} .yn .n b{color:var(--bad)}
+.tip{border-top:2px dashed var(--line);padding-top:8px;font-size:.93rem;display:grid;gap:4px}
+.tip strong{font-family:var(--f-stamp);color:var(--clue);font-weight:400}
+
+/* word lab */
+.lab{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.lab .box{gap:8px;padding:14px}
+.parts{font-family:var(--f-stamp);font-size:.92rem;color:var(--muted)}
+.fam{display:flex;flex-wrap:wrap;gap:6px}
+.fam span{border:1.5px solid var(--line);border-radius:999px;padding:1px 10px;font-size:.9rem}
+.mc{display:grid;gap:14px}
+.mc .q{display:grid;gap:6px}
+.mc .opts{display:flex;flex-wrap:wrap;gap:8px}
+.mc .opts button{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:5px 12px}
+.mc .opts button.right{background:var(--good);border-color:var(--good);color:var(--paper)}
+.mc .opts button.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+
+/* training */
+.train{display:grid;grid-template-columns:minmax(0,1fr) 240px;gap:16px;align-items:start}
+@media (max-width:720px){.train{grid-template-columns:minmax(0,1fr)}}
+.fc{width:100%;aspect-ratio:4/3;max-width:100%;perspective:1200px;cursor:pointer;border:0;background:none;padding:0}
+.fc-inner{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+.fc.flipped .fc-inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:18px;padding:18px;display:grid;place-content:center;justify-items:center;text-align:center;gap:6px;border:3px solid var(--ink)}
+.front{background:var(--paper)}
+.front .art{width:min(320px,72%)}
+.front .big{font-family:var(--f-display);font-size:clamp(2rem,7vw,3rem);text-transform:capitalize;font-weight:700}
+.front small{font-family:var(--f-stamp);color:var(--muted)}
+.back{background:var(--accent);color:var(--accent-ink);transform:rotateY(180deg);font-size:clamp(.95rem,2.4vw,1.1rem)}
+.back .big{font-family:var(--f-display);font-size:1.6rem;text-transform:capitalize;font-weight:700}
+.boxes{display:grid;gap:10px}
+.lvl{display:grid;gap:4px}
+.lvl .bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
+.lvl .bar i{display:block;height:100%;background:var(--clue);transition:width .3s}
+#b2{background:var(--accent)!important} #b3{background:var(--good)!important}
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden}
+.seg button{border:0;background:var(--paper);padding:6px 12px;font-weight:800}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+
+/* games */
+.ynq{font-size:1.25rem;font-family:var(--f-display);font-weight:600}
+.fb{font-weight:700}
+.fb.ok{color:var(--good)} .fb.no{color:var(--bad)}
+.prompt{font-size:1.15rem;font-weight:700;background:var(--accent);color:var(--accent-ink);border-radius:12px;padding:14px}
+.timer{font-family:var(--f-stamp);font-size:1.4rem;font-variant-numeric:tabular-nums}
+
+/* quiz */
+.bank{display:flex;flex-wrap:wrap;gap:6px}
+ol.q{margin:0;padding-left:1.6em;display:grid;gap:12px}
+.qrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.qrow .clue{flex:1 1 260px;min-width:0}
+select{border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);min-width:150px;max-width:100%}
+.ropts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ropts label{border:2px solid var(--line);border-radius:10px;padding:4px 12px;cursor:pointer;display:flex;gap:6px;align-items:center}
+.ropts input{accent-color:var(--clue)}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;list-style:none;padding:0;margin:0;counter-reset:pic}
+.pics li{display:grid;gap:8px;counter-increment:pic}
+.pics li::before{content:counter(pic) ".";font-weight:800}
+.mark{font-weight:800;font-size:.9rem}
+li.right select,li.right .ropts label.picked{border-color:var(--good)}
+li.wrong select,li.wrong .ropts label.picked{border-color:var(--bad)}
+li.right .mark{color:var(--good)} li.wrong .mark{color:var(--bad)}
+.result{background:var(--ink);color:var(--bg);border-radius:14px;padding:18px;display:grid;gap:6px;text-align:center}
+.result .score{font-family:var(--f-display);font-size:2.4rem;font-weight:700}
+.result .rank{font-family:var(--f-stamp);color:var(--accent);font-size:1.2rem}
+.center{justify-content:center}
+
+/* create */
+.cboard{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.cboard{grid-template-columns:minmax(0,1fr)}}
+.cc{border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:12px;text-align:left;display:grid;gap:4px;align-content:start}
+.cc .l{font-family:var(--f-stamp);font-size:.8rem;color:var(--clue);text-transform:uppercase}
+.cc b{font-family:var(--f-display);font-size:1.1rem}
+.cc span:last-child{font-size:.9rem;color:var(--muted)}
+.cc[aria-pressed="true"]{border-color:var(--good);background:var(--chip)}
+.cc[aria-pressed="true"] .l::after{content:" · chosen";color:var(--good)}
+textarea{width:100%;min-height:200px;border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);line-height:1.6;resize:vertical}
+.wl{display:flex;flex-wrap:wrap;gap:6px}
+.wl span{border:2px solid var(--line);border-radius:999px;padding:1px 10px;font-weight:700;font-size:.9rem}
+.wl span.on{background:var(--good);border-color:var(--good);color:var(--paper)}
+
+/* teacher */
+.plan{display:grid;gap:10px}
+.day{display:grid;grid-template-columns:90px 1fr;gap:12px;border-top:2px solid var(--line);padding-top:10px}
+.day b{font-family:var(--f-display);font-size:1.05rem}
+.day ul,.methods ul,.key ol{margin:0;padding-left:1.2em}
+.key{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.key b{text-transform:capitalize}
+.note{background:var(--chip);border-radius:12px;padding:12px 14px;font-size:.95rem}
+a{color:var(--clue)}
+
+/* words in context */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:760px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.steps{grid-template-columns:minmax(0,1fr)}}
+.stepc{background:var(--bg);border-radius:12px;padding:12px;display:grid;gap:4px;align-content:start}
+.stepc b{font-family:var(--f-display);font-size:1.1rem}
+.stepc span:last-child{font-size:.93rem}
+.sn{width:30px;height:30px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;font-family:var(--f-display);flex:none}
+.jobhint{background:var(--chip);border-radius:10px;padding:10px 12px;font-size:.93rem}
+.demo{display:grid;gap:10px}
+.dstep{display:flex;gap:10px;align-items:start}
+.dstep>div{min-width:0;flex:1}
+.dsent{font-size:1.1rem;font-weight:600}
+mark{background:var(--accent);color:var(--accent-ink);border-radius:4px;padding:0 4px}
+.blankw{letter-spacing:.1em;color:var(--clue)}
+.inp{border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--bg);font:inherit;max-width:100%}
+.olist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:8px;margin-top:6px}
+.olist button{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:7px 10px;text-align:left;display:flex;gap:8px;align-items:center}
+.olist button:disabled{cursor:default}
+.olist button.right{border-color:var(--good);background:var(--good);color:var(--paper)}
+.olist button.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.lt{width:24px;height:24px;flex:none;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:.8rem;font-weight:800;text-decoration:none}
+.expl{font-size:.95rem;font-weight:600;margin-top:4px}
+.expl.ok{color:var(--good)} .expl.no{color:var(--bad)}
+.cq{display:grid;gap:18px}
+.qq{font-weight:700}
+.qs{font-style:italic;font-weight:600}
+.mmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.mmc{border:2px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px;align-content:start;min-width:0}
+.mmc .mini{width:64px;padding:3px}
+.mlist{margin:0;padding-left:1.3em;display:grid;gap:4px;font-size:.93rem}
+.job{font-size:.7rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:var(--chip);border-radius:999px;padding:1px 8px}
+.mmc .olist{grid-template-columns:minmax(0,1fr)}
+.rsteps{margin:0;padding-left:1.3em;display:grid;gap:4px}
+.passage{background:var(--bg);border-radius:12px;padding:14px 16px;display:grid;gap:10px;line-height:1.7;max-width:75ch}
+.pn{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:.75rem;font-weight:800;margin-right:8px;vertical-align:2px}
+.lvdone{font-weight:800;color:var(--good)}
+.parent{border-color:var(--accent)}
+.ptime{display:grid;gap:8px}
+.pt{display:grid;grid-template-columns:52px 1fr;gap:10px}
+.tm{font-family:var(--f-stamp);color:var(--clue);font-weight:700}
+.parent ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+
+/* word parts */
+.pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.pc{border:2px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:6px;align-content:start;min-width:0}
+.pc .top2{display:flex;gap:10px;align-items:center}
+.pc .pic{width:72px;flex:none;background:var(--chip);border-radius:10px;padding:4px}
+.pc h4{margin:0;font-family:var(--f-display);font-size:1.6rem;line-height:1}
+.pc .mean{font-weight:800}
+.pc ul{margin:0;padding-left:1.1em;font-size:.93rem}
+.pc .hi{background:var(--accent);color:var(--accent-ink);border-radius:4px;padding:0 3px;font-weight:800}
+.pc .trick{font-size:.9rem;border-top:2px dashed var(--line);padding-top:6px}
+.pc .trick strong{font-family:var(--f-stamp);color:var(--clue);font-weight:400}
+.tilebank{display:flex;flex-wrap:wrap;gap:8px}
+.tile{border:2px solid var(--ink);background:var(--paper);border-radius:10px;padding:6px 12px;font-weight:800;font-family:var(--f-display);font-size:1.05rem}
+.tile:disabled{opacity:.35;cursor:default}
+.slot{min-height:52px;border:2px dashed var(--clue);border-radius:12px;padding:8px 12px;display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-family:var(--f-display);font-size:1.4rem;font-weight:700}
+.slot .ph{color:var(--muted);font-family:var(--f-body);font-size:.95rem;font-weight:600}
+.slot span.part{background:var(--accent);color:var(--accent-ink);border-radius:8px;padding:0 8px}
+.bmean{font-size:1.15rem;font-weight:700}
+@media (prefers-reduced-motion:reduce){.autobar{display:none}.fc-inner{transition:none}.lvl .bar i{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="badge" aria-hidden="true"><svg viewBox="0 0 40 40"><circle cx="16" cy="16" r="10" fill="none" stroke="#16233F" stroke-width="4"/><line x1="23.5" y1="23.5" x2="35" y2="35" stroke="#16233F" stroke-width="5" stroke-linecap="round"/></svg></div>
+    <div class="txt">
+      <div class="stamp">Case File: 12 Mystery Words</div>
+      <h1>Word Detective Academy</h1>
+      <p>Crack the case, study the evidence, train your brain, and then make something of your own.</p>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" id="tabs"></nav>
+
+  <!-- 1 -->
+  <section class="panel" id="v-case">
+    <div class="lead"><h2>Mission 1: Crack the Case</h2>
+      <p>Read the mystery. Every yellow word is a clue. Tap it, reread the sentence around it, and guess what it means before you find out.</p>
+      <span class="why">Why: guessing from context first makes your brain work for the meaning, so it sticks.</span></div>
+    <div class="box story" id="story"></div>
+    <div class="row"><b>Clues cracked:</b> <span id="solvedN">0</span> / 12 <div class="meter" id="meter"></div></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="panel" id="v-board" hidden>
+    <div class="lead"><h2>Mission 2: The Evidence Board</h2>
+      <p>Each word gets a picture, a meaning, an example and a non-example, a memory trick, and a move to act it out. Stand up and do the moves!</p>
+      <span class="why">Why: a picture plus words plus a movement gives your memory three ways to find the word.</span></div>
+    <div class="board" id="board"></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="panel" id="v-lab" hidden>
+    <div class="lead"><h2>Mission 3: Word Lab</h2>
+      <p>Big words are built from smaller parts. Learn the parts and you can decode words you've never seen. This mission includes the word parts from your Sadlier unit: post, spect, port, &#8209;ity, de, trans, and ob.</p>
+      <span class="why">Why: one root like PORT unlocks portable, import, export, and dozens more.</span></div>
+    <div class="box">
+      <h3>Sadlier Word Parts</h3>
+      <p>These 7 parts show up in hundreds of words. A <b>prefix</b> goes at the front, a <b>root</b> is the heart of the word, and a <b>suffix</b> goes at the end.</p>
+      <div class="pcards" id="pcards"></div>
+    </div>
+    <div class="box">
+      <div class="row" style="justify-content:space-between"><h3>Word Builder</h3><span class="chip">Built: <span id="bScore">0</span> / <span id="bTotal">9</span></span></div>
+      <p>Read the meaning. Tap the parts in order to build the word.</p>
+      <p class="bmean" id="bMean"></p>
+      <div class="slot" id="bSlot"></div>
+      <div class="tilebank" id="bTiles"></div>
+      <div class="row"><button class="btn primary" id="bCheck">Check</button><button class="btn" id="bClear">Clear</button><button class="btn" id="bNext">Skip / next</button></div>
+      <p class="expl" id="bFb"></p>
+    </div>
+    <div class="box">
+      <div class="row" style="justify-content:space-between"><h3>Word Parts Practice</h3><span class="chip">First try: <span id="ppFt">0</span> / 8</span></div>
+      <p>Same style as the workbook: use the meaning of the part to figure out the word.</p>
+      <div class="cq" id="pprac"></div>
+    </div>
+    <h3>Our Unit Words, Taken Apart</h3>
+    <div class="lab" id="lab"></div>
+    <div class="box"><h3>Root Remix Challenge</h3><p>Use the word parts to figure out these new words.</p><div class="mc" id="roots"></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="panel" id="v-train" hidden>
+    <div class="lead"><h2>Mission 4: Memory Training</h2>
+      <p>Try to remember before you flip. Then be honest: words you're still learning come back often, and words you've got come back less.</p>
+      <span class="why">Why: pulling a word out of memory (not just rereading) is one of the strongest ways to learn.</span></div>
+    <div class="train">
+      <div style="display:grid;gap:12px;min-width:0">
+        <div class="row"><span>Show me:</span>
+          <div class="seg" role="group" aria-label="Card mode"><button id="m-pic" aria-pressed="true">Picture → word</button><button id="m-word" aria-pressed="false">Word → meaning</button></div></div>
+        <button class="fc" id="fc" aria-label="Flip card"><div class="fc-inner">
+          <div class="face front" id="fc-front"></div>
+          <div class="face back" id="fc-back"></div>
+        </div></button>
+        <div class="row center"><button class="btn bad" id="r1">Still learning</button><button class="btn warn" id="r2">Almost</button><button class="btn good" id="r3">Got it!</button></div>
+      </div>
+      <div class="box boxes">
+        <h3>Your memory boxes</h3>
+        <div class="lvl"><span>Still learning: <b id="c1">12</b></span><div class="bar"><i id="b1"></i></div></div>
+        <div class="lvl"><span>Almost: <b id="c2">0</b></span><div class="bar"><i id="b2"></i></div></div>
+        <div class="lvl"><span>Got it: <b id="c3">0</b></span><div class="bar"><i id="b3"></i></div></div>
+        <p style="font-size:.9rem;color:var(--muted)">Train again tomorrow and the next day. Spacing it out helps words last.</p>
+        <button class="btn" id="treset">Reset my boxes</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="panel" id="v-games" hidden>
+    <div class="lead"><h2>Mission 5: Brain Games</h2>
+      <p>Quick-fire thinking and partner talk. Explain your answers out loud.</p>
+      <span class="why">Why: deciding if something is or isn't an example proves you really get the word.</span></div>
+    <div class="box">
+      <div class="row" style="justify-content:space-between"><h3>Yes or No, Detective?</h3><span class="chip">Streak: <span id="streak">0</span></span></div>
+      <p class="ynq" id="ynq"></p>
+      <div class="row"><button class="btn good" id="yes">Yes</button><button class="btn bad" id="no">No</button><button class="btn" id="ynnext" hidden>Next</button></div>
+      <p class="fb" id="ynfb"></p>
+    </div>
+    <div class="box">
+      <h3>Partner Talk</h3>
+      <p>Turn to a partner. One minute each. You must use the bold word in your answer.</p>
+      <p class="prompt" id="prompt"></p>
+      <div class="row"><button class="btn primary" id="pnext">New prompt</button><button class="btn" id="tstart">Start 1-minute timer</button><span class="timer" id="timer">1:00</span></div>
+    </div>
+  </section>
+
+  <!-- context -->
+  <section class="panel" id="v-context" hidden>
+    <div class="lead"><h2>Mission 6: Words in Context</h2>
+      <p>This is the kind of question in your workbook. Lots of words have more than one meaning, and the test asks what the word means <b>in that sentence</b>. Knowing the definition is only half the job. These 4 steps do the other half.</p>
+      <span class="why">Why: good readers figure out meaning from the sentence around a word. That's a skill you can practice, just like free throws.</span></div>
+
+    <div class="box">
+      <h3>The 4-Step Detective Routine</h3>
+      <p>Say these steps out loud every time. Soon you'll do them in your head.</p>
+      <div class="steps">
+        <div class="stepc"><span class="sn">1</span><b>FIND it</b><span>Find the bold word. Read its whole sentence, and the sentence before it too.</span></div>
+        <div class="stepc"><span class="sn">2</span><b>What's its JOB?</b><span>Is it a <u>thing</u> (noun), an <u>action</u> (verb), or a <u>describing word</u> (adjective)?</span></div>
+        <div class="stepc"><span class="sn">3</span><b>COVER it</b><span>Cover the word with your finger. What word would <i>you</i> put there?</span></div>
+        <div class="stepc"><span class="sn">4</span><b>SWAP test</b><span>Read each answer in the sentence. Cross out the wrong-job ones. Pick the one that matches your guess.</span></div>
+      </div>
+      <div class="jobhint"><b>Job clues:</b> after <i>a, an, the</i>, or <i>and</i> next to a thing → probably a <u>thing</u>. Ends in <i>-ed</i>, or comes right after who did it → probably an <u>action</u>. Tells what something is like (<i>a ___ answer</i>) → <u>describing</u>.</div>
+    </div>
+
+    <div class="box">
+      <h3>Watch it work</h3>
+      <div id="demo" class="demo"></div>
+      <div class="row"><button class="btn primary" id="demoNext">Next step</button><button class="btn" id="demoReset">Start over</button></div>
+    </div>
+
+    <div class="box">
+      <h3>Words with Secret Identities</h3>
+      <p>Your workbook loves to use a word's <b>second</b> meaning. Learn every meaning, then pick which one each sentence uses.</p>
+      <div class="mmgrid" id="mm"></div>
+    </div>
+
+    <div class="box">
+      <h3>Root Clues</h3>
+      <p>Sometimes the question gives you a root, like <i>“The Latin word claudere means ‘to close.’”</i> That's a free hint! Do this:</p>
+      <ol class="rsteps"><li>Say the root's meaning: <b>close</b>.</li><li>Ask how the bold word connects. To <b>con-clude</b> is to <i>close</i> your thinking, so you <b>decide</b>.</li><li>Still do the SWAP test. The root is a clue, not the whole answer.</li></ol>
+      <div class="cq" id="rootq"></div>
+    </div>
+
+    <div id="levels" class="panel"></div>
+
+    <div class="box parent">
+      <h3>For parents: coach one question in 2 minutes</h3>
+      <div class="ptime" id="parent"></div>
+      <ul id="ptips"></ul>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="panel" id="v-quiz" hidden>
+    <div class="lead"><h2>Mission 7: The Final Exam</h2>
+      <p>32 points. Answer everything, then press <b>Check my answers</b>. Green means solved, red means look again.</p></div>
+    <div class="box"><h3>Part A: Match the Clue</h3><p>Pick the word that matches each clue.</p><ol class="q" id="qa"></ol></div>
+    <div class="box"><h3>Part B: Fill in the Blank</h3><div class="bank" id="bank"></div><ol class="q" id="qb"></ol></div>
+    <div class="box"><h3>Part C: Synonym or Antonym?</h3><p>A <b>synonym</b> means the same. An <b>antonym</b> means the opposite.</p><ol class="q" id="qc"></ol></div>
+    <div class="box"><h3>Part D: Picture This</h3><p>Which word does each picture show?</p><ol class="pics" id="qd"></ol></div>
+    <div class="box"><h3>Part E: Word Parts</h3><p>Pick what each word part means.</p><ol class="q" id="qe"></ol></div>
+    <div class="result" id="result" hidden><div class="score" id="score"></div><div class="rank" id="rank"></div><div id="rankmsg"></div></div>
+    <div class="row center"><button class="btn primary" id="check">Check my answers</button><button class="btn" id="retry">Start over</button></div>
+  </section>
+
+  <!-- 7 -->
+  <section class="panel" id="v-create" hidden>
+    <div class="lead"><h2>Mission 8: Make Your Own Case</h2>
+      <p>Choose one challenge from each row: a Warm-up, a Detective, and a Master challenge. Tap a square to mark it.</p>
+      <span class="why">Why: using words to create something new is how they become yours.</span></div>
+    <div class="cboard" id="cboard"></div>
+    <div class="box">
+      <h3>Case Writer</h3>
+      <p>Write your own mystery. Each word lights up when you use it. Can you use all 12?</p>
+      <textarea id="story-in" placeholder="It was a dark and stormy night when Detective ___ got a strange call..."></textarea>
+      <div class="row"><b>Words used: <span id="wused">0</span> / 12</b></div>
+      <div class="wl" id="wl"></div>
+    </div>
+  </section>
+
+  <!-- teacher -->
+  <section class="panel" id="v-teach" hidden>
+    <div class="lead"><h2>Teacher Guide</h2><p>A 6-day plan, why each activity works, and the answer key. The printable PDF has the same material.</p></div>
+    <div class="box plan" id="plan"></div>
+    <div class="box methods" id="methods"></div>
+    <div class="box"><h3>Answer Key: Final Exam</h3><div class="key" id="key"></div></div>
+  </section>
+</div>
+
+<script>
+const D = {
+words: [
+ {w:"blemish",pos:"noun",say:"BLEM-ish",def:"A small mark or spot that spoils how something looks.",ex:"There was a tiny blemish on my apple, but it was still crunchy and sweet.",syn:"flaw, spot",ant:"perfection",
+  tip:"Say it like \"blah-mess\": a blemish is a little messy spot.",
+  parts:"one piece: blemish", fam:["blemished","unblemished"],
+  act:"Point to an imaginary spot on your sleeve and frown at it.",
+  yes:"a scratch on a new bike", no:"a spotless, shiny window",
+  img:`<circle class="y" cx="55" cy="52" r="28"/><path class="k" d="M55 24c0-8 4-12 10-14"/><path class="g" d="M57 18c6-8 16-8 20-2-6 6-14 6-20 2z"/><circle class="r" cx="45" cy="56" r="5"/><circle class="k" cx="45" cy="56" r="13"/><path class="k" d="M35 66l-12 12" style="stroke-width:5"/><circle class="k" cx="55" cy="52" r="28"/>`},
+ {w:"blunt",pos:"adjective",say:"BLUNT",def:"1) Not sharp or pointed. 2) Saying something in a very direct way, without trying to be gentle.",ex:"The blunt scissors could not cut through the cardboard.",syn:"dull; frank",ant:"sharp",
+  tip:"A blunt pencil has a round, worn-down tip. Blunt words don't come wrapped in bubble wrap either.",
+  parts:"one piece: blunt", fam:["bluntly","bluntness"],
+  act:"Pretend to cut paper with scissors that won't cut. Push hard, then shrug.",
+  yes:"a butter knife", no:"a brand-new sewing needle",
+  img:`<rect class="y" x="16" y="38" width="62" height="18" rx="2"/><rect class="r" x="8" y="38" width="10" height="18" rx="3"/><path class="p" d="M78 38h14c10 0 14 5 14 9s-4 9-14 9H78z"/><path class="k" d="M78 38h14c10 0 14 5 14 9s-4 9-14 9H78"/><rect class="k" x="8" y="38" width="70" height="18" rx="3"/><path class="k" d="M30 70c8-6 18-6 26 0M86 24l6-8M98 28l8-6"/>`},
+ {w:"capable",pos:"adjective",say:"KAY-puh-bul",def:"Having the skill or power to do something well.",ex:"Maya is capable of solving the hardest puzzle in the book.",syn:"able, skilled",ant:"unable, incapable",
+  tip:"Put on your thinking CAP and you are CAPable!",
+  parts:"cap (hold, take) + able (can be done)", fam:["capability","incapable","capacity"],
+  act:"Flex both arms like a strong hero and nod: \"I can do it.\"",
+  yes:"a lifeguard who swims fast", no:"a kitten trying to drive a bus",
+  img:`<path class="i" d="M22 40l38-16 38 16-38 16z"/><path class="k" d="M98 40v20"/><circle class="r" cx="98" cy="62" r="4"/><path class="y" d="M38 48v14c0 6 10 10 22 10s22-4 22-10V48l-22 9z"/><path class="k" d="M38 48v14c0 6 10 10 22 10s22-4 22-10V48"/><path class="k" d="M50 62l7 6 12-14" style="stroke:var(--good);stroke-width:4"/>`},
+ {w:"conclude",pos:"verb",say:"kun-KLOOD",def:"1) To bring something to an end. 2) To decide something after thinking about the facts.",ex:"After studying the crumbs, the detective concluded that the dog ate the cookies.",syn:"finish; decide",ant:"begin, start",
+  tip:"The conclusion is the last paragraph of your essay. Conclude = The End.",
+  parts:"con (together) + clude (close, shut)", fam:["conclusion","include","exclude"],
+  act:"Close an imaginary book with a loud CLAP and say \"The End.\"",
+  yes:"the final whistle of a game", no:"the first day of school",
+  img:`<path class="k" d="M30 80V14"/><path class="p" d="M30 16h56v34H30z"/><rect class="i" x="30" y="16" width="14" height="11"/><rect class="i" x="58" y="16" width="14" height="11"/><rect class="i" x="44" y="27" width="14" height="12"/><rect class="i" x="72" y="27" width="14" height="12"/><rect class="i" x="30" y="39" width="14" height="11"/><rect class="i" x="58" y="39" width="14" height="11"/><rect class="k" x="30" y="16" width="56" height="34"/><path class="k" d="M14 80h92"/>`},
+ {w:"detect",pos:"verb",say:"dih-TEKT",def:"To notice or discover something that is hard to see, hear, or find.",ex:"The smoke alarm can detect even a little bit of smoke.",syn:"discover, notice",ant:"miss, overlook",
+  tip:"What does a DETECTive do? They DETECT clues!",
+  parts:"de (un-, off) + tect (cover) = uncover", fam:["detective","detection","detector"],
+  act:"Hold up a pretend magnifying glass and squint as you search the floor.",
+  yes:"a dog sniffing out a hidden treat", no:"walking past a clue without seeing it",
+  img:`<ellipse class="i" cx="22" cy="72" rx="5" ry="7"/><ellipse class="i" cx="36" cy="62" rx="5" ry="7"/><ellipse class="i" cx="50" cy="72" rx="5" ry="7"/><circle class="p" cx="72" cy="38" r="20"/><circle class="k" cx="72" cy="38" r="20" style="stroke-width:5"/><ellipse class="r" cx="70" cy="40" rx="6" ry="8"/><path class="k" d="M86 52l16 16" style="stroke-width:7"/><path class="k" d="M64 28c3-3 7-4 10-3" style="stroke:var(--muted)"/>`},
+ {w:"fatigue",pos:"noun",say:"fuh-TEEG",def:"A feeling of being extremely tired.",ex:"After running the 5K race, Jamal felt total fatigue in his legs.",syn:"exhaustion, tiredness",ant:"energy",
+  tip:"Soldiers wear \"fatigues\" when they work all day. Long work brings fatigue.",
+  parts:"from Latin fatigare (to wear out)", fam:["fatigued","indefatigable"],
+  act:"Droop your shoulders, let your arms hang, and give a giant yawn.",
+  yes:"how you feel after a long hike", no:"how you feel after a great night's sleep",
+  img:`<rect class="p" x="14" y="32" width="70" height="36" rx="6"/><rect class="r" x="20" y="38" width="14" height="24" rx="2"/><rect class="k" x="14" y="32" width="70" height="36" rx="6"/><rect class="i" x="84" y="42" width="7" height="16" rx="2"/><text class="t" x="94" y="30">z</text><text class="t" x="102" y="20" style="font-size:12px">z</text><text class="t" x="108" y="12" style="font-size:9px">z</text>`},
+ {w:"festive",pos:"adjective",say:"FES-tiv",def:"Cheerful, colorful, and full of celebration.",ex:"The gym looked festive with balloons, streamers, and music.",syn:"joyful, merry",ant:"gloomy, dull",
+  tip:"FESTive sounds like FESTival. Festivals are festive!",
+  parts:"fest (feast, party) + ive (full of)", fam:["festival","festivity","feast"],
+  act:"Throw imaginary confetti in the air and do a little dance.",
+  yes:"a parade with music and floats", no:"a silent, rainy Monday morning",
+  img:`<ellipse class="r" cx="40" cy="34" rx="14" ry="17"/><ellipse class="y" cx="66" cy="28" rx="14" ry="17"/><ellipse class="g" cx="88" cy="38" rx="12" ry="15"/><path class="k" d="M40 51c2 10-4 18 0 30M66 45c-2 12 4 22 0 36M88 53c2 8-2 16 0 28"/><rect class="y" x="16" y="62" width="5" height="5" transform="rotate(20 18 64)"/><rect class="r" x="104" y="64" width="5" height="5" transform="rotate(-20 106 66)"/><circle class="i" cx="22" cy="14" r="2.5"/><circle class="r" cx="106" cy="14" r="2.5"/>`},
+ {w:"hospitality",pos:"noun",say:"hos-pih-TAL-ih-tee",def:"Being friendly, kind, and welcoming to guests or visitors.",ex:"Grandma showed her hospitality by making hot cocoa for every guest.",syn:"welcome, friendliness",ant:"unfriendliness, hostility",
+  tip:"A good HOSt shows HOSpitality.",
+  parts:"hospit (guest, host) + ality (the quality of)", fam:["host","hospitable","hospital"],
+  act:"Open an imaginary door wide, smile, and wave someone in.",
+  yes:"offering a visitor a snack and a seat", no:"slamming the door on a guest",
+  img:`<rect class="p" x="20" y="10" width="44" height="66"/><rect class="k" x="20" y="10" width="44" height="66"/><path class="y" d="M64 10l26 8v66l-26-8z"/><path class="k" d="M64 10l26 8v66l-26-8z"/><circle class="i" cx="82" cy="50" r="2.5"/><rect class="r" x="14" y="76" width="56" height="8" rx="2"/><path class="k" d="M100 54h10v14c0 4-3 6-5 6s-5-2-5-6zM110 58c4 0 4 6 0 6M103 48c-1-3 2-4 1-7"/>`},
+ {w:"nomad",pos:"noun",say:"NO-mad",def:"A person who moves from place to place instead of living in one home.",ex:"The nomads packed their tents to find fresh grass for their camels.",syn:"wanderer, traveler",ant:"settler",
+  tip:"NO-mad = NO home address. A nomad keeps moving.",
+  parts:"from Greek nomas (roaming to find pasture)", fam:["nomadic"],
+  act:"Pretend to pack a bag, sling it on your back, and walk in place.",
+  yes:"herders who follow their animals to new grass", no:"a family that has lived in one house for 50 years",
+  img:`<circle class="y" cx="96" cy="20" r="9"/><path class="r" d="M14 72l22-36 22 36z"/><path class="k" d="M14 72l22-36 22 36zM36 36v36"/><path class="k" d="M58 76c10-4 20 4 30 0s14-6 22-2" style="stroke-dasharray:4 6"/><path class="k" d="M4 76h112"/>`},
+ {w:"persecute",pos:"verb",say:"PUR-sih-kyoot",def:"To treat someone cruelly or unfairly again and again, often because of who they are or what they believe.",ex:"The Pilgrims sailed to America partly because they were persecuted for their religion.",syn:"mistreat, oppress",ant:"protect, defend",
+  tip:"PERSecute = PERSistent cruelty. Don't mix it up with \"prosecute\" (to take someone to court).",
+  parts:"per (through, all the way) + secute (follow, chase)", fam:["persecution","persecutor"],
+  act:"Hold up one hand like a shield to protect a friend (show the opposite: defend).",
+  yes:"punishing people over and over for their religion", no:"standing up for a classmate who is being picked on",
+  img:`<path class="i" d="M18 26c0-10 14-14 22-8 6-8 22-6 22 4 10 0 12 12 4 14H22c-6 0-8-6-4-10z" style="opacity:.85"/><path class="k" d="M30 42l-4 10M44 42l-4 10M58 42l-4 10"/><circle class="k" cx="40" cy="62" r="5"/><path class="k" d="M40 67v10M34 72h12"/><path class="g" d="M84 40l20 6v14c0 10-10 16-20 20-10-4-20-10-20-20V46z"/><path class="k" d="M84 40l20 6v14c0 10-10 16-20 20-10-4-20-10-20-20V46z"/><path class="k" d="M76 58l6 6 10-12" style="stroke:var(--paper)"/>`},
+ {w:"supreme",pos:"adjective",say:"suh-PREEM",def:"Highest in rank, power, or quality.",ex:"The Supreme Court is the highest court in the United States.",syn:"greatest, top",ant:"lowest",
+  tip:"A \"supreme\" pizza has the MOST toppings. Supreme = the most, the top.",
+  parts:"supr (above, over) + eme (most)", fam:["supremacy","supremely","superior"],
+  act:"Reach both hands as high as you can and stand on tiptoes.",
+  yes:"the very top player in the world", no:"the team in last place",
+  img:`<rect class="p" x="14" y="56" width="28" height="22"/><rect class="y" x="42" y="38" width="36" height="40"/><rect class="p" x="78" y="62" width="28" height="16"/><rect class="k" x="14" y="56" width="28" height="22"/><rect class="k" x="42" y="38" width="36" height="40"/><rect class="k" x="78" y="62" width="28" height="16"/><text class="t" x="53" y="66">1</text><path class="r" d="M60 8l5 10 11 1-8 7 3 11-11-6-11 6 3-11-8-7 11-1z"/>`},
+ {w:"transport",pos:"verb",say:"trans-PORT",def:"To carry people or things from one place to another.",ex:"Big trucks transport fresh food to grocery stores every day.",syn:"carry, move",ant:"leave, keep",
+  tip:"TRANS means \"across\" and PORT means \"carry.\" Transport = carry across.",
+  parts:"trans (across) + port (carry)", fam:["portable","import","export","transfer"],
+  act:"Hold an invisible box, carry it across the room, and set it down.",
+  yes:"a school bus bringing kids to school", no:"a box that stays on the shelf all year",
+  img:`<rect class="y" x="10" y="30" width="56" height="34" rx="3"/><rect class="k" x="10" y="30" width="56" height="34" rx="3"/><path class="r" d="M66 40h22l12 14v10H66z"/><path class="k" d="M66 40h22l12 14v10H66z"/><circle class="p" cx="28" cy="68" r="8"/><circle class="k" cx="28" cy="68" r="8"/><circle class="p" cx="84" cy="68" r="8"/><circle class="k" cx="84" cy="68" r="8"/><path class="k" d="M20 18h70M80 10l10 8-10 8"/>`}
+],
+story:{title:"The Case of the Missing Crown",
+ paras:[
+  "Detective Rosa Ruiz was ready for a [festive] night. The whole town had gathered at the castle for a party, and the queen's [hospitality] was famous: lemonade, music, and warm pie for every guest. But at midnight, a scream rang out. The royal crown was gone! The crown belonged to young Prince Theo, who would be king one day.",
+  "Rosa got to work. She knew she was [capable] of solving any case. Using her magnifying glass, she began to [detect] clues. On the glass case she found a muddy [blemish] shaped like a boot print. Next to it lay a [blunt] butter knife, too dull to cut anything, but perfect for prying open a lid.",
+  "The guards were drooping with [fatigue] after their long day. \"We saw a [nomad] pass through this afternoon,\" one guard yawned. \"He travels from town to town with his camels. It must be him!\" But Rosa shook her head. \"We will not [persecute] a man just because he is a stranger. We need facts.\"",
+  "The boot prints led to the royal stables, where wagons [transport] hay to the farms. Inside a hay cart, Rosa found the crown wrapped in a napkin, right beside the cook's muddy boots. The cook confessed. He had only wanted to wear the crown for one night.",
+  "Rosa smiled. \"After looking at every clue, I [conclude] that the cook did it.\" The next morning, the queen named her the [supreme] detective of the whole kingdom."
+ ],
+ guess:{
+  festive:["full of celebration","quiet and sleepy","scary and dark"],
+  hospitality:["being welcoming to guests","a building for sick people","a type of pie"],
+  capable:["able to do it well","afraid to try","wearing a hat"],
+  detect:["to notice or discover","to hide","to destroy"],
+  blemish:["a small mark or spot","a shiny jewel","a loud noise"],
+  blunt:["not sharp","very long","made of gold"],
+  fatigue:["great tiredness","excitement","hunger"],
+  nomad:["a person who moves from place to place","a police officer","a king"],
+  persecute:["to treat someone cruelly and unfairly","to thank someone","to give someone a prize"],
+  transport:["to carry from place to place","to paint","to keep in one place"],
+  conclude:["to decide after thinking about the facts","to start over","to forget"],
+  supreme:["the very highest","the newest","the smallest"]
+ }},
+yesno:[
+ {w:"blemish",q:"A brand-new phone with a perfect screen has a blemish.",a:false,why:"A perfect screen has no marks, so there is no blemish."},
+ {w:"blunt",q:"A butter knife is blunt.",a:true,why:"Its edge is dull, not sharp."},
+ {w:"capable",q:"A newborn baby is capable of driving a car.",a:false,why:"A baby doesn't have the skill or power to drive."},
+ {w:"conclude",q:"A movie concludes when the credits roll.",a:true,why:"The credits come at the end."},
+ {w:"detect",q:"A dog can detect smells that people can't.",a:true,why:"Dogs notice smells that are hard for us to find."},
+ {w:"fatigue",q:"After a 10-mile hike, you would probably feel fatigue.",a:true,why:"Long, hard work makes you extremely tired."},
+ {w:"festive",q:"A birthday party with balloons and music is festive.",a:true,why:"It is cheerful and full of celebration."},
+ {w:"hospitality",q:"Ignoring a new student at lunch shows hospitality.",a:false,why:"Hospitality means welcoming people, like inviting them to sit with you."},
+ {w:"nomad",q:"A nomad lives in the same house their whole life.",a:false,why:"Nomads move from place to place."},
+ {w:"persecute",q:"Bullying people again and again because of their religion is persecution.",a:true,why:"That is cruel, unfair treatment because of what they believe."},
+ {w:"supreme",q:"The team in last place is the supreme team in the league.",a:false,why:"Supreme means the highest, not the lowest."},
+ {w:"transport",q:"A school bus transports students.",a:true,why:"It carries students from home to school."}
+],
+roots:[
+ {q:"PORT means \"carry.\" What can you do with a portable speaker?",o:["carry it with you","plug it into a wall forever","eat it"],a:0},
+ {q:"TECT means \"cover.\" DE- means \"off.\" So to detect is to...",o:["uncover something","cover something up","build a roof"],a:0},
+ {q:"CLUDE means \"close.\" If you exclude someone, you...",o:["close them out","invite them in","sing to them"],a:0},
+ {q:"FEST means \"party\" or \"feast.\" A festival is...",o:["a big celebration","a math test","a kind of fish"],a:0},
+ {q:"TRANS means \"across.\" To transfer to a new school means to...",o:["move across to the new one","stay at the old one","build a school"],a:0},
+ {q:"HOSPIT means \"guest\" or \"host.\" Why is a hospital called a hospital?",o:["it takes in people who need care","it sells hot dogs","it is very tall"],a:0}
+],
+wyr:[
+ "Would you rather be a nomad who travels the world or the supreme ruler of a castle you can never leave? Use both words in your answer.",
+ "Which is more festive: a pancake breakfast or a talent show? Convince your partner.",
+ "Name something you are capable of now that you weren't capable of in 1st grade.",
+ "If you could transport one thing from home to school every day, what would it be?",
+ "What is the best way to show hospitality to a new student? Act it out.",
+ "When do you feel the most fatigue? What's the cure?",
+ "Is it ever OK to be blunt with a friend? When?",
+ "What could a detective detect in our classroom right now? Find three clues."
+],
+match:[
+ {w:"nomad",clue:"A person who moves from place to place with no single home"},
+ {w:"supreme",clue:"Highest in rank, power, or quality"},
+ {w:"blemish",clue:"A small mark or spot that spoils how something looks"},
+ {w:"transport",clue:"To carry people or things from one place to another"},
+ {w:"detect",clue:"To notice or discover something hard to find"},
+ {w:"capable",clue:"Having the skill or power to do something well"}
+],
+fill:[
+ {w:"fatigue",s:"After hiking all day, Leo was overcome with ____ and fell asleep in the car."},
+ {w:"hospitality",s:"Our neighbors showed great ____ when they invited us in for dinner after the storm."},
+ {w:"festive",s:"The classroom felt ____ with paper snowflakes and holiday music."},
+ {w:"blunt",s:"The knife was so ____ that it squished the tomato instead of slicing it."},
+ {w:"conclude",s:"The school play will ____ with a song from the whole cast."},
+ {w:"persecute",s:"It is wrong to ____ people because of what they believe."}
+],
+synant:[
+ {q:"Which word is a SYNONYM for detect?",o:["hide","discover","forget","build"],a:1},
+ {q:"Which word is an ANTONYM for capable?",o:["skilled","ready","unable","clever"],a:2},
+ {q:"Which word is an ANTONYM for festive?",o:["cheerful","gloomy","noisy","bright"],a:1},
+ {q:"Which word is a SYNONYM for transport?",o:["carry","repair","paint","sell"],a:0},
+ {q:"Which word is an ANTONYM for supreme?",o:["highest","greatest","strongest","lowest"],a:3},
+ {q:"Which word is a SYNONYM for blemish?",o:["gift","flaw","shine","window"],a:1},
+ {q:"Which word is an ANTONYM for nomad?",o:["wanderer","traveler","settler","explorer"],a:2},
+ {q:"Which word is a SYNONYM for fatigue?",o:["exhaustion","excitement","hunger","energy"],a:0}
+],
+pics:["fatigue","hospitality","conclude","detect","supreme"],
+picOpts:{fatigue:["festive","fatigue","nomad","transport"],hospitality:["hospitality","nomad","blunt","persecute"],conclude:["detect","capable","conclude","supreme"],detect:["festive","blemish","nomad","detect"],supreme:["transport","blunt","capable","supreme"]},
+choice:[
+ {lvl:"Warm-up",t:"Word Sketch",d:"Draw your own picture for 3 words. Your picture must be different from the one in the Evidence Board."},
+ {lvl:"Warm-up",t:"Charades Clue",d:"Act out 4 words with no talking. Your partner guesses."},
+ {lvl:"Warm-up",t:"Word Family Tree",d:"Pick a root (port, tect, clude, fest). Draw a tree and hang at least 4 family words on it."},
+ {lvl:"Detective",t:"Comic Strip Case",d:"Make a 4-panel comic that uses at least 5 words. Underline each word."},
+ {lvl:"Detective",t:"Connect Two",d:"Pick two words that seem unrelated (nomad + hospitality). Write 2 sentences explaining how they could connect."},
+ {lvl:"Detective",t:"Wanted Poster",d:"Make a WANTED poster for a word. Include its \"description\" (meaning), \"known associates\" (synonyms) and \"enemies\" (antonyms)."},
+ {lvl:"Master",t:"Write Your Own Case",d:"Write a mystery story with all 12 words. Use the Case Writer below to track them."},
+ {lvl:"Master",t:"Teach It",d:"Make a 1-minute video or mini-lesson teaching a 2nd grader 3 words. Include a gesture for each."},
+ {lvl:"Master",t:"Word Court",d:"Argue a case: \"Is a nomad's life better than living in one town forever?\" Use at least 6 words in your argument."}
+]
+};
+if (typeof module !== "undefined") module.exports = D;
+
+D.ctx = {
+ demo: {
+  sent: "The long trip across the desert brought hunger and fatigue.",
+  word: "fatigue",
+  job: "Look at its neighbor: “hunger and ___.” Hunger is a thing, so the missing word is a thing too. Fatigue is doing the job of a THING (a noun).",
+  opts: [
+   {t:"to tire", ok:false, why:"“brought hunger and to tire” sounds wrong. “To tire” is an action, but we need a thing. Cross it out."},
+   {t:"to travel", ok:false, why:"“brought hunger and to travel” is an action too. Wrong job. Cross it out."},
+   {t:"distance", ok:false, why:"“brought hunger and distance” is a thing, so the job fits. But the trip already has distance. It doesn't bring it like hunger does. Close, but it doesn't match your own guess (tiredness)."},
+   {t:"weariness", ok:true, why:"“brought hunger and weariness” is a thing, it sounds right, and it means tiredness, just like your guess. That's the answer!"}
+  ]
+ },
+ mm: [
+  {w:"blunt", m:[["describing","not sharp","a blunt pencil"],["describing","saying something very directly","a blunt answer"],["ACTION","to make something weaker or softer","Hot cocoa blunted the cold."]],
+   q:"A kind word can blunt the sting of losing a game.", a:2, why:"Here blunt is an action. The kind word makes the sting softer and weaker."},
+  {w:"transport", m:[["ACTION","to carry from place to place","Buses transport students."],["thing","a vehicle that carries people or things","The army transport arrived."],["FEELING","to carry someone away in their imagination","The movie transported me to outer space."]],
+   q:"The beautiful music transported Grandpa back to his childhood.", a:2, why:"Grandpa didn't ride anywhere. The music carried his mind back in time."},
+  {w:"conclude", m:[["action","to end or finish","The show concluded with fireworks."],["ACTION","to decide after looking at the facts","I concluded the dog ate my homework."]],
+   q:"From the muddy paw prints, Mia concluded that the cat had been outside.", a:1, why:"Mia looked at clues (paw prints) and made a decision. Nothing ended."},
+  {w:"detect", m:[["action","to notice something with your senses","The alarm detected smoke."],["ACTION","to discover an idea or answer","Scientists detected a pattern in the data."]],
+   q:"The answer may be detected in the history of the word.", a:1, why:"You can't see or smell an answer. You discover it by thinking. Detected = discovered."},
+  {w:"fatigue", m:[["THING","great tiredness, weariness","Fatigue made me yawn."],["describing (fatigued)","feeling very tired","the fatigued runners"]],
+   q:"Most long journeys involved discomfort and fatigue.", a:0, why:"“discomfort and fatigue” are two things the journey had. Fatigue = weariness (a thing)."},
+  {w:"supreme", m:[["describing","highest in rank or power","the Supreme Court"],["describing","greatest possible, the most","She made a supreme effort to finish."]],
+   q:"Climbing the mountain took supreme courage.", a:1, why:"Courage doesn't have a rank. Supreme here means the greatest amount possible."},
+  {w:"capable", m:[["describing","able to do something","capable of swimming a mile"],["describing","skilled and good at a job","a capable doctor"]],
+   q:"The class pet was left in Leo's capable hands.", a:1, why:"“Capable hands” means hands of a skilled, responsible person."},
+  {w:"festive", m:[["describing","decorated for a celebration","festive lights"],["describing","cheerful and happy","a festive mood"]],
+   q:"Everyone was in a festive mood after we won the game.", a:1, why:"A mood can't be decorated. Festive here means cheerful."},
+  {w:"hospitality", m:[["thing","kindness to guests","Grandma's hospitality"],["thing","the business of hotels and restaurants","She works in hospitality."]],
+   q:"Mom's cousin got a job in the hospitality business at a big hotel.", a:1, why:"This is about hotels as a job, so it's the business meaning."},
+  {w:"nomad", m:[["thing","a person with no fixed home who moves from place to place","desert nomads"],["thing","someone who loves to move around and never stays put","My uncle is a nomad. He moves every year."]],
+   q:"Aunt Jo is a real nomad: she has lived in six cities in five years.", a:1, why:"Aunt Jo has homes, but keeps moving. It's the “loves to move around” meaning."},
+  {w:"persecute", m:[["action","to treat cruelly and unfairly again and again","persecuted for their beliefs"],["LOOK-ALIKE TRAP","prosecute (different word!) = to take someone to court",""]],
+   q:"The king persecuted anyone who disagreed with him.", a:0, why:"The king treated people cruelly again and again. Prosecute (court) is a different word."},
+  {w:"blemish", m:[["thing","a spot or mark on skin, fruit, or a surface","a blemish on the apple"],["thing","something that spoils a good name or record","one late assignment was the only blemish on her record"]],
+   q:"Cheating would be a blemish on the team's good name.", a:1, why:"A name can't have a spot on it. This blemish is something that spoils a reputation."}
+ ],
+ roots: [
+  {root:"portare", rm:"to carry", s:"The ships transported grain across the sea.", w:"transported", o:[["carried",1,"Port = carry. The ships carried grain. Yes!"],["sank",0,"Nothing in the root or the sentence is about sinking."],["a ship",0,"That's a thing. Transported is an action here (it ends in -ed)."],["sold",0,"Ships can carry grain to be sold, but the root means carry, not sell."]]},
+  {root:"tegere", rm:"to cover (de- means un-)", s:"The guard detected a hidden door in the wall.", w:"detected", o:[["built",0,"Uncover isn't build."],["a detective",0,"That's a person (a thing). Detected is an action."],["covered up",0,"Careful! De- flips it: un-cover, not cover."],["discovered",1,"Un-cover = discover. The guard found the door. Yes!"]]},
+  {root:"capere", rm:"to take or hold", s:"Only a capable leader could hold the team together.", w:"capable", o:[["able and skilled",1,"Someone who can take hold of a job is able and skilled. Yes!"],["captured",0,"Captured comes from the same root, but it's an action, and capable is a describing word."],["lazy",0,"That's close to the opposite."],["ability",0,"That's a thing. Capable describes the leader."]]},
+  {root:"festum", rm:"a feast or celebration", s:"The village was festive on the night of the harvest.", w:"festive", o:[["silent",0,"A feast is noisy and fun, not silent."],["a festival",0,"Same root, but that's a thing. Festive describes the village."],["full of celebration",1,"Feast + -ive (full of) = full of celebration. Yes!"],["hungry",0,"Feasts have food, but festive is about the cheerful party feeling."]]}
+ ],
+ levels: [
+  {name:"Level 1: Warm-up Sentences", note:"One sentence at a time. Use the 4 steps.", passage:null, qs:[
+   {s:"The nurse could detect a fever just by touching his forehead.", q:"What is the meaning of the word detect as it is used in the sentence?", o:[["notice",1,"The nurse noticed the fever by touch. It fits, and it's an action like detect."],["a doctor",0,"That's a person (a thing). Detect is an action here: the nurse could ___."],["cure",0,"Touching a forehead can't cure a fever. Read the sentence again."],["hide",0,"That's almost the opposite of detect."]]},
+   {s:"After the long game, fatigue made my legs feel like noodles.", q:"Pick the word that best defines fatigue as it is used in the sentence.", o:[["to rest",0,"“To rest made my legs feel like noodles” sounds wrong. That's an action, and we need a thing."],["excitement",0,"Excitement doesn't make legs feel like noodles after a long game."],["tiredness",1,"Tiredness (a thing) made the legs floppy. It fits."],["speed",0,"Speed is a thing, but it doesn't make legs feel weak."]]},
+   {s:"Mom gave me a blunt answer: “No more video games tonight.”", q:"What is the meaning of the word blunt as it is used in the sentence?", o:[["not sharp",0,"That's the knife meaning. An answer can't be sharp or dull like a knife. Look for the meaning that fits answers."],["very direct",1,"Mom said it straight out with no softening. That's a blunt answer."],["silly",0,"Nothing in the sentence is funny."],["whispered",0,"The sentence doesn't tell us how loud she was."]]},
+   {s:"Trucks transport the apples from the orchard to the market.", q:"Pick the word that best defines transport as it is used in the sentence.", o:[["grow",0,"Trucks can't grow apples."],["carry",1,"Trucks carry apples from one place to another."],["a truck",0,"That's a thing. Here transport is the action trucks do."],["sell",0,"The market sells them. The trucks just move them there."]]}
+  ]},
+  {name:"Level 2: The Mountain Climbers", note:"A short paragraph. Some words use their second meaning!", passage:[
+   "Climbing Mount Everest takes supreme strength. Only the most capable climbers make it to the top. On the way up, the thin air causes terrible fatigue, and many climbers stop to rest after every few steps. A friendly team at base camp offers hospitality: hot soup, warm tents, and a smile. Their kindness blunts the pain of the long, cold nights. When climbers finally reach the top, many say the view transports them to another world."], qs:[
+   {s:null, q:"Pick the word that best defines supreme as it is used in the paragraph.", o:[["smallest",0,"That's the opposite."],["to win",0,"That's an action. Supreme describes the strength."],["greatest",1,"Everest takes the greatest strength possible."],["normal",0,"Everest is not a normal climb. The paragraph says only the most capable make it."]]},
+   {s:null, q:"What is the meaning of the word blunts as it is used in the paragraph?", o:[["not sharp",0,"That's a describing word. Here blunts is an action: their kindness ___ the pain."],["lessens",1,"Kindness makes the pain smaller and softer. That's blunt as an action."],["a knife",0,"That's a thing, and there's no knife in the story."],["makes sharper",0,"That's the opposite. Kindness wouldn't make pain worse."]]},
+   {s:null, q:"Pick the word that best defines transports as it is used in the paragraph.", o:[["drives in a car",0,"Nobody drives on top of Everest! This is the feeling meaning."],["a vehicle",0,"That's a thing. The view transports them: that's an action."],["carries their imagination away",1,"The view is so amazing it feels like another world. The view carries their minds away."],["bores",0,"Nobody climbs Everest to be bored by the view."]]},
+   {s:null, q:"What is the meaning of the word hospitality as it is used in the paragraph?", o:[["a hospital",0,"It looks similar, but it's a different word. The team gives soup and smiles, not medicine."],["to welcome",0,"That's an action. The team offers hospitality: it's a thing they give."],["danger",0,"Soup and warm tents aren't dangerous."],["kindness to guests",1,"Soup, tents, and smiles are kindness to guests."]]}
+  ]},
+  {name:"Level 3: Textbook Level", note:"This one is just like your workbook. Take your time: read the questions first, then the paragraph.", passage:[
+   "Long before trains and airplanes, merchants traveled the Silk Road, a network of trade routes that stretched thousands of miles from China to the Mediterranean Sea. Caravans of camels transported silk, spices, and precious stones across deserts and mountains. After studying old letters and maps, historians have concluded that these routes carried more than goods. They also carried ideas, inventions, and languages.",
+   "The journey was dangerous. Bandits waited along the routes, and sandstorms could appear without warning. Travelers who survived the burning days and freezing nights often arrived in a state of near-total fatigue. Nomads who knew the desert well could detect water where outsiders saw only sand. Some rulers persecuted merchants from distant lands, but in many oasis towns, festive markets welcomed traders. For a merchant, a reputation for honesty was the supreme treasure. A single cheating trader could leave a blemish on the name of a whole city."], qs:[
+   {s:null, q:"What is the meaning of the word transported as it is used in paragraph 1?", o:[["bought",0,"The camels carried the goods. Camels don't shop!"],["carried",1,"The camels carried silk and spices across the deserts."],["a camel",0,"That's a thing. Transported ends in -ed, so it's an action."],["hid",0,"Nothing in the paragraph is about hiding."]]},
+   {s:null, q:"The Latin word claudere means “to close.” The word concluded in paragraph 1 means", o:[["shut a door",0,"Trap! The root means close, but historians didn't close anything. They closed their thinking: they made a decision."],["guessed wildly",0,"They studied letters and maps first, so it wasn't a wild guess."],["decided",1,"After studying the facts, they decided. Closing the question = deciding."],["forgot",0,"They remembered and explained something, so they didn't forget."]]},
+   {s:null, q:"Pick the word that best defines fatigue as it is used in paragraph 2.", o:[["to rest",0,"“A state of near-total to rest” sounds wrong. We need a thing, not an action."],["exhaustion",1,"After burning days and freezing nights, travelers felt exhaustion (a thing)."],["danger",0,"The trip was dangerous, but fatigue describes how the travelers felt."],["a desert",0,"A desert is a place, not a feeling."]]},
+   {s:null, q:"What is the meaning of the word detect as it is used in paragraph 2?", o:[["ignore",0,"That's the opposite. The nomads were good at finding water."],["a detective",0,"That's a person. Here detect is an action: nomads could ___ water."],["drink",0,"They had to find the water before they could drink it."],["discover",1,"Nomads could discover water where others saw only sand."]]},
+   {s:null, q:"Pick the word that best defines persecuted as it is used in paragraph 2.", o:[["treated cruelly",1,"Some rulers treated foreign merchants cruelly. The word but shows the next part is the opposite: welcome."],["welcomed",0,"Watch the word but. The towns welcomed traders, but some rulers did the opposite."],["took to court",0,"That's prosecuted, a look-alike word. Persecuted means treated cruelly."],["paid",0,"Nothing in the sentence is about money."]]},
+   {s:null, q:"What is the meaning of the word blemish as it is used in paragraph 2?", o:[["a pimple",0,"That's the skin meaning. A city's name can't get a pimple! Use the second meaning."],["to spoil",0,"That's an action. Here it's a blemish, a thing the trader leaves."],["a stain on its good name",1,"One cheater could spoil how people think of the whole city."],["a reward",0,"Cheating doesn't earn a reward. It's something bad."]]}
+  ]}
+ ],
+ parent: [
+  ["0:00", "Read just the one sentence with the bold word out loud together. Not the whole passage."],
+  ["0:20", "Ask: “What job is the word doing: a thing, an action, or a describing word?” Hints: after a, the, or and with another thing = thing. Ends in -ed or -s after a person = action."],
+  ["0:40", "Say: “Cover the word with your finger. What word would YOU put there?” Any sensible guess is great. Praise it."],
+  ["1:10", "Read each answer choice inside the sentence. Cross out any with the wrong job first. Then ask, “Which one means the same as your guess?”"],
+  ["1:40", "After she picks, ask, “What clue in the sentence proves it?” Ask this when she's right too, not only when she's wrong."]
+ ],
+ tips: [
+  "Don't give the answer. Ask the next question in the routine instead.",
+  "If she's stuck, make it easier: say a simpler sentence using the same word, then go back.",
+  "Praise the steps (“You crossed out the wrong-job ones, smart!”), not only the right answer.",
+  "10 minutes a day beats an hour once a week. Do 2 or 3 questions at dinner or in the car.",
+  "Know the book's 3 tricks: answers with the wrong job (“to tire” for fatigue), the first dictionary meaning when the passage uses a second one (blunt = lessen), and look-alike words (prosecute, hospital)."
+ ]
+};
+
+D.parts = {
+ cards: [
+  {p:"post-", kind:"prefix", m:"after, behind", trick:"A POST-game snack comes AFTER the game.",
+   ex:[["post","pone","to put off until after"],["post","script","a note written after the letter (P.S.)"],["post","war","after a war"]],
+   img:`<circle class="p" cx="60" cy="45" r="30"/><circle class="k" cx="60" cy="45" r="30"/><path class="k" d="M60 45V24M60 45l14 8"/><path class="r" d="M98 30l12 15-12 15z"/><path class="k" d="M92 45h12"/>`},
+  {p:"spect", kind:"root", m:"to look, to see", trick:"SPECTacles are glasses you LOOK through.",
+   ex:[["in","spect","to look into closely"],["spect","ator","a person who watches"],["re","spect","to look up to someone"]],
+   img:`<path class="p" d="M14 45c16-24 76-24 92 0-16 24-76 24-92 0z"/><path class="k" d="M14 45c16-24 76-24 92 0-16 24-76 24-92 0z"/><circle class="y" cx="60" cy="45" r="15"/><circle class="i" cx="60" cy="45" r="7"/><circle class="k" cx="60" cy="45" r="15"/>`},
+  {p:"port", kind:"root", m:"to carry", trick:"A PORTable speaker is one you can CARRY.",
+   ex:[["ex","port","to carry goods out to another country"],["port","able","easy to carry"],["trans","port","to carry across"]],
+   img:`<rect class="y" x="34" y="34" width="52" height="40" rx="4"/><rect class="k" x="34" y="34" width="52" height="40" rx="4"/><path class="k" d="M48 34V24h24v10"/><path class="k" d="M34 52h52" style="stroke-dasharray:4 4"/>`},
+  {p:"-ity / -ty", kind:"suffix", m:"the state or quality of being (it turns a describing word into a thing)", trick:"Able → abilITY. Honest → honesTY. The ending makes a word you can HAVE.",
+   ex:[["abil","ity","the quality of being able"],["capabil","ity","the power to do something"],["festiv","ity","a happy celebration"]],
+   img:`<path class="y" d="M20 30h54l26 15-26 15H20z"/><path class="k" d="M20 30h54l26 15-26 15H20z"/><circle class="p" cx="82" cy="45" r="4"/><text class="t" x="30" y="51">-ity</text>`},
+  {p:"de-", kind:"prefix", m:"down, away, off, or undo", trick:"DE-frost takes the frost OFF. DE-scend goes DOWN.",
+   ex:[["de","frost","to take the ice off"],["de","scend","to go down"],["de","tect","to un-cover, to discover"]],
+   img:`<path class="k" d="M60 14v52"/><path class="r" d="M44 56l16 22 16-22z"/><path class="k" d="M24 82h72"/>`},
+  {p:"trans-", kind:"prefix", m:"across, through, or beyond", trick:"A TRANS-continental train goes ACROSS the continent.",
+   ex:[["trans","port","to carry across"],["trans","parent","clear enough to see through"],["trans","late","to carry words across into another language"]],
+   img:`<circle class="g" cx="18" cy="60" r="8"/><circle class="r" cx="102" cy="60" r="8"/><path class="k" d="M18 60c20-46 64-46 84 0" style="stroke-dasharray:6 5"/><path class="k" d="M92 50l10 10 4-13"/>`},
+  {p:"ob-", kind:"prefix", m:"against, in the way, or toward", trick:"An OBstacle is something standing IN THE WAY.",
+   ex:[["ob","stacle","something in the way"],["ob","ject","to argue against"],["ob","struct","to block"]],
+   img:`<rect class="r" x="54" y="20" width="14" height="56" rx="2"/><rect class="k" x="54" y="20" width="14" height="56" rx="2"/><path class="k" d="M14 48h32M36 38l10 10-10 10"/><path class="k" d="M76 30l8-6M78 48h10M76 66l8 6"/>`}
+ ],
+ tiles:["trans","port","in","spect","ex","post","script","de","frost","sincer","ity","able","ator","ob","ject"],
+ build:[
+  {m:"to carry across", a:["trans","port"]},
+  {m:"to look into closely, like a detective", a:["in","spect"]},
+  {m:"a note written AFTER the letter is done", a:["post","script"]},
+  {m:"to take the ice OFF the windshield", a:["de","frost"]},
+  {m:"easy to carry", a:["port","able"]},
+  {m:"the quality of being sincere (really meaning it)", a:["sincer","ity"]},
+  {m:"a person who looks on at a game", a:["spect","ator"]},
+  {m:"to throw out a reason AGAINST something; to argue against", a:["ob","ject"]},
+  {m:"to carry goods OUT to another country", a:["ex","port"]}
+ ],
+ practice:[
+  {q:"The prefix post- means “after.” If the game is postponed, it will happen", o:[["later",1,"Post = after, so it moves to a later time."],["earlier",0,"That's the opposite of after."],["never",0,"Postponed games still happen, just later."],["twice",0,"Nothing about after means two times."]]},
+  {q:"The root spect means “to look.” A spectacular fireworks show is", o:[["amazing to look at",1,"Spect = look. It's worth looking at!"],["very loud",0,"The root is about looking, not hearing."],["short",0,"Nothing in spect is about time."],["dangerous",0,"The root is about looking, not danger."]]},
+  {q:"The root port means “to carry.” A porter at a hotel", o:[["carries bags",1,"Port = carry. A porter carries luggage."],["cooks food",0,"Nothing about carrying."],["cleans rooms",0,"Nothing about carrying."],["sings songs",0,"Nothing about carrying."]]},
+  {q:"The suffix -ity means “the state or quality of.” Curiosity is", o:[["to wonder",0,"That's an action. -ity makes a thing (a noun)."],["the quality of being curious",1,"Curious + -ity = the quality of being curious."],["a curious person",0,"That would be a person. -ity names a quality."],["very curious",0,"That's a describing phrase. -ity makes a thing."]]},
+  {q:"The prefix de- means “down” or “off.” When a balloon deflates, the air", o:[["goes out of it",1,"De = off/away. The air goes out."],["fills it up",0,"That's inflate, the opposite."],["turns cold",0,"De- is about going away or down, not temperature."],["changes color",0,"Nothing in de- is about color."]]},
+  {q:"The prefix trans- means “across” or “through.” A transparent window is one you can", o:[["see through",1,"Trans = through. You can see right through it."],["paint",0,"Nothing about through."],["open",0,"Opening isn't seeing through."],["break easily",0,"Trans- doesn't mean weak."]]},
+  {q:"The prefix ob- means “against” or “in the way.” If a fallen tree obstructs the road, it", o:[["blocks it",1,"Ob = in the way. The tree is in the way."],["repairs it",0,"That's the opposite of getting in the way."],["paints it",0,"Nothing about being in the way."],["lights it up",0,"Nothing about being in the way."]]},
+  {q:"Which unit word uses TWO of these parts?", o:[["transport",1,"trans (across) + port (carry) = carry across."],["blunt",0,"Blunt has no prefix, root, or suffix from the list."],["nomad",0,"Nomad doesn't use any of these parts."],["festive",0,"Festive has -ive, not one of these parts."]]}
+ ],
+ exam:[["post-","after"],["spect","to look"],["port","to carry"],["-ity","the quality of"],["de-","down, off, away"],["trans-","across"],["ob-","against, in the way"]]
+};
+
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const W = Object.fromEntries(D.words.map(o => [o.w, o]));
+const art = w => `<svg class="il" viewBox="0 0 120 90" role="img" aria-label="Picture for ${w}">${W[w].img}</svg>`;
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const STEM = {blemish:'blemish',blunt:'blunt',capable:'capab',conclude:'conclu',detect:'detect',fatigue:'fatigu',festive:'festiv',hospitality:'hospitalit',nomad:'nomad',persecute:'persecut',supreme:'suprem',transport:'transport'};
+const hl = (s, w) => esc(s).replace(new RegExp('\\b(' + STEM[w] + '\\w*)', 'i'), '<b>$1</b>');
+const store = {get(k, d){ try { const v = localStorage.getItem('wda-' + k); return v ? JSON.parse(v) : d; } catch(e){ return d; } }, set(k, v){ try { localStorage.setItem('wda-' + k, JSON.stringify(v)); } catch(e){} }};
+
+/* tabs */
+const VIEWS = [['case','Crack the Case'],['board','Evidence Board'],['lab','Word Lab'],['train','Memory Training'],['games','Brain Games'],['context','Words in Context'],['quiz','Final Exam'],['create','Create'],['teach','Teacher']];
+$('#tabs').innerHTML = VIEWS.map(([v, t], i) => `<button role="tab" id="t-${v}" data-view="${v}" aria-selected="${i === 0}" class="${v === 'teach' ? 'teach' : ''}">${v === 'teach' ? '' : `<span class="n">${i + 1}</span>`}${t}</button>`).join('');
+$$('#tabs button').forEach(b => b.addEventListener('click', () => show(b.dataset.view, true)));
+function show(v, scroll){
+  $$('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.view === v));
+  VIEWS.forEach(([x]) => $('#v-' + x).hidden = x !== v);
+  if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+  if (scroll) $('#tabs').scrollIntoView({block: 'nearest'});
+}
+const h0 = location.hash.slice(1); if (VIEWS.some(([v]) => v === h0)) show(h0);
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (VIEWS.some(([v]) => v === h)) show(h); });
+
+/* 1. story */
+let solved = new Set(store.get('solved', []).filter(w => W[w]));
+$('#story').innerHTML = `<h3>${D.story.title}</h3>` + D.story.paras.map((p, i) =>
+  `<p data-p="${i}">${esc(p).replace(/\[(\w+)\]/g, (_, w) => `<button class="cw" data-w="${w}">${w}</button>`)}</p>`).join('') + '<div class="guess" id="guess" hidden></div>';
+function paintStory(){
+  $$('.cw').forEach(b => b.classList.toggle('solved', solved.has(b.dataset.w)));
+  $('#solvedN').textContent = solved.size;
+  $('#meter').innerHTML = D.words.map(o => `<i class="${solved.has(o.w) ? 'on' : ''}"></i>`).join('');
+}
+$$('.cw').forEach(b => b.addEventListener('click', () => (b.classList.contains('active') ? closeGuess(b) : openGuess(b))));
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#guess').hidden) closeGuess($('.cw.active')); });
+function openGuess(btn){
+  const w = btn.dataset.w, g = $('#guess'), o = W[w];
+  $$('.cw').forEach(x => x.classList.toggle('active', x === btn));
+  btn.closest('p').after(g); g.hidden = false;
+  const opts = shuffle(D.story.guess[w].map((t, i) => ({t, ok: i === 0})));
+  clearTimeout(autoT);
+  g.innerHTML = `<div class="gtop"><div><b>Clue word: “${w}”</b>. Reread the sentence. What do you think it means?</div><button class="x" id="gx" aria-label="Close and keep reading">×</button></div>
+    <div class="opts">${opts.map(x => `<button data-ok="${x.ok}">${esc(x.t)}</button>`).join('')}</div><div id="gout"></div>`;
+  g.querySelectorAll('.opts button').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.ok === 'true'){
+      b.classList.add('right'); solved.add(w); store.set('solved', [...solved]); paintStory();
+      $('#gout').innerHTML = `<div class="reveal"><div class="art">${art(w)}</div><div><b style="text-transform:capitalize">${w}</b> <span class="pos">${o.pos}</span><p>${esc(o.def)}</p>
+        <p style="color:var(--muted);font-size:.9rem">${solved.size === D.words.length ? 'Case closed! All 12 clues cracked. Head to Mission 2.' : 'Nice detective work. Tap the green word any time to see this again.'}</p></div></div>
+        <div class="row"><button class="btn primary" id="gkeep">Keep reading</button></div><div class="autobar" aria-hidden="true"><i></i></div>`;
+      $('#gkeep').onclick = () => closeGuess(btn);
+      autoT = setTimeout(() => closeGuess(btn), matchMedia('(prefers-reduced-motion: reduce)').matches ? 9000 : 5000);
+    } else { b.classList.add('wrong'); $('#gout').innerHTML = '<p class="fb no">Not quite. Look at the words right before and after it.</p>'; }
+  }));
+  $('#gx').onclick = () => closeGuess(btn);
+  g.scrollIntoView({block: 'nearest', behavior: 'smooth'});
+}
+let autoT = null;
+function closeGuess(btn){
+  clearTimeout(autoT); $('#guess').hidden = true;
+  $$('.cw').forEach(x => x.classList.remove('active'));
+  if (btn){ btn.title = W[btn.dataset.w].def; btn.focus({preventScroll: true}); btn.scrollIntoView({block: 'nearest', behavior: 'smooth'}); }
+}
+paintStory();
+
+/* 2. evidence board */
+$('#board').innerHTML = D.words.map(o => `
+  <article class="wcard">
+    <div class="art">${art(o.w)}</div>
+    <div class="head"><h3>${o.w}</h3><span class="pos">${o.pos}</span></div>
+    <div class="say">say it: ${esc(o.say)}</div>
+    <p>${esc(o.def)}</p>
+    <p class="ex">${hl(o.ex, o.w)}</p>
+    <div class="yn"><div class="y"><b>Is an example</b>${esc(o.yes)}</div><div class="n"><b>Is NOT an example</b>${esc(o.no)}</div></div>
+    <div class="sa"><span class="s"><b>Synonym:</b> ${esc(o.syn)}</span><span class="a"><b>Antonym:</b> ${esc(o.ant)}</span></div>
+    <div class="tip"><p><strong>Memory trick:</strong> ${esc(o.tip)}</p><p><strong>Act it out:</strong> ${esc(o.act)}</p></div>
+  </article>`).join('');
+
+/* 3. word lab */
+$('#lab').innerHTML = D.words.map(o => `<div class="box"><div class="row" style="justify-content:space-between"><h3 style="text-transform:capitalize">${o.w}</h3><span class="pos">${o.pos}</span></div>
+  <div class="parts">${esc(o.parts)}</div><div class="fam">${o.fam.map(f => `<span>${f}</span>`).join('')}</div></div>`).join('');
+$('#roots').innerHTML = D.roots.map((r, i) => {
+  const o = shuffle(r.o.map((t, j) => ({t, ok: j === r.a})));
+  return `<div class="q"><b>${i + 1}. ${esc(r.q)}</b><div class="opts">${o.map(x => `<button data-ok="${x.ok}">${esc(x.t)}</button>`).join('')}</div></div>`;
+}).join('');
+$$('#roots button').forEach(b => b.addEventListener('click', () => b.classList.add(b.dataset.ok === 'true' ? 'right' : 'wrong')));
+
+/* 4. Leitner training */
+const saved = store.get('boxes', {}) || {};
+let boxes = Object.fromEntries(D.words.map(o => [o.w, saved[o.w] || 1]));
+let mode = 'pic', cur = null, last = null;
+function pickCard(){
+  const pool = D.words.map(o => o.w).filter(w => w !== last);
+  const weights = pool.map(w => ({1: 6, 2: 3, 3: 1})[boxes[w]]);
+  let r = Math.random() * weights.reduce((a, b) => a + b, 0);
+  for (let i = 0; i < pool.length; i++){ r -= weights[i]; if (r <= 0) return pool[i]; }
+  return pool[0];
+}
+function drawCard(){
+  cur = pickCard(); const o = W[cur];
+  $('#fc').classList.remove('flipped');
+  $('#fc-front').innerHTML = mode === 'pic'
+    ? `<div class="art">${art(cur)}</div><small>What word is this? Say it, then tap.</small>`
+    : `<div class="big">${cur}</div><small>What does it mean? Say it, then tap.</small>`;
+  $('#fc-back').innerHTML = `<div class="big">${cur}</div><span class="pos">${o.pos}</span><div>${esc(o.def)}</div><div style="font-style:italic">${esc(o.ex)}</div>`;
+  paintBoxes();
+}
+function paintBoxes(){
+  const n = [1, 2, 3].map(k => Object.values(boxes).filter(v => v === k).length);
+  n.forEach((c, i) => { $('#c' + (i + 1)).textContent = c; $('#b' + (i + 1)).style.width = (c / D.words.length * 100) + '%'; });
+}
+function rate(k){ boxes[cur] = k; store.set('boxes', boxes); last = cur; drawCard(); }
+$('#fc').addEventListener('click', () => $('#fc').classList.toggle('flipped'));
+$('#r1').onclick = () => rate(1); $('#r2').onclick = () => rate(2); $('#r3').onclick = () => rate(3);
+$('#m-pic').onclick = () => { mode = 'pic'; $('#m-pic').setAttribute('aria-pressed', true); $('#m-word').setAttribute('aria-pressed', false); drawCard(); };
+$('#m-word').onclick = () => { mode = 'word'; $('#m-word').setAttribute('aria-pressed', true); $('#m-pic').setAttribute('aria-pressed', false); drawCard(); };
+$('#treset').onclick = () => { boxes = Object.fromEntries(D.words.map(o => [o.w, 1])); store.set('boxes', boxes); drawCard(); };
+drawCard();
+
+/* 5. games */
+let ynOrder = shuffle(D.yesno), ynI = 0, streak = 0;
+function ynShow(){ const q = ynOrder[ynI % ynOrder.length]; $('#ynq').textContent = q.q; $('#ynfb').textContent = ''; $('#ynfb').className = 'fb'; $('#yes').hidden = $('#no').hidden = false; $('#ynnext').hidden = true; }
+function ynAns(v){
+  const q = ynOrder[ynI % ynOrder.length], ok = v === q.a;
+  streak = ok ? streak + 1 : 0; $('#streak').textContent = streak;
+  $('#ynfb').textContent = (ok ? 'Correct! ' : 'Not this time. ') + q.why; $('#ynfb').className = 'fb ' + (ok ? 'ok' : 'no');
+  $('#yes').hidden = $('#no').hidden = true; $('#ynnext').hidden = false; $('#ynnext').focus();
+}
+$('#yes').onclick = () => ynAns(true); $('#no').onclick = () => ynAns(false);
+$('#ynnext').onclick = () => { ynI++; ynShow(); };
+ynShow();
+const boldWord = s => esc(s).replace(new RegExp('\\b(' + Object.values(STEM).join('|') + ')\\w*', 'gi'), '<u>$&</u>');
+let pOrder = shuffle(D.wyr), pI = 0;
+const pShow = () => $('#prompt').innerHTML = boldWord(pOrder[pI % pOrder.length]);
+$('#pnext').onclick = () => { pI++; pShow(); }; pShow();
+let tInt = null;
+$('#tstart').onclick = () => {
+  clearInterval(tInt); let s = 60; const f = () => $('#timer').textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; f();
+  tInt = setInterval(() => { s--; f(); if (s <= 0){ clearInterval(tInt); $('#timer').textContent = 'Switch!'; } }, 1000);
+};
+
+
+/* 6. words in context */
+const C = D.ctx, L = 'abcd';
+function qHTML(q, id){
+  return `<div class="cqi" data-id="${id}"><p class="qq">${q.q}</p>${q.s ? `<p class="qs">“${esc(q.s)}”</p>` : ''}
+    <div class="olist">${q.o.map((o, j) => `<button data-ok="${o[1]}" data-why="${esc(o[2])}"><span class="lt">${L[j]}</span>${esc(o[0])}</button>`).join('')}</div>
+    <p class="expl" aria-live="polite"></p></div>`;
+}
+function wireQs(root, onFirst){
+  root.querySelectorAll('.cqi').forEach(qi => {
+    let tried = false;
+    qi.querySelectorAll('.olist button').forEach(b => b.addEventListener('click', () => {
+      const ok = b.dataset.ok === '1';
+      if (!tried){ tried = true; onFirst && onFirst(ok); }
+      b.classList.add(ok ? 'right' : 'wrong');
+      const ex = qi.querySelector('.expl'); ex.className = 'expl ' + (ok ? 'ok' : 'no');
+      ex.textContent = (ok ? 'Yes! ' : 'Not this one. ') + b.dataset.why + (ok ? '' : ' Try another.');
+      if (ok) qi.querySelectorAll('.olist button').forEach(x => x.disabled = true);
+    }));
+  });
+}
+/* demo stepper */
+let dStep = 0;
+function drawDemo(){
+  const d = C.demo, parts = [];
+  const sentHL = esc(d.sent).replace(d.word, `<mark>${d.word}</mark>`);
+  parts.push(`<div class="dstep"><span class="sn">1</span><div><b>FIND it.</b> <span class="dsent">${sentHL}</span></div></div>`);
+  if (dStep >= 1) parts.push(`<div class="dstep"><span class="sn">2</span><div><b>What's its JOB?</b> ${esc(d.job)}</div></div>`);
+  if (dStep >= 2) parts.push(`<div class="dstep"><span class="sn">3</span><div><b>COVER it.</b> <span class="dsent">${esc(d.sent).replace(d.word, '<span class="blankw">______</span>')}</span>
+     <div class="row" style="margin-top:6px"><label for="myguess">My word:</label><input id="myguess" class="inp" placeholder="e.g. tiredness"></div></div></div>`);
+  if (dStep >= 3) parts.push(`<div class="dstep"><span class="sn">4</span><div><b>SWAP test.</b> Tap each choice to try it in the sentence.
+     <div class="olist" id="dopts">${d.opts.map((o, j) => `<button data-j="${j}"><span class="lt">${L[j]}</span>${esc(o.t)}</button>`).join('')}</div><p class="dsent" id="dswap"></p><p class="expl" id="dwhy"></p></div></div>`);
+  $('#demo').innerHTML = parts.join('');
+  $('#demoNext').hidden = dStep >= 3;
+  if (dStep >= 3) $$('#dopts button').forEach(b => b.addEventListener('click', () => {
+    const o = d.opts[+b.dataset.j];
+    b.classList.add(o.ok ? 'right' : 'wrong');
+    $('#dswap').innerHTML = esc(d.sent).replace(d.word, `<mark>${esc(o.t)}</mark>`);
+    $('#dwhy').className = 'expl ' + (o.ok ? 'ok' : 'no'); $('#dwhy').textContent = o.why;
+  }));
+}
+$('#demoNext').onclick = () => { dStep++; drawDemo(); };
+$('#demoReset').onclick = () => { dStep = 0; drawDemo(); };
+drawDemo();
+/* multiple meanings */
+$('#mm').innerHTML = C.mm.map((x, i) => `<div class="mmc"><div class="row" style="justify-content:space-between"><h3 style="text-transform:capitalize">${x.w}</h3><div class="mini art">${art(x.w)}</div></div>
+  <ol class="mlist">${x.m.map(m => `<li><span class="job">${esc(m[0])}</span> ${esc(m[1])}${m[2] ? `<br><i>${esc(m[2])}</i>` : ''}</li>`).join('')}</ol>
+  <div class="cqi"><p class="qq">Which meaning? <span class="qs">“${esc(x.q)}”</span></p>
+  <div class="olist">${x.m.map((m, j) => `<button data-ok="${j === x.a ? 1 : 0}" data-why="${esc(j === x.a ? x.why : 'Look again. ' + x.why)}"><span class="lt">${j + 1}</span>${esc(m[1].split(' (')[0])}</button>`).join('')}</div><p class="expl"></p></div></div>`).join('');
+$$('#mm .cqi').forEach(qi => qi.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+  const ok = b.dataset.ok === '1'; b.classList.add(ok ? 'right' : 'wrong');
+  const ex = qi.querySelector('.expl'); ex.className = 'expl ' + (ok ? 'ok' : 'no'); ex.textContent = ok ? 'Yes! ' + b.dataset.why : 'Not this one. Try another.';
+  if (ok) qi.querySelectorAll('button').forEach(x => x.disabled = true);
+})));
+/* root clues */
+$('#rootq').innerHTML = C.roots.map((r, i) => qHTML({q: `${i + 1}. The Latin word <i>${r.root}</i> means “${esc(r.rm)}.” The word <b>${r.w}</b> in this sentence means`, s: r.s, o: r.o}, 'r' + i)).join('');
+wireQs($('#rootq'));
+/* levels */
+$('#levels').innerHTML = C.levels.map((lv, li) => `<div class="box lvlbox" id="lv${li}"><div class="row" style="justify-content:space-between"><h3>${lv.name}</h3><span class="chip">First try: <span class="ft">0</span> / ${lv.qs.length}</span></div><p style="color:var(--muted)">${lv.note}</p>
+  ${lv.passage ? `<div class="passage">${lv.passage.map((p, k) => `<p><span class="pn">${k + 1}</span>${boldVocab(p)}</p>`).join('')}</div>` : ''}
+  <div class="cq">${lv.qs.map((q, qi) => qHTML({q: `${qi + 1}. ${hlQ(q.q)}`, s: q.s, o: q.o}, li + '-' + qi)).join('')}</div>
+  <p class="lvdone" hidden></p></div>`).join('');
+function boldVocab(p){ return esc(p).replace(new RegExp('\\b(' + Object.values(STEM).join('|') + ')\\w*', 'gi'), '<b>$&</b>'); }
+function hlQ(q){ return esc(q).replace(/(the word )(\w+)( as| in)/gi, '$1<b>$2</b>$3').replace('claudere', '<i>claudere</i>'); }
+C.levels.forEach((lv, li) => {
+  const box = $('#lv' + li); let first = 0, done = 0;
+  wireQs(box, ok => {
+    if (ok) first++; done++; box.querySelector('.ft').textContent = first;
+    if (done === lv.qs.length){ const m = box.querySelector('.lvdone'); m.hidden = false;
+      m.textContent = first === lv.qs.length ? 'Perfect! You are ready for the next level.' : first >= lv.qs.length / 2 ? 'Nice work! Read the explanations for the ones you missed, then move on.' : 'Good practice. Go back to the 4 steps and the Secret Identities, then try this level again tomorrow.'; }
+  });
+});
+/* parent guide */
+$('#parent').innerHTML = C.parent.map(p => `<div class="pt"><span class="tm">${p[0]}</span><span>${esc(p[1])}</span></div>`).join('');
+$('#ptips').innerHTML = C.tips.map(t => `<li>${esc(t)}</li>`).join('');
+
+/* word parts (Mission 3) */
+const P = D.parts;
+const pArt = img => `<svg class="il" viewBox="0 0 120 90" aria-hidden="true">${img}</svg>`;
+$('#pcards').innerHTML = P.cards.map(c => `<div class="pc"><div class="top2"><div class="pic">${pArt(c.img)}</div><div><h4>${c.p}</h4><span class="pos">${c.kind}</span></div></div>
+  <div class="mean">means: ${esc(c.m)}</div>
+  <ul>${c.ex.map(e => `<li>${e[0] === c.p.split(' ')[0].replace(/-/g, '') ?`<span class="hi">${e[0]}</span>${e[1]}` : `${e[0]}<span class="hi">${e[1]}</span>`}: ${esc(e[2])}</li>`).join('')}</ul>
+  <div class="trick"><strong>Memory trick:</strong> ${esc(c.trick)}</div></div>`).join('');
+let bI = 0, bPick = [], bDone = new Set();
+$('#bTotal').textContent = P.build.length;
+function bDraw(){
+  const it = P.build[bI % P.build.length];
+  $('#bMean').textContent = `${(bI % P.build.length) + 1}. “${it.m}”`;
+  $('#bSlot').innerHTML = bPick.length ? bPick.map(p => `<span class="part">${p}</span>`).join('<span>+</span>') : '<span class="ph">Tap parts below</span>';
+  $('#bTiles').innerHTML = P.tiles.map((x, i) => `<button class="tile" data-i="${i}" ${bPick.includes(x) ? 'disabled' : ''}>${x}</button>`).join('');
+  $$('#bTiles .tile').forEach(b => b.onclick = () => { bPick.push(P.tiles[+b.dataset.i]); bDraw(); });
+}
+$('#bClear').onclick = () => { bPick = []; $('#bFb').textContent = ''; bDraw(); };
+$('#bNext').onclick = () => { $('#bNext').textContent = 'Skip / next'; bI++; bPick = []; $('#bFb').textContent = ''; bDraw(); };
+$('#bCheck').onclick = () => {
+  const it = P.build[bI % P.build.length], ok = bPick.join('+') === it.a.join('+');
+  $('#bFb').className = 'expl ' + (ok ? 'ok' : 'no');
+  if (ok){ bDone.add(bI % P.build.length); $('#bScore').textContent = bDone.size; $('#bFb').textContent = `Yes! ${it.a.join(' + ')} = ${it.a.join('')}. Press “Next word” to keep going.`; $('#bNext').textContent = 'Next word'; }
+  else $('#bFb').textContent = bPick.length ? 'Not quite. Look at the meaning again: which part means that? Press Clear and try again.' : 'Tap some parts first.';
+};
+bDraw();
+$('#pprac').innerHTML = P.practice.map((q, i) => qHTML({q: `${i + 1}. ${esc(q.q)}`, s: null, o: shuffle(q.o)}, 'pp' + i)).join('');
+let ppFirst = 0; wireQs($('#pprac'), ok => { if (ok){ ppFirst++; $('#ppFt').textContent = ppFirst; } });
+
+/* 7. quiz */
+const sorted = a => [...a].sort();
+const opt = list => '<option value="">choose a word</option>' + list.map(w => `<option value="${w}">${w}</option>`).join('');
+const mW = sorted(D.match.map(m => m.w)), fW = sorted(D.fill.map(f => f.w));
+$('#qa').innerHTML = D.match.map((m, i) => `<li data-ans="${m.w}"><div class="qrow"><span class="clue">${esc(m.clue)}</span><select id="a${i}" aria-label="Answer for clue ${i + 1}">${opt(mW)}</select><span class="mark"></span></div></li>`).join('');
+$('#bank').innerHTML = fW.map(w => `<span class="chip">${w}</span>`).join('');
+$('#qb').innerHTML = D.fill.map((f, i) => `<li data-ans="${f.w}"><div class="qrow"><span class="clue">${esc(f.s)}</span><select id="b${i}" aria-label="Answer for sentence ${i + 1}">${opt(fW)}</select><span class="mark"></span></div></li>`).join('');
+$('#qc').innerHTML = D.synant.map((q, i) => `<li data-ans="${q.a}"><div>${esc(q.q).replace(/(SYNONYM|ANTONYM)/, '<b>$1</b>')} <span class="mark"></span></div><div class="ropts">${q.o.map((o, j) => `<label><input type="radio" name="c${i}" id="c${i}_${j}" value="${j}">${'ABCD'[j]}. ${o}</label>`).join('')}</div></li>`).join('');
+$('#qd').innerHTML = D.pics.map((w, i) => `<li data-ans="${w}"><div class="art">${art(w).replace(/aria-label="[^"]*"/, 'aria-label="Mystery picture ' + (i + 1) + '"')}</div><select id="d${i}" aria-label="Word for picture ${i + 1}">${opt(D.picOpts[w])}</select><span class="mark"></span></li>`).join('');
+$('#qe').innerHTML = D.parts.exam.map((e, i) => `<li data-ans="${e[1]}"><div class="qrow"><span class="clue"><b style="font-family:var(--f-display);font-size:1.15rem">${e[0]}</b> means</span><select id="e${i}" aria-label="Meaning of ${e[0]}">${'<option value="">choose a meaning</option>' + [...D.parts.exam.map(x => x[1])].sort().map(m => `<option value="${m}">${m}</option>`).join('')}</select><span class="mark"></span></div></li>`).join('');
+$$('#qc input').forEach(r => r.addEventListener('change', () => r.closest('.ropts').querySelectorAll('label').forEach(l => l.classList.toggle('picked', l.contains(r)))));
+const grade = (li, ok, t) => { li.classList.toggle('right', !!ok); li.classList.toggle('wrong', !ok); li.querySelector('.mark').textContent = t; };
+$('#check').onclick = () => {
+  let pts = 0;
+  $$('#qa li, #qb li, #qd li, #qe li').forEach(li => { const v = li.querySelector('select').value, ok = v === li.dataset.ans; grade(li, ok, ok ? 'Solved!' : (v ? 'Look again' : 'Pick a word')); if (ok) pts++; });
+  $$('#qc li').forEach(li => { const c = li.querySelector('input:checked'), ok = c && c.value === li.dataset.ans; grade(li, ok, ok ? 'Solved!' : (c ? 'Look again' : 'Pick one')); if (ok) pts++; });
+  const total = D.match.length + D.fill.length + D.synant.length + D.pics.length + D.parts.exam.length, p = pts / total;
+  const [rank, msg] = p === 1 ? ['Rank: Master Detective', 'Perfect score. Every case cracked!']
+    : p >= .85 ? ['Rank: Senior Detective', 'Excellent work. Fix the red ones and press Check again.']
+    : p >= .65 ? ['Rank: Junior Detective', 'Good investigating. Review the red clues on the Evidence Board, then try again.']
+    : ['Rank: Detective in Training', 'Every detective starts somewhere. Do some Memory Training and come back.'];
+  $('#score').textContent = `${pts} / ${total}`; $('#rank').textContent = rank; $('#rankmsg').textContent = msg;
+  $('#result').hidden = false; $('#result').scrollIntoView({behavior: 'smooth', block: 'center'});
+};
+$('#retry').onclick = () => {
+  $$('#v-quiz select').forEach(s => s.value = ''); $$('#v-quiz input').forEach(r => r.checked = false);
+  $$('#v-quiz label').forEach(l => l.classList.remove('picked'));
+  $$('#v-quiz li').forEach(li => { li.classList.remove('right', 'wrong'); li.querySelector('.mark').textContent = ''; });
+  $('#result').hidden = true; $('#v-quiz').scrollIntoView({behavior: 'smooth'});
+};
+
+/* 7. create */
+let picks = new Set(store.get('picks', []));
+$('#cboard').innerHTML = D.choice.map((c, i) => `<button class="cc" data-i="${i}" aria-pressed="${picks.has(i)}"><span class="l">${c.lvl}</span><b>${c.t}</b><span>${esc(c.d)}</span></button>`).join('');
+$$('.cc').forEach(b => b.addEventListener('click', () => { const i = +b.dataset.i; picks.has(i) ? picks.delete(i) : picks.add(i); b.setAttribute('aria-pressed', picks.has(i)); store.set('picks', [...picks]); }));
+const ta = $('#story-in'); ta.value = store.get('story', '');
+$('#wl').innerHTML = D.words.map(o => `<span data-w="${o.w}">${o.w}</span>`).join('');
+function scan(){
+  let n = 0;
+  $$('#wl span').forEach(s => { const on = new RegExp('\\b' + STEM[s.dataset.w], 'i').test(ta.value); s.classList.toggle('on', on); if (on) n++; });
+  $('#wused').textContent = n; store.set('story', ta.value);
+}
+ta.addEventListener('input', scan); scan();
+
+/* teacher */
+$('#plan').innerHTML = '<h3>6-Day Plan (about 20 minutes a day)</h3>' + [
+  ['Day 1', ['Mission 1: read the mystery aloud together. Students guess each word from context before checking.', 'Mission 2: tour the Evidence Board. Do every "Act it out" move as a class.']],
+  ['Day 2', ['Mission 3: Word Lab. Build word families on the board (port, tect, clude, fest, hospit).', 'Mission 4: 5 minutes of Memory Training in pairs, picture mode.']],
+  ['Day 3', ['Mission 5: Yes or No as a whole-class game (thumbs up / thumbs down), then Partner Talk with the timer.', 'Vocabulary charades: one student acts, the class guesses.']],
+  ['Day 4', ['Mission 6: Words in Context. Model the 4-step routine with the demo, then do Secret Identities and Level 1 together.', 'Mission 4 again, word mode, for 5 minutes.']],
+  ['Day 5', ['Mission 6, Levels 2 and 3. Students say the 4 steps out loud on every question.', 'Mission 8: students choose their choice-board challenges.']],
+  ['Day 6', ['Mission 7: Final Exam (interactive or printed), then the workbook\'s Words in Context page.', 'Share choice-board work. Revisit the words in 1 week and again in 1 month.']]
+].map(([d, l]) => `<div class="day"><b>${d}</b><ul>${l.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+$('#methods').innerHTML = `<h3>Why these activities work</h3><ul>
+  <li><b>Context first (Mission 1).</b> Students infer meaning from a story before being told, the way strong readers meet new words.</li>
+  <li><b>Dual coding and movement (Mission 2).</b> Each word is paired with a picture and a gesture, so students store it as both an image and words. Kid-friendly explanations, examples, and non-examples follow Beck and McKeown's robust vocabulary approach.</li>
+  <li><b>Morphology (Mission 3).</b> Teaching roots and affixes lets students decode new words on their own.</li>
+  <li><b>Retrieval and spaced practice (Mission 4).</b> Recalling before flipping, with a simple Leitner box system that repeats hard words more often.</li>
+  <li><b>Deep processing and talk (Mission 5).</b> Yes/No judgments and partner prompts make students explain and use the words, not just recognize them.</li>
+  <li><b>Words in context (Mission 6).</b> Workbook questions ask what a word means in a specific sentence, often a second or figurative meaning, with wrong-part-of-speech traps. A spoken routine (find, job, cover, swap) and graded passages build this step by step.</li>
+  <li><b>Choice and creation (Mission 8).</b> Leveled choice boards and writing their own case let students use the words for real and pick their challenge.</li>
+</ul>
+<p style="font-size:.9rem;color:var(--muted)">Further reading: <a href="https://www.readingrockets.org/topics/vocabulary/articles/four-practical-principles-enhancing-vocabulary-instruction" target="_blank" rel="noopener">Four practical principles for vocabulary instruction</a> (Reading Rockets) and <a href="https://researchsites.pitt.edu/ifl/news/robust-vocab" target="_blank" rel="noopener">Robust Vocabulary Instruction</a> (University of Pittsburgh).</p>`;
+$('#key').innerHTML = `
+  <div><b>Part A</b><ol>${D.match.map(m => `<li>${m.w}</li>`).join('')}</ol></div>
+  <div><b>Part B</b><ol>${D.fill.map(f => `<li>${f.w}</li>`).join('')}</ol></div>
+  <div><b>Part C</b><ol>${D.synant.map(q => `<li>${'ABCD'[q.a]}. ${q.o[q.a]}</li>`).join('')}</ol></div>
+  <div><b>Part D</b><ol>${D.pics.map(w => `<li>${w}</li>`).join('')}</ol></div>
+  <div><b>Part E</b><ol>${D.parts.exam.map(e => `<li>${e[0]} = ${e[1]}</li>`).join('')}</ol></div>`;
+</script>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liv's Learning Trail</title>
+<meta name="claude:search" content="A kid-friendly learning hub drawn as a trail with stops, where each stop is a lesson card linking to an interactive lesson. A student opens lessons, marks them finished and collects stars. Bright, playful map-like trail design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap">
+<style>
+/* VOICE  occasion: a kid's adventure, bright and friendly, easy to tap
+   IDEA   a hiking trail map from a park ranger station; each lesson is a stop on the trail
+   PICTURE a sunny hillside with a winding trail, a flag at every lesson, dashed stops for lessons still to come
+   COLOUR sky blue, meadow green, sunshine yellow accent, coral flags; night is the same hill under stars
+   TYPE   Fredoka display + Nunito text (matches the Word Detective lesson)
+   LAYOUT title strip, full-width trail picture, then big lesson cards in a grid; phone stacks into one column */
+:root{color-scheme:light dark;
+  --sky:light-dark(#8ED3F5,#14244A);--sky2:light-dark(#D8F1FF,#26386B);
+  --hill1:light-dark(#7CC66B,#2E5E45);--hill2:light-dark(#5BAF55,#244C38);--hill3:light-dark(#3E9346,#1A3B2B);
+  --path:light-dark(#F6DFA6,#B89B5E);--bg:light-dark(#FFFFFF,#0E1830);--card:light-dark(#FFFFFF,#18264A);
+  --ink:light-dark(#16233F,#EEF3FB);--muted:light-dark(#4D5B75,#A9B6CE);--line:light-dark(#D4DEEA,#304066);
+  --sun:#FFC93C;--sun-ink:#3A2A00;--flag:light-dark(#E2573B,#FF7A5C);--good:light-dark(#1E8F6E,#3CC79D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 "Nunito","Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif;margin:0;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--flag);outline-offset:3px}
+.pad{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+header{background:var(--sky);padding-top:clamp(20px,3vw,36px)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;justify-content:space-between}
+h1{font-size:clamp(2rem,6vw,3.25rem)}
+.top p{margin-top:6px;font-size:1.1rem;font-weight:700}
+.score{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:999px;padding:8px 18px 8px 10px;font-weight:800;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.score .star{width:34px;height:34px}
+.fig{position:relative;height:clamp(260px,34vw,400px);background:linear-gradient(var(--sky),var(--sky2))}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.fig svg text{font:700 15px "Fredoka",system-ui,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--card);stroke-width:5px;stroke-linejoin:round}
+.stop{cursor:pointer}
+.stop:hover .pin,.stop:focus .pin{transform:scale(1.12)}
+.pin{transform-box:fill-box;transform-origin:50% 100%;transition:transform .15s}
+main{padding-block:clamp(28px,4vw,56px)}
+h2{font-size:clamp(1.6rem,4vw,2.2rem);margin-bottom:6px}
+.lead{color:var(--muted);margin-bottom:22px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:20px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:22px;padding:0;display:flex;flex-direction:column;overflow:hidden}
+.card .art{height:120px;display:grid;place-items:center;position:relative}
+.card .art svg{width:84px;height:84px}
+.card .num{position:absolute;top:12px;left:14px;background:var(--card);color:var(--ink);border-radius:999px;padding:2px 12px;font:600 .9rem "Fredoka",sans-serif}
+.card .done-tag{position:absolute;top:12px;right:14px;background:var(--sun);color:var(--sun-ink);border-radius:999px;padding:2px 12px;font:600 .9rem "Fredoka",sans-serif}
+.card .body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.chip{align-self:flex-start;font-weight:800;font-size:.85rem;border-radius:999px;padding:2px 10px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--ink)}
+.card h3{font-size:1.5rem}
+.card ul{margin:0;padding-left:1.1em;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--sun);color:var(--sun-ink);font:600 1.1rem "Fredoka",sans-serif;text-decoration:none;box-shadow:0 4px 0 #D9A21C}
+.go:hover{filter:brightness(1.05)}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #D9A21C}
+.mark{min-height:48px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 1rem "Nunito",sans-serif;cursor:pointer}
+.mark[aria-pressed=true]{border-color:var(--good);color:var(--good)}
+.soon{border-style:dashed;background:transparent}
+.soon .art{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--line) 50%,transparent) 0 10px,transparent 10px 20px)}
+.soon h3{color:var(--muted)}
+footer{border-top:2px solid var(--line);padding-block:22px;color:var(--muted);font-size:.95rem}
+@media(max-width:600px){.fig{height:250px}.fig svg text{font-size:13px}.score{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){.pin{transition:none}.sunrays{animation:none!important}}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="pad"><div class="in top">
+    <div>
+      <h1>Liv's Learning Trail</h1>
+      <p>Pick a flag, start the adventure, and collect a star for every lesson you finish.</p>
+    </div>
+    <div class="score" aria-live="polite">
+      <svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#FFC93C" stroke="#D9A21C" stroke-width="1.2" stroke-linejoin="round"/></svg>
+      <span id="score">0 stars</span>
+    </div>
+  </div></div>
+  <div class="fig" id="fig"><svg id="trail" role="img" aria-label="A trail map with one flag for each lesson"></svg></div>
+</header>
+
+<main class="pad"><div class="in">
+  <h2>Your lessons</h2>
+  <p class="lead">Tap the yellow button to open a lesson. When you finish one, tap "I finished it!" to earn your star.</p>
+  <div class="grid" id="grid"></div>
+</div></main>
+
+<footer class="pad"><div class="in">New lessons get added to the trail as we go. Check back for the next flag!</div></footer>
+
+<script>
+{
+/* ---- To add a lesson: copy one block below, change the words and the link. That's it. ---- */
+const LESSONS = [
+  {
+    id: "word-detective",
+    title: "Word Detective Academy",
+    subject: "Vocabulary",
+    color: "#E2573B",
+    icon: "magnifier",
+    url: "word-detective/index.html",
+    about: "Crack a mystery full of 12 secret words, then train your brain to keep them.",
+    bits: ["8 missions, from the case file to the final exam", "Word parts, memory cards and brain games", "Make your own case at the end"]
+  },
+  {
+    id: "explorers-quest",
+    title: "Explorer's Quest",
+    subject: "Social Studies",
+    color: "#0B6E79",
+    icon: "compass",
+    url: "explorers-quest/index.html",
+    about: "Sail with Marco Polo, Vasco da Gama and Columbus, and get ready for Mrs. Litz's quiz.",
+    bits: ["6 missions with gold coins to earn", "Find places and draw routes on a real map", "Columbian Exchange sort and a final quiz"]
+  }
+];
+const COMING = 1; // how many "coming soon" flags to show after the real lessons
+
+const ICONS = {
+  magnifier: c => `<circle cx="34" cy="34" r="20" fill="#fff" stroke="${c}" stroke-width="7"/><circle cx="28" cy="28" r="6" fill="${c}" opacity=".25"/><path d="M49 49l20 20" stroke="${c}" stroke-width="10" stroke-linecap="round"/>`,
+  book: c => `<path d="M12 18h24c4 0 6 3 6 6v44c0-3-2-5-6-5H12z" fill="#fff" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><path d="M72 18H48c-4 0-6 3-6 6v44c0-3 2-5 6-5h24z" fill="#fff" stroke="${c}" stroke-width="5" stroke-linejoin="round"/>`,
+  numbers: c => `<rect x="10" y="10" width="64" height="64" rx="14" fill="#fff" stroke="${c}" stroke-width="6"/><path d="M28 30h28M42 16v28M26 56h32M26 66h32" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`,
+  rocket: c => `<path d="M42 8c14 10 18 28 12 48H30C24 36 28 18 42 8z" fill="#fff" stroke="${c}" stroke-width="5"/><circle cx="42" cy="32" r="7" fill="${c}"/><path d="M30 56l-10 14h16M54 56l10 14H48" fill="${c}"/>`,
+  compass: c => `<circle cx="42" cy="42" r="32" fill="#fff" stroke="${c}" stroke-width="6"/><path d="M42 16l8 26-8 26-8-26z" fill="${c}"/><path d="M42 42l8 0-8 26-8-26z" fill="#fff" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><circle cx="42" cy="42" r="4" fill="#fff" stroke="${c}" stroke-width="3"/>`,
+  question: c => `<circle cx="42" cy="42" r="32" fill="#fff" stroke="${c}" stroke-width="6"/><text x="42" y="56" font-size="40" font-family="Fredoka,sans-serif" font-weight="700" text-anchor="middle" fill="${c}">?</text>`
+};
+
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+let done = {};
+try { done = JSON.parse(localStorage.getItem("liv-trail-done") || "{}"); } catch (e) { done = {}; }
+const save = () => { try { localStorage.setItem("liv-trail-done", JSON.stringify(done)); } catch (e) {} };
+
+const grid = document.getElementById("grid");
+const scoreEl = document.getElementById("score");
+const svg = document.getElementById("trail");
+const fig = document.getElementById("fig");
+
+function renderCards() {
+  const real = LESSONS.map((l, i) => `
+    <article class="card" id="lesson-${esc(l.id)}" style="--c:${esc(l.color)}">
+      <div class="art" style="background:color-mix(in srgb, ${esc(l.color)} 22%, transparent)">
+        <span class="num">Stop ${i + 1}</span>
+        ${done[l.id] ? '<span class="done-tag">Star earned</span>' : ''}
+        <svg viewBox="0 0 84 84" aria-hidden="true">${(ICONS[l.icon] || ICONS.book)(esc(l.color))}</svg>
+      </div>
+      <div class="body">
+        <span class="chip">${esc(l.subject)}</span>
+        <h3>${esc(l.title)}</h3>
+        <p>${esc(l.about)}</p>
+        <ul>${(l.bits || []).map(b => `<li>${esc(b)}</li>`).join("")}</ul>
+        <div class="btns">
+          <a class="go" href="${esc(l.url)}">Start lesson
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <button class="mark" type="button" data-id="${esc(l.id)}" aria-pressed="${done[l.id] ? "true" : "false"}">${done[l.id] ? "Finished!" : "I finished it!"}</button>
+        </div>
+      </div>
+    </article>`).join("");
+  const soon = Array.from({length: COMING}, (_, k) => `
+    <article class="card soon">
+      <div class="art"><span class="num">Stop ${LESSONS.length + k + 1}</span>
+        <svg viewBox="0 0 84 84" aria-hidden="true">${ICONS.question("#8A97AE")}</svg></div>
+      <div class="body"><h3>Coming soon</h3><p>A new adventure is on its way to this spot on the trail.</p></div>
+    </article>`).join("");
+  grid.innerHTML = real + soon;
+  const n = LESSONS.filter(l => done[l.id]).length;
+  scoreEl.textContent = `${n} of ${LESSONS.length} ${LESSONS.length === 1 ? "star" : "stars"}`;
+}
+
+function star(x, y, r, fill) {
+  const p = [];
+  for (let i = 0; i < 10; i++) {
+    const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.45 : r;
+    p.push((x + rr * Math.cos(a)).toFixed(1) + "," + (y + rr * Math.sin(a)).toFixed(1));
+  }
+  return `<polygon points="${p.join(" ")}" fill="${fill}" stroke="#D9A21C" stroke-width="1.5" stroke-linejoin="round"/>`;
+}
+
+function drawTrail() {
+  const W = fig.clientWidth, H = fig.clientHeight;
+  if (!W || !H) return;
+  const narrow = W < 520;
+  const total = LESSONS.length + COMING;
+  // hills
+  const hill = (y0, amp, ph, fill) => {
+    let d = `M0 ${H}`;
+    for (let x = 0; x <= W; x += 20) d += ` L${x} ${(y0 + amp * Math.sin(x / W * Math.PI * 2 + ph)).toFixed(1)}`;
+    return `<path d="${d} L${W} ${H}Z" fill="${fill}"/>`;
+  };
+  // trail points: wind from bottom-left up to top-right
+  const pts = [];
+  for (let i = 0; i <= 40; i++) {
+    const t = i / 40;
+    const x = W * (0.04 + 0.92 * t);
+    const y = H * (0.86 - 0.42 * t) + Math.sin(t * Math.PI * 3) * H * 0.07;
+    pts.push([x, y]);
+  }
+  const d = "M" + pts.map(p => p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" L");
+  // trees
+  let seed = 7, trees = "";
+  const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  for (let i = 0; i < (narrow ? 7 : 14); i++) {
+    const x = rnd() * W, y = H * (0.62 + rnd() * 0.3), s = 0.6 + rnd() * 0.6;
+    trees += `<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${s.toFixed(2)})"><rect x="-3" y="0" width="6" height="14" fill="#7A5230"/><path d="M0 -34 L16 4 H-16Z" fill="var(--hill3)"/><path d="M0 -34 L16 4 H0Z" fill="#000" opacity=".12"/></g>`;
+  }
+  // stops
+  let stops = "";
+  for (let i = 0; i < total; i++) {
+    const t = total === 1 ? 0.5 : 0.1 + 0.8 * i / (total - 1);
+    const [x, y] = pts[Math.round(t * 40)];
+    const real = i < LESSONS.length, l = LESSONS[i];
+    const c = real ? l.color : "#8A97AE";
+    const label = real ? (narrow ? l.subject : l.title) : "Coming soon";
+    const above = i % 2 === 0;
+    const ly = above ? y - 74 : y + 30;
+    stops += `<g class="stop" ${real ? `tabindex="0" role="link" aria-label="Go to ${esc(l.title)}" data-go="${esc(l.id)}"` : 'aria-hidden="true"'}>
+      <ellipse cx="${x}" cy="${y + 2}" rx="16" ry="6" fill="#000" opacity=".18"/>
+      <g class="pin">
+        <rect x="${x - 2}" y="${y - 52}" width="4" height="54" rx="2" fill="#5B4636"/>
+        <path d="M${x + 2} ${y - 52} h30 l-8 11 l8 11 h-30z" fill="${c}" ${real ? "" : 'fill-opacity=".45" stroke="#8A97AE" stroke-dasharray="4 3"'}/>
+        <text x="${x + 13}" y="${y - 36}" text-anchor="middle" style="fill:#fff;stroke:none;font-size:13px">${i + 1}</text>
+        ${real && done[l.id] ? star(x, y - 62, 11, "#FFC93C") : ""}
+      </g>
+      <text x="${x}" y="${above ? ly : ly + 4}" text-anchor="middle">${esc(label)}</text>
+    </g>`;
+  }
+  svg.innerHTML = `
+    <g class="sunrays" style="transform-origin:${W - 70}px 60px;animation:spin 40s linear infinite">
+      ${Array.from({length: 12}, (_, k) => `<rect x="${W - 72}" y="8" width="4" height="18" rx="2" fill="#FFC93C" transform="rotate(${k * 30} ${W - 70} 60)"/>`).join("")}
+    </g>
+    <circle cx="${W - 70}" cy="60" r="26" fill="#FFC93C"/>
+    ${hill(H * 0.55, H * 0.05, 1, "var(--hill1)")}
+    ${hill(H * 0.68, H * 0.06, 3, "var(--hill2)")}
+    ${trees}
+    <path d="${d}" fill="none" stroke="#000" stroke-opacity=".12" stroke-width="${narrow ? 20 : 26}" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 4)"/>
+    <path d="${d}" fill="none" stroke="var(--path)" stroke-width="${narrow ? 16 : 22}" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="${d}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2" stroke-dasharray="2 12" stroke-linecap="round"/>
+    ${stops}`;
+}
+
+function goTo(id) {
+  const el = document.getElementById("lesson-" + id);
+  if (el) { el.scrollIntoView({behavior: "smooth", block: "center"}); el.querySelector(".go").focus({preventScroll: true}); }
+}
+
+grid.addEventListener("click", e => {
+  const b = e.target.closest(".mark");
+  if (!b) return;
+  const id = b.dataset.id;
+  if (done[id]) delete done[id]; else done[id] = true;
+  save(); renderCards(); drawTrail();
+  const again = grid.querySelector(`.mark[data-id="${CSS.escape(id)}"]`);
+  if (again) again.focus();
+});
+svg.addEventListener("click", e => { const g = e.target.closest("[data-go]"); if (g) goTo(g.dataset.go); });
+svg.addEventListener("keydown", e => { const g = e.target.closest("[data-go]"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); goTo(g.dataset.go); } });
+
+renderCards();
+const trailObserver = new ResizeObserver(drawTrail);
+trailObserver.observe(fig);
+}
+</script>
+</body>
+</html>

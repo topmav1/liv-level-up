@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Explorer's Quest</title>
+<meta name="claude:search" content="A game-style review for a 5th grade social studies quiz on Marco Polo, the Silk Road, Vasco da Gama, Columbus and the Columbian Exchange. Players learn the story in eight illustrated chapters with narrated videos, maps and check questions, then review story cards, match vocabulary, click and draw on an interactive world map, sort Columbian Exchange items, practice short answers and take a final quiz while earning gold coins. Bright sea-blue and sand colors with a sailing ship theme, like an explorer's adventure game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#F4FAF9,#0B1B21);--paper:light-dark(#FFFFFF,#132B33);--ink:light-dark(#10262D,#EAF5F4);--muted:light-dark(#4F676E,#A2BCC0);
+  --line:light-dark(#CFE3E1,#24454E);--sea:light-dark(#0B6E79,#0E5560);--sea2:light-dark(#BFE3E6,#173E47);--sand:#FFC93C;--sand-ink:#3A2A00;
+  --coral:light-dark(#D94B2F,#FF7A5C);--good:light-dark(#1A8A5E,#3CC79D);--bad:light-dark(#C22F45,#FF6B81);--chip:light-dark(#E3F1F0,#1C3A43);
+  --f-d:"Fredoka","Trebuchet MS",system-ui,sans-serif;--f-b:"Nunito","Segoe UI",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-b);overflow-x:clip}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+
+/* hero band */
+.hero{background:var(--sea);color:#fff;padding:22px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.hero .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;align-items:end}
+.hero h1{font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.05}
+.hero p{color:#D7EEF0;margin-top:8px;max-width:46ch}
+.hero .txt{padding-bottom:22px;display:grid;gap:12px}
+.purse{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.coin{display:inline-flex;align-items:center;gap:8px;background:var(--sand);color:var(--sand-ink);border-radius:999px;padding:4px 14px 4px 6px;font-weight:800;font-family:var(--f-d);font-size:1.1rem}
+.coin i{width:24px;height:24px;border-radius:50%;background:#F2A900;box-shadow:inset 0 0 0 3px #FFE08A;display:block}
+.rank{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;font-weight:700}
+.ship svg{width:100%;height:auto;display:block}
+.voyage{max-width:1100px;margin:0 auto;padding:10px 0 16px;display:flex;align-items:center;gap:6px;overflow-x:auto}
+.voyage .leg{flex:1;min-width:20px;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
+.voyage .leg.on{background:var(--sand)}
+.voyage button{flex:none;border:0;border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:.92rem;display:flex;gap:6px;align-items:center;min-height:40px}
+.voyage button .n{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-family:var(--f-d)}
+.voyage button.done .n{background:var(--sand);color:var(--sand-ink)}
+.voyage button[aria-selected=true]{background:#fff;color:var(--sea)}
+@media(max-width:720px){.hero .in{grid-template-columns:1fr}.ship{max-width:300px;margin:-8px auto 0}.hero .txt{padding-bottom:0}}@media(max-width:480px){.ship{max-width:200px}}
+
+main{max-width:1100px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left));display:grid;gap:18px}
+.lead{display:grid;gap:6px}
+.lead h2{font-size:clamp(1.6rem,4vw,2.1rem)}
+.lead p{color:var(--muted);max-width:70ch}
+.box{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:8px 16px;font-weight:800;min-height:44px}
+.btn.pri{background:var(--sea);border-color:var(--sea);color:#fff}
+.btn.on{background:var(--ink);color:var(--paper)}
+.btn.small{min-height:36px;padding:4px 12px;font-size:.92rem}
+.tag{display:inline-block;background:var(--coral);color:#fff;border-radius:999px;padding:1px 10px;font-size:.78rem;font-weight:800}
+.chip{background:var(--chip);border-radius:8px;padding:2px 10px;font-weight:700}
+.msg{font-weight:700;min-height:1.6em}
+.msg.good{color:var(--good)}.msg.bad{color:var(--bad)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pop{position:fixed;z-index:9;pointer-events:none;font-family:var(--f-d);font-weight:700;color:var(--sand-ink);background:var(--sand);border-radius:999px;padding:2px 10px;animation:up 1s ease-out forwards}
+@keyframes up{to{transform:translateY(-50px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* learn */
+.lesson{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start}
+#chaps{display:grid;gap:6px}
+#chaps button{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 10px;text-align:left;font-weight:800;display:flex;gap:8px;align-items:center;min-height:44px;line-height:1.2;font-size:.95rem}
+#chaps button .n{width:26px;height:26px;flex:none;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-family:var(--f-d)}
+#chaps button[aria-current=true]{border-color:var(--sea);background:var(--sea);color:#fff}
+#chaps button[aria-current=true] .n{background:var(--sand);color:var(--sand-ink)}
+#lstage{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px;scroll-margin-top:12px}
+.ltop{display:grid;gap:4px}.ltop h2{font-size:clamp(1.4rem,4vw,1.9rem)}
+.vid video{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;background:#0B6E79}
+.vid .btn{display:inline-flex;gap:8px;align-items:center}
+.vis svg{display:block;width:100%;height:auto;aspect-ratio:2/1;border-radius:12px;background:var(--chip)}
+.mini{background:var(--sea2)!important}.mini .k-eu{fill:#F2B941}.mini .k-as{fill:#EE9472}.mini .k-af{fill:#A9C96A}.mini .k-na{fill:#A895D8}.mini .k-sa{fill:#6FBFD9}.mini .k-oc{fill:#C9C2B4}
+.mini .ml{font-family:var(--f-d);font-weight:700;fill:var(--ink);paint-order:stroke;stroke:var(--paper)}
+.mini .ml.big{fill:var(--sea)}
+.art2 .at{font:700 20px var(--f-d);text-anchor:middle;fill:var(--ink)}
+.art2 .as{font:700 13px var(--f-b);text-anchor:middle;fill:var(--ink)}
+.hook{background:var(--sand);color:var(--sand-ink);border-radius:12px;padding:10px 14px;font-weight:800}
+.lx{font-size:1.08rem;line-height:1.65;max-width:68ch}
+.lx b{color:var(--sea)}
+.dots{display:flex;gap:6px}.dots i{width:22px;height:8px;border-radius:4px;background:var(--line)}.dots i.past{background:var(--sea2)}.dots i.on{background:var(--sea)}
+.lnav{justify-content:space-between}
+.checks{display:grid;gap:14px}.ck{display:grid;gap:8px}
+@media(max-width:760px){.lesson{grid-template-columns:1fr}#chaps{display:flex;overflow-x:auto;padding-bottom:4px}#chaps button{flex:none;max-width:220px}}
+/* logbook */
+.cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.card{flex:0 0 min(340px,86%);scroll-snap-align:start;background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px;align-content:start}
+.card .yr{font-family:var(--f-d);font-size:1.9rem;color:var(--sea);line-height:1}
+.card h3{font-size:1.25rem}
+.card .rem{background:var(--sand);color:var(--sand-ink);border-radius:10px;padding:8px 12px;font-weight:800}
+.order{display:grid;gap:8px}
+.order button{text-align:left;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;font-weight:700;min-height:44px;display:flex;gap:10px;align-items:center}
+.order button b{width:30px;height:30px;flex:none;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-family:var(--f-d)}
+.order button.ok{border-color:var(--good)}
+.order button.ok b{background:var(--good);color:#fff}
+.order button.no{border-color:var(--bad)}
+
+/* match */
+.mgrid{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:12px}
+.mcol{display:grid;gap:8px;align-content:start}
+.mcol button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;text-align:left;min-height:48px;font-weight:700;line-height:1.3}
+.mcol.w button{font-family:var(--f-d);font-size:1.08rem;font-weight:600}
+.mcol button.sel{border-color:var(--sea);background:var(--sea2)}
+.mcol button.done{border-color:var(--good);background:var(--good);color:#fff;cursor:default}
+.mcol button.wrong{border-color:var(--bad)}
+@media(max-width:560px){.mgrid{gap:8px}.mcol button{font-size:.9rem;padding:8px}}
+
+/* map */
+.mapwrap{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--line);background:var(--sea2);aspect-ratio:740/545;max-height:78vh;width:100%}
+#map{display:block;width:100%;height:100%;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#map.drawing{touch-action:none;cursor:crosshair}
+#map.finding{cursor:pointer}
+#routes,#ink,#marks,#labs{pointer-events:none}
+.mapbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+#map .land path{stroke:var(--paper);stroke-width:.6;stroke-linejoin:round}
+#map .k-eu{fill:#F2B941}#map .k-as{fill:#EE9472}#map .k-af{fill:#A9C96A}#map .k-na{fill:#A895D8}#map .k-sa{fill:#6FBFD9}#map .k-oc{fill:#C9C2B4}
+#map .hl{stroke:var(--ink)!important;stroke-width:1.6!important}
+#map .lab{font-family:var(--f-d);font-weight:700;paint-order:stroke;stroke:var(--paper);stroke-width:3px;fill:var(--ink);text-anchor:middle;pointer-events:none}
+#map .lab.c{font-size:18px}#map .lab.n{font-size:12px}#map .lab.o{font-size:14px;fill:var(--sea);font-style:italic}
+#map .route{fill:none;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:8 6}
+#map .ink{fill:none;stroke:var(--coral);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#map .stop{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+#map .stopl{font:700 11px var(--f-b);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:3px;pointer-events:none}
+#map .flag{fill:var(--good);stroke:#fff;stroke-width:2}
+#map .miss{fill:var(--bad);stroke:#fff;stroke-width:2}
+.mtools{display:flex;gap:8px;flex-wrap:wrap}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:.9rem;font-weight:700}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:22px;height:4px;border-radius:2px;display:block}
+.targets{display:flex;gap:6px;flex-wrap:wrap}
+.targets span{border:2px solid var(--line);border-radius:999px;padding:2px 10px;font-weight:700;font-size:.9rem}
+.targets span.done{background:var(--good);border-color:var(--good);color:#fff}
+.targets span.now{border-color:var(--coral);color:var(--coral)}
+.prompt{font-family:var(--f-d);font-size:1.4rem}
+.cap{background:var(--paper);border:2px solid var(--line);border-radius:12px;padding:10px 14px;font-weight:700;min-height:3em}
+
+/* sort */
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:50px}
+.it{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-weight:800;min-height:44px;display:inline-flex;gap:8px;align-items:center}
+.it i{width:10px;height:10px;border-radius:50%;display:block}
+.it.sel{border-color:var(--sea);background:var(--sea2);transform:translateY(-2px)}
+.bins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bin{border:3px dashed var(--line);border-radius:16px;padding:12px;display:grid;gap:8px;align-content:start;background:var(--paper);text-align:left;min-height:160px}
+.bin.ready{border-color:var(--sea);border-style:solid}
+.bin h3{font-size:1.1rem;display:flex;gap:8px;align-items:center}
+.bin .arrow{font-family:var(--f-d);color:var(--sea)}
+.bin .got{display:flex;flex-wrap:wrap;gap:6px}
+.bin .got span{background:var(--chip);border-radius:8px;padding:2px 8px;font-weight:700;font-size:.9rem;display:inline-flex;gap:6px;align-items:center}
+.bin .got span i{width:8px;height:8px;border-radius:50%;display:block}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pn .box h3{display:flex;gap:8px;align-items:center}
+.pn .sign{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--f-d);font-size:1.3rem}
+@media(max-width:600px){.bins,.pn{grid-template-columns:1fr}}
+
+/* questions */
+.qlist{display:grid;gap:14px}
+.q h3{font-size:1.15rem}
+.q textarea{width:100%;min-height:84px;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--bg);font-size:16px;resize:vertical}
+.keys{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.keys label{display:flex;gap:10px;align-items:start;cursor:pointer}
+.keys input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--good)}
+.model{border-left:5px solid var(--sea);background:var(--chip);border-radius:0 12px 12px 0;padding:10px 14px}
+.filter{display:flex;gap:8px;flex-wrap:wrap}
+
+/* quiz */
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;text-align:left;font-weight:700;min-height:52px}
+.opts button.right{background:var(--good);border-color:var(--good);color:#fff}
+.opts button.wrongc{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--sand);transition:width .3s}
+.spell input{border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;background:var(--bg);min-height:48px;flex:1}
+.big{font-family:var(--f-d);font-size:clamp(2.2rem,8vw,3.6rem);color:var(--sea);line-height:1}
+.review{display:grid;gap:8px}
+.review div{border-left:5px solid var(--bad);padding:4px 10px;background:var(--chip);border-radius:0 10px 10px 0}
+</style>
+</head>
+<body>
+<nav style="background:#1d2b4f;padding:8px 14px"><a id="trail-home" href="../index.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 2px;color:#fff;font:700 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to my Learning Trail</a></nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="txt">
+      <h1>Explorer's Quest</h1>
+      <p>Marco Polo, the Silk Road, Vasco da Gama, Columbus and the New World. Learn the story first, then practice and earn gold coins. Be ready for Mrs. Litz's quiz!</p>
+      <div class="purse"><span class="coin"><i></i><span id="coins">0</span> gold</span><span class="rank" id="rank">Rank: Cabin Kid</span></div>
+    </div>
+    <div class="ship" aria-hidden="true">
+      <svg viewBox="0 0 420 210">
+        <path d="M0 170 Q35 155 70 170 T140 170 T210 170 T280 170 T350 170 T420 170 V210 H0Z" fill="#0A5B64"/>
+        <path d="M110 150 H300 L282 180 H128Z" fill="#7A4A26" stroke="#4A2A12" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M110 150 H300" stroke="#FFC93C" stroke-width="4"/>
+        <rect x="140" y="160" width="10" height="8" rx="2" fill="#FFC93C"/><rect x="170" y="160" width="10" height="8" rx="2" fill="#FFC93C"/><rect x="200" y="160" width="10" height="8" rx="2" fill="#FFC93C"/><rect x="230" y="160" width="10" height="8" rx="2" fill="#FFC93C"/>
+        <path d="M205 150 V30 M150 150 V60 M262 150 V70" stroke="#4A2A12" stroke-width="5" stroke-linecap="round"/>
+        <path d="M207 38 L268 140 H207Z" fill="#FFF6E0" stroke="#4A2A12" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M152 66 L196 140 H152Z" fill="#FFF6E0" stroke="#4A2A12" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M264 76 L300 140 H264Z" fill="#FFF6E0" stroke="#4A2A12" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M222 82 h22 M222 92 v22 M215 103 h36" stroke="#D94B2F" stroke-width="6" stroke-linecap="round" transform="translate(-4 0)"/>
+        <path d="M205 30 l24 7 -24 7" fill="#D94B2F"/>
+        <path d="M0 186 Q35 172 70 186 T140 186 T210 186 T280 186 T350 186 T420 186 V210 H0Z" fill="#08474E"/>
+        <circle cx="355" cy="48" r="22" fill="#FFC93C"/>
+        <path d="M40 60 q10 -8 20 0 q10 -8 20 0" fill="none" stroke="#D7EEF0" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+  <nav class="voyage" id="tabs" role="tablist" aria-label="Missions"></nav>
+</header>
+
+<main>
+<!-- 0 LEARN -->
+<section class="panel" id="p-learn" role="tabpanel">
+  <div class="lead"><h2>Start here: learn the story</h2><p>8 short chapters, in order, from the Middle Ages to the conquistadors. Each chapter starts with a narrated video. Then read each page, look at the picture or map, then answer the check questions to earn a star.</p></div>
+  <div class="lesson"><nav id="chaps" aria-label="Chapters"></nav><div id="lstage" aria-live="polite"></div></div>
+</section>
+
+<!-- 1 LOGBOOK -->
+<section class="panel" id="p-log" role="tabpanel" hidden>
+  <div class="lead"><h2>Story cards: quick review</h2><p>Swipe through the whole story again. The yellow box on each card is the one thing to remember. Then try the timeline challenge.</p></div>
+  <div class="row"><button class="btn small" id="prev" type="button">Previous</button><button class="btn small" id="next" type="button">Next</button><span class="chip" id="seen">0 of 0 read</span></div>
+  <div class="cards" id="cards" tabindex="0" aria-label="Story cards"></div>
+  <div class="box">
+    <h3>Timeline challenge: tap the events from first to last</h3>
+    <div class="order" id="order"></div>
+    <div class="row"><span class="msg" id="omsg"></span><button class="btn small" id="oreset" type="button">Shuffle again</button></div>
+  </div>
+</section>
+
+<!-- 2 MATCH -->
+<section class="panel" id="p-match" role="tabpanel" hidden>
+  <div class="lead"><h2>Word match</h2><p>These are the exact definitions from your worksheets. Tap a word, then tap its meaning. Each perfect match earns gold.</p></div>
+  <div class="row" id="mset"></div>
+  <div class="box">
+    <div class="row"><span class="chip" id="mscore">Round 1</span><span class="msg" id="mmsg"></span></div>
+    <div class="mgrid"><div class="mcol w" id="mw"></div><div class="mcol" id="md"></div></div>
+    <div class="row"><button class="btn pri" id="mnext" type="button" hidden>Next round</button></div>
+  </div>
+</section>
+
+<!-- 3 MAP -->
+<section class="panel" id="p-map" role="tabpanel" hidden>
+  <div class="lead"><h2>Map mission</h2><p>Your practice map asks for China, Asia, Italy, Europe, Africa, Portugal, India, the Silk Road and Vasco da Gama's route. Study them, find them, then draw the routes yourself.</p></div>
+  <div class="mtools" role="tablist" aria-label="Map modes">
+    <button class="btn on" data-mode="study" type="button">Study and sail</button>
+    <button class="btn" data-mode="find" type="button">Find it</button>
+    <button class="btn" data-mode="draw" type="button">Draw the route</button>
+  </div>
+  <div id="m-study" class="box">
+    <div class="row"><button class="btn small pri" data-sail="silk" type="button">Sail Marco Polo's Silk Road</button><button class="btn small pri" data-sail="gama" type="button">Sail Vasco da Gama's route</button><button class="btn small pri" data-sail="col" type="button">Sail Columbus, 1492</button></div>
+    <div class="cap" id="cap">Tap a voyage to watch the ship sail it. Continents are labeled big, countries small.</div>
+  </div>
+  <div id="m-find" class="box" hidden>
+    <div class="prompt" id="fprompt"></div>
+    <div class="targets" id="ftargets"></div>
+    <div class="row"><span class="msg" id="fmsg"></span><button class="btn small" id="fskip" type="button">Show me</button><button class="btn small" id="freset" type="button">Start over</button></div>
+  </div>
+  <div id="m-draw" class="box" hidden>
+    <div class="row"><span class="chip">Pick a route, then draw it on the map with your finger or mouse.</span></div>
+    <div class="row"><button class="btn small on" data-route="silk" type="button">Silk Road</button><button class="btn small" data-route="gama" type="button">Vasco da Gama</button><button class="btn small" data-route="col" type="button">Columbus 1492</button></div>
+    <div class="row"><button class="btn small pri" id="dshow" type="button">Check my route</button><button class="btn small" id="dclear" type="button">Erase</button><span class="msg" id="dmsg"></span></div>
+  </div>
+  <div class="mapbar"><span class="chip" id="vname">Showing: Europe, Africa and Asia</span><button class="btn small" id="zoom" type="button">Show the whole world</button></div>
+  <div class="mapwrap" id="mapwrap"><svg id="map" preserveAspectRatio="xMidYMid meet" viewBox="540 60 740 545" role="img" aria-label="Map of Europe, Africa and Asia"></svg></div>
+  <div class="legend"><span><i style="background:#D94B2F"></i>Silk Road (Marco Polo)</span><span><i style="background:#0B6E79"></i>Vasco da Gama</span><span><i style="background:#7A4A26"></i>Columbus 1492</span></div>
+</section>
+
+<!-- 4 SORT -->
+<section class="panel" id="p-sort" role="tabpanel" hidden>
+  <div class="lead"><h2>Columbian Exchange cargo</h2><p>Load each item on the right ship. Tap an item, then tap the ship it sails on. Colors show the type: <b style="color:#B5651D">animal</b>, <b style="color:#1A8A5E">food or plant</b>, <b style="color:#0B6E79">idea or tech</b>, <b style="color:#C22F45">disease</b>.</p></div>
+  <div class="box"><div class="pool" id="pool"></div><span class="msg" id="smsg"></span></div>
+  <div class="bins">
+    <button class="bin" id="bin-ea" type="button"><h3><span class="arrow">Europe → Americas</span></h3><p>What Europeans brought over</p><div class="got"></div></button>
+    <button class="bin" id="bin-ae" type="button"><h3><span class="arrow">Americas → Europe</span></h3><p>What sailed back to Europe</p><div class="got"></div></button>
+  </div>
+  <div class="pn">
+    <div class="box"><h3><span class="sign" style="background:var(--good)">+</span>Positive change in the Eastern Hemisphere</h3><p>New foods from the Americas, like potatoes and corn, gave people in Europe and Africa more nutrition. People lived longer and the <b>population grew</b>.</p></div>
+    <div class="box"><h3><span class="sign" style="background:var(--bad)">−</span>Negative change in the Americas</h3><p>Diseases from Europe, like <b>smallpox</b>, were new to Native Americans, so their bodies had no protection. Disease killed <b>millions</b> of Native Americans and the population fell sharply.</p></div>
+  </div>
+</section>
+
+<!-- 5 QUESTIONS -->
+<section class="panel" id="p-q" role="tabpanel" hidden>
+  <div class="lead"><h2>Big questions</h2><p>These are the written questions from your worksheets. Write your answer, then tap Check. The key ideas you included light up. Questions marked <span class="tag">Fill the gap</span> were blank or unfinished on your sheet, so give them extra care.</p></div>
+  <div class="filter" id="qfilter"></div>
+  <div class="qlist" id="qlist"></div>
+</section>
+
+<!-- 6 FINAL -->
+<section class="panel" id="p-final" role="tabpanel" hidden>
+  <div class="lead"><h2>The final voyage</h2><p>15 quiz questions plus 6 spelling challenges. Score 80% or better to earn the Captain's star.</p></div>
+  <div class="box" id="fz"></div>
+</section>
+</main>
+
+<script>
+{
+const MAP = {"W":1400,"H":677,"f":[{"n":"Fiji","k":"oc","d":"M1394.9 491.2L1394.2 493.3L1389.5 493.4L1390.7 490.2ZM1400.0 486.8L1394.4 487.1L1400.0 484.8Z"},{"n":"Tanzania","k":"af","d":"M816.3 424.2L830.8 432.3L831.1 434.7L836.8 438.7L835.0 443.6L835.2 445.9L837.8 447.4L836.8 454.0L841.3 461.4L838.1 463.7L826.1 467.0L818.2 466.2L815.0 457.7L803.0 453.4L798.5 446.1L797.4 438.0L803.0 433.4L801.9 429.6L803.3 426.7L801.7 424.5Z"},{"n":"W. Sahara","k":"af","d":"M645.3 306.8L645.2 314.1L632.1 313.9L632.3 324.7L628.5 325.1L628.3 333.4L612.6 333.3L611.8 334.7L611.9 333.0L621.0 332.6L624.4 323.4L630.0 318.8L631.9 313.5L634.4 309.8L641.1 309.9L644.8 308.8Z"},{"n":"Canada","k":"na","d":"M171.9 202.4L167.8 201.4L166.6 197.4L177.0 199.9L186.0 209.1L177.4 207.5ZM155.3 189.9L147.8 183.2L147.3 179.1L153.0 179.3L151.8 185.5ZM168.6 189.1L163.5 186.8L162.8 182.4L157.9 178.4L160.0 169.3L153.2 165.7L146.6 155.0L138.1 146.9L130.2 152.1L123.8 145.7L116.0 143.8L116.1 82.5L134.0 88.3L142.3 83.1L148.3 84.0L160.8 79.1L163.6 82.0L167.4 77.0L177.0 84.2L182.3 79.3L182.8 84.7L194.1 81.9L219.0 88.2L224.4 91.7L218.8 95.1L226.0 96.6L240.2 94.6L244.5 98.7L248.8 95.3L244.7 92.3L247.3 90.0L255.4 88.9L262.6 94.4L274.2 96.9L286.2 96.0L285.8 91.7L289.3 90.5L295.5 92.8L295.5 99.3L298.0 93.9L301.3 94.0L303.1 87.1L294.1 79.8L294.4 71.8L299.2 66.4L308.5 70.9L313.9 79.1L310.4 82.6L317.8 84.0L317.8 91.2L323.1 85.7L327.9 90.2L326.7 95.3L330.6 99.9L337.7 89.0L337.9 81.3L349.5 82.9L354.9 86.4L355.1 89.9L352.1 93.6L355.0 97.2L354.4 100.5L346.6 105.2L336.9 104.2L330.7 116.0L326.1 120.3L317.2 123.4L316.9 127.5L312.3 128.3L303.0 140.2L301.3 151.9L307.1 152.9L310.8 162.7L316.4 161.6L339.9 172.8L350.9 173.6L351.5 183.9L354.4 190.0L360.4 195.0L363.4 193.3L365.6 187.8L363.5 179.2L360.7 176.3L367.1 173.7L373.8 165.8L370.8 157.1L365.9 152.7L370.6 146.5L367.6 131.5L384.6 130.8L394.5 138.8L401.6 139.3L402.8 151.8L409.4 156.2L415.2 153.0L421.7 143.6L434.4 163.4L432.8 167.0L441.7 173.3L450.7 176.5L452.3 181.2L457.0 184.0L457.3 190.0L439.9 200.1L414.4 200.2L406.0 206.2L395.6 217.7L399.0 216.9L405.4 210.2L413.8 205.9L419.8 205.4L423.3 207.9L419.5 211.4L422.1 220.6L427.3 223.1L433.9 222.4L437.9 216.8L438.2 220.4L440.8 222.2L418.5 233.9L415.5 233.6L415.3 229.4L422.3 225.3L411.4 226.1L408.8 223.3L408.8 216.5L403.0 214.5L397.4 224.5L394.0 226.7L380.5 226.8L372.7 233.5L365.1 233.5L363.3 234.3L364.2 237.2L349.2 243.0L347.5 241.0L351.5 233.8L349.8 225.1L340.5 217.3L326.5 210.2L313.4 211.0L302.7 208.3L300.7 204.6L299.4 204.6L299.4 206.6L188.1 206.6L177.5 199.2L170.3 197.0L168.0 192.3ZM280.8 84.7L287.1 79.4L297.4 86.8L294.9 89.2ZM275.6 83.4L269.1 84.0L271.6 86.7L270.3 89.3L256.2 86.3L226.7 90.8L224.6 87.5L215.6 86.4L210.6 80.7L230.3 77.8L208.4 76.6L206.3 73.9L215.5 71.0L202.4 69.1L208.5 60.5L219.2 55.9L223.3 57.4L221.3 60.9L230.2 58.6L235.8 62.5L240.3 58.6L244.0 61.1L247.2 68.4L249.3 65.4L246.4 57.6L249.9 56.5L258.4 60.8L262.1 73.3L276.1 80.3ZM287.8 58.4L293.8 61.6L293.1 68.4L282.7 70.6L270.0 62.0L270.1 59.6L278.2 60.5L273.8 55.5L278.6 51.8L290.5 52.4L291.5 54.7ZM203.1 61.9L198.2 67.2L198.2 70.4L187.6 73.9L176.3 66.8L184.2 53.1L180.3 48.3L209.8 49.1L217.9 54.7ZM252.2 54.8L262.0 55.1L258.5 60.1ZM254.7 42.6L225.0 47.5L224.5 44.9L232.8 41.4L209.2 40.9L218.4 30.6L243.7 38.9L238.0 31.0L241.7 28.0L245.8 29.0L248.7 35.8L256.5 34.8L257.2 38.8ZM276.5 37.5L270.0 38.1L269.7 31.8L286.0 28.6L289.1 32.5L287.4 42.7L276.5 42.2ZM214.7 27.3L194.0 35.4L188.6 33.6L203.6 21.9L215.2 20.8ZM234.9 16.4L240.6 17.8L231.8 22.8L225.9 20.0ZM285.5 10.1L293.0 11.1L297.8 14.1L296.7 17.3L290.8 19.0L287.5 17.0ZM281.3 18.5L259.3 14.5L263.2 11.8L258.3 9.7L258.0 6.3L276.7 10.8ZM234.0 10.3L241.4 12.5L229.8 14.2ZM428.5 222.0L423.4 219.9L422.4 218.2L423.9 216.6L425.3 219.1L432.0 219.6ZM460.3 205.0L462.1 203.7L466.1 205.3L464.9 209.1L467.6 208.2L469.4 214.1L467.7 218.5L463.3 217.8L464.1 213.6L463.0 213.0L458.4 217.4L456.0 217.2L458.8 214.8L455.0 213.6L442.9 213.7L442.3 212.2L444.8 210.4L443.1 209.0L450.6 197.6L456.5 192.8L458.4 193.0L452.8 202.4L455.4 200.6L458.1 201.7L456.7 203.5ZM432.8 206.0L421.9 202.1L428.6 202.9ZM358.6 133.4L360.3 131.1L362.9 132.5L361.4 135.8ZM344.0 130.7L347.0 127.8L352.5 127.9L347.7 132.5ZM356.0 124.7L349.8 123.2L347.6 120.3L337.9 127.0L336.5 123.3L331.1 123.9L334.6 120.7L336.5 109.7L359.6 122.7ZM379.5 94.4L379.1 98.3L376.5 100.3L372.0 100.6L371.1 97.3L372.8 93.5ZM395.2 73.8L404.8 76.7L412.1 86.2L404.8 89.5L420.5 95.5L426.3 101.8L432.6 102.2L431.3 106.9L424.3 114.5L413.1 105.4L407.9 106.2L407.4 110.0L418.7 118.5L421.3 124.8L419.9 129.3L404.9 122.6L415.3 133.9L395.9 127.8L391.1 124.8L392.5 123.0L380.7 116.6L380.7 118.5L369.2 119.5L365.8 117.3L368.4 112.5L384.2 111.5L382.8 109.2L389.4 99.4L388.3 96.4L372.5 88.3L375.1 86.5L364.2 79.3L354.8 82.3L325.3 77.5L321.9 75.0L326.1 71.6L320.5 71.6L319.2 64.1L322.3 57.3L326.4 54.2L336.7 52.1L333.8 57.1L336.9 61.8L340.6 55.7L350.7 52.5L357.6 60.5L357.0 65.4L368.7 60.2L383.1 67.6L383.6 70.8L391.0 69.1ZM298.4 65.4L295.9 58.8L298.0 51.7L302.0 49.5L318.0 51.7L302.9 65.7ZM375.0 59.6L362.1 60.3L356.5 55.8L356.7 53.0L367.7 53.3ZM300.6 37.4L305.5 42.8L303.4 45.9L292.7 43.2ZM304.4 31.9L291.5 28.4L293.0 24.9L313.6 28.1L317.0 30.9L316.1 34.0L323.3 37.8L355.5 36.9L360.7 43.3L352.2 47.1L320.9 46.5L310.3 44.0L308.4 35.5ZM304.6 21.9L295.3 21.6L294.3 19.2L302.3 19.3ZM397.0 0.0L372.4 6.1L377.9 7.2L375.1 8.8L378.4 13.2L361.0 24.5L368.4 28.1L357.8 33.1L322.0 30.7L321.5 26.7L328.9 24.8L327.0 18.6L340.1 21.7L334.6 16.2L328.2 14.5L339.6 5.9L333.1 0.0ZM330.3 0.0L336.7 6.0L323.9 15.3L316.8 15.9L308.5 14.8L304.2 11.2L304.2 8.0L307.4 5.6L300.1 5.7L294.0 0.0Z"},{"n":"United States of America","k":"na","d":"M60.7 341.2L56.3 342.8L56.6 337.8L59.1 338.9ZM188.6 206.6L299.4 206.6L299.4 204.6L300.7 204.6L302.7 208.3L313.4 211.0L326.5 210.2L340.5 217.3L349.8 225.1L351.5 233.8L347.5 241.0L349.2 243.0L364.2 237.2L363.3 234.3L365.1 233.5L372.7 233.5L380.5 226.8L394.0 226.7L397.4 224.5L403.0 214.5L408.8 216.5L408.8 223.3L412.1 227.7L399.5 233.3L396.7 239.8L398.0 242.3L399.7 242.5L399.3 240.7L400.5 241.8L400.1 243.1L385.2 246.5L392.2 246.5L384.2 247.4L383.3 252.3L380.4 255.9L377.9 253.3L379.8 258.4L376.2 263.9L377.1 260.6L375.1 258.8L374.6 254.9L374.7 259.9L372.0 259.2L374.8 260.7L377.1 271.5L374.6 274.9L363.8 280.8L354.7 289.9L354.8 296.1L359.8 309.8L358.5 317.0L355.3 317.0L353.2 314.1L348.6 305.5L349.4 302.6L345.2 296.6L339.6 297.9L334.4 294.5L321.6 295.6L322.4 299.9L307.1 297.2L301.2 298.6L291.4 305.7L291.4 314.1L289.9 314.3L283.9 312.0L276.2 299.0L270.1 297.3L267.6 300.8L264.2 299.5L254.0 288.6L247.0 288.6L247.0 290.4L235.9 290.4L221.1 284.3L211.5 285.1L205.9 278.4L197.5 275.8L190.0 261.3L185.1 255.8L182.4 249.4L183.1 241.4L181.9 237.7L184.4 224.2L181.7 209.8L187.5 211.5L189.7 216.3L190.6 215.0ZM64.0 164.7L61.3 160.5L67.1 157.6L71.4 159.8ZM17.7 146.2L10.2 144.4L17.3 143.9ZM126.6 148.3L130.2 152.1L138.1 146.9L146.6 155.0L153.2 165.7L160.0 169.3L160.1 172.9L157.9 175.6L152.1 171.7L151.0 166.8L145.8 162.2L143.7 156.7L133.5 156.2L120.5 148.4L109.7 145.2L104.2 145.7L91.5 140.3L87.1 141.6L87.9 145.8L73.1 150.7L72.6 147.2L74.4 141.3L78.6 139.4L77.5 137.9L63.9 149.5L66.8 152.4L63.1 156.6L54.8 160.8L46.3 168.9L20.9 177.8L32.8 169.5L37.7 168.8L49.1 159.9L51.8 152.1L43.8 155.0L41.2 152.0L40.1 154.1L38.6 151.2L32.1 153.5L32.5 147.8L29.9 145.7L24.7 146.9L18.6 142.6L18.6 139.2L15.5 136.6L21.7 126.4L27.7 126.9L36.9 122.4L33.9 118.4L36.9 115.9L29.0 118.8L20.2 118.1L14.3 116.5L7.6 110.1L22.1 104.1L25.4 104.1L24.8 107.5L33.3 107.2L18.4 94.2L12.9 92.0L15.2 88.4L22.3 88.1L27.3 84.9L32.4 78.1L53.7 70.6L62.6 75.4L71.2 74.5L77.0 77.4L116.1 82.5L116.0 143.8ZM4.9 126.1L1.9 127.4L0.0 126.6L0.0 123.9Z"},{"n":"Kazakhstan","k":"as","d":"M1026.4 208.9L1023.1 209.4L1022.9 214.5L1020.7 216.8L1012.7 215.1L1009.8 224.1L999.9 227.2L1003.5 235.7L1000.7 237.0L1001.0 239.7L996.6 237.3L982.6 237.2L976.9 235.1L974.6 236.1L974.0 239.0L964.7 238.0L953.0 247.8L951.9 245.5L946.9 245.4L946.0 241.5L944.1 241.4L944.4 236.6L939.6 233.0L928.0 234.1L924.2 229.7L914.0 223.9L903.7 226.8L903.9 244.7L901.8 244.9L896.3 239.8L890.0 242.4L890.0 237.6L885.4 235.9L881.2 228.7L885.1 229.2L885.3 225.6L892.2 225.5L892.2 217.5L884.8 216.5L876.4 219.8L874.4 219.0L874.8 216.4L872.2 213.0L869.3 213.2L865.9 209.7L870.2 199.0L874.3 202.0L874.8 198.2L883.1 192.5L889.3 192.3L902.9 198.1L907.1 195.9L913.4 195.8L918.6 198.5L919.7 197.0L925.4 197.2L926.4 194.7L919.9 191.0L923.7 188.4L923.0 187.0L926.8 185.6L923.9 181.8L925.7 180.0L940.7 178.0L956.3 172.3L963.5 173.5L964.7 179.3L968.9 177.9L974.0 179.8L973.7 182.8L987.6 177.3L986.1 179.0L991.2 183.2L1000.1 196.9L1002.3 194.1L1007.8 197.1L1015.7 196.7L1022.2 203.0L1027.3 202.3L1029.4 205.5Z"},{"n":"Uzbekistan","k":"as","d":"M903.7 226.8L914.0 223.9L924.2 229.7L928.0 234.1L939.6 233.0L944.4 236.6L944.1 241.4L946.0 241.5L946.9 245.4L951.9 245.5L953.0 247.8L963.8 240.1L965.0 240.6L961.7 243.7L972.2 246.8L967.1 250.2L962.4 249.9L962.7 246.4L957.3 247.5L954.1 253.1L950.8 252.9L949.8 255.0L952.7 256.1L953.6 259.5L951.3 264.2L946.1 263.2L946.2 260.4L936.7 256.1L929.5 250.7L927.5 245.8L921.9 245.1L920.3 244.2L919.9 240.3L914.5 237.8L907.7 242.2L908.4 244.6L903.9 244.7Z"},{"n":"Papua New Guinea","k":"oc","d":"M1261.1 437.5L1263.9 441.8L1270.6 444.3L1271.6 446.4L1267.9 446.9L1268.8 449.6L1274.9 456.5L1277.2 456.3L1277.1 458.1L1283.2 461.3L1282.8 462.4L1271.7 460.6L1264.2 452.3L1259.0 450.5L1253.1 453.0L1253.7 456.0L1250.5 457.4L1244.1 456.5L1244.0 430.4ZM1304.1 446.1L1302.4 447.7L1300.7 446.1L1298.1 440.5ZM1278.8 445.2L1273.3 443.0L1273.6 441.7L1279.4 442.0L1280.6 440.0L1281.0 442.1L1283.2 441.8L1286.6 439.0L1286.2 436.6L1289.3 437.2L1287.9 441.9ZM1291.3 439.0L1289.6 435.1L1282.7 430.9L1283.8 430.0L1289.0 432.9L1292.1 435.9Z"},{"n":"Indonesia","k":"as","d":"M1163.1 460.0L1161.2 461.1L1155.9 458.3L1159.6 457.5ZM1147.0 456.2L1151.6 452.4L1155.5 453.2L1156.5 454.9ZM1159.7 455.3L1159.7 453.8L1162.9 453.0L1165.4 454.2L1171.6 452.4L1171.0 454.6ZM1130.5 447.8L1131.9 450.4L1142.8 453.5L1138.3 455.0L1113.1 451.1L1101.5 447.4L1104.2 443.6L1109.1 443.8L1114.5 447.1L1122.2 447.5L1123.0 445.8ZM1177.7 418.2L1160.7 419.0L1160.2 422.0L1163.7 425.6L1165.9 423.8L1173.4 422.4L1173.0 424.3L1171.3 423.7L1166.0 427.6L1169.8 432.7L1169.1 434.1L1172.7 438.7L1172.7 441.3L1170.5 442.5L1168.9 441.1L1170.9 437.8L1166.9 439.4L1166.0 438.3L1166.5 436.7L1163.6 434.4L1163.9 430.5L1161.2 431.7L1161.7 442.1L1157.5 441.5L1158.0 433.9L1156.3 433.9L1155.1 431.2L1160.1 417.7L1163.5 414.7L1176.3 416.3L1180.3 413.4L1181.0 414.3ZM1104.4 432.2L1103.3 443.4L1098.8 443.5L1090.3 436.8L1077.0 419.2L1074.4 412.7L1061.5 400.0L1061.2 398.0L1069.9 398.9L1082.6 411.6L1086.6 411.6L1090.0 414.4L1095.4 419.5L1093.8 422.8L1097.5 424.3L1099.6 429.3L1102.5 429.7ZM1156.0 416.3L1151.3 416.8L1150.1 423.2L1146.2 425.9L1144.6 436.0L1144.0 434.6L1139.5 436.4L1137.9 433.9L1133.0 432.4L1128.3 433.9L1126.8 431.9L1120.9 431.7L1120.3 426.3L1116.4 421.8L1115.8 418.3L1116.3 414.6L1118.6 411.9L1122.1 416.9L1127.2 416.3L1131.4 414.0L1138.5 414.2L1143.5 402.7L1151.5 403.4L1149.3 407.0L1152.2 410.8L1151.5 412.6ZM1173.8 461.0L1175.9 457.2L1179.9 455.6L1180.4 457.6L1177.7 460.6ZM1236.5 452.4L1230.5 453.7L1232.2 450.4L1234.7 449.3L1231.7 441.5L1214.7 434.1L1211.9 436.4L1211.0 433.2L1208.0 431.2L1215.1 429.9L1214.8 428.8L1208.9 428.8L1202.1 423.7L1209.5 421.4L1215.9 423.1L1217.7 431.0L1221.8 433.4L1225.2 429.2L1229.8 426.8L1244.0 430.4L1244.1 456.5L1240.6 453.2ZM1187.5 435.1L1184.7 434.4L1184.0 432.7L1188.0 432.5L1189.0 433.8ZM1203.3 435.4L1191.6 433.5L1192.5 431.3L1197.5 431.2L1201.9 432.3ZM1192.5 418.5L1191.9 421.0L1193.5 423.1L1192.4 423.6L1189.6 415.9L1191.7 411.3L1192.0 413.4L1194.4 413.8L1194.8 415.4L1194.5 418.9Z"},{"n":"Argentina","k":"sa","d":"M409.0 659.1L414.2 662.4L419.8 663.8L418.0 666.6L414.2 666.8L412.2 664.9L405.5 664.7L405.5 652.5ZM449.5 544.6L446.0 563.3L451.1 567.2L450.6 570.3L453.0 572.3L452.8 574.6L449.0 580.5L443.1 583.0L430.7 583.5L431.4 592.2L429.0 593.9L424.9 594.5L421.1 592.8L419.5 594.0L420.1 598.8L422.8 600.2L425.0 598.7L426.2 601.2L419.3 605.7L417.7 613.3L414.0 613.3L410.8 615.9L409.7 619.6L417.4 624.3L416.1 628.9L411.3 631.8L408.7 637.8L403.5 642.3L404.7 647.9L407.4 651.0L392.3 649.1L390.8 642.1L386.7 640.5L386.3 635.0L390.7 629.4L393.4 613.0L395.1 612.1L392.8 609.2L394.1 607.2L392.3 605.3L391.4 599.7L393.0 598.7L392.3 592.9L394.4 583.9L396.7 582.2L395.5 573.4L398.5 570.5L398.4 566.6L400.7 562.2L397.9 549.6L400.3 545.1L401.4 536.9L406.8 530.2L405.6 528.5L406.3 520.0L410.7 517.9L411.6 512.5L414.9 508.7L420.1 509.7L422.5 512.7L424.1 509.3L428.6 509.5L436.6 517.3L448.9 522.7L449.5 524.6L445.5 531.1L454.1 533.0L460.9 529.0L461.5 525.2L463.5 524.4L465.5 526.8L465.4 530.3Z"},{"n":"Chile","k":"sa","d":"M405.5 664.7L412.2 664.9L407.4 668.9L396.0 665.7L381.3 653.6L395.6 660.3L398.9 654.1L405.5 652.5ZM401.6 491.0L406.2 498.5L405.0 502.6L408.7 513.0L412.1 513.5L410.7 517.9L406.3 520.0L405.6 528.5L406.8 530.2L401.4 536.9L400.3 545.1L397.9 549.6L400.7 562.2L398.4 566.6L398.5 570.5L395.5 573.4L396.7 582.2L394.4 583.9L392.3 592.9L393.0 598.7L391.4 599.7L392.3 605.3L394.1 607.2L392.8 609.2L395.1 612.1L393.4 613.0L390.7 629.4L386.3 635.0L386.7 640.5L390.8 642.1L392.3 649.1L405.7 650.7L396.6 653.9L396.0 659.0L394.3 659.1L380.2 650.5L377.6 631.6L379.3 626.7L383.5 622.8L377.4 621.3L381.2 616.9L382.6 608.7L387.0 610.4L389.1 600.3L386.4 599.1L385.2 605.1L382.7 604.4L385.3 588.7L387.1 585.5L385.7 575.7L387.3 575.6L394.3 554.3L394.0 538.7L396.4 533.4L399.6 506.8L398.5 494.2Z"},{"n":"Dem. Rep. Congo","k":"af","d":"M796.1 431.3L798.5 446.1L803.0 453.4L794.9 454.1L793.5 467.3L797.4 469.6L798.5 468.9L798.8 473.3L795.7 473.3L788.7 466.6L786.2 467.9L777.3 465.2L777.0 463.9L768.6 464.5L766.9 449.2L762.1 449.2L762.4 447.8L760.4 447.8L757.7 448.6L756.1 452.0L749.9 452.3L745.3 443.5L729.3 444.4L728.7 443.1L730.5 439.9L734.4 438.0L738.3 439.8L744.0 434.1L745.6 426.9L750.6 421.6L751.6 413.0L755.7 401.1L757.9 399.8L769.6 403.8L771.4 401.1L782.6 398.9L789.5 399.0L793.7 402.8L798.9 401.5L803.3 405.9L803.1 410.6L804.7 411.1L799.5 417.6Z"},{"n":"Somalia","k":"af","d":"M844.0 423.4L843.9 408.8L847.4 404.3L854.6 400.1L859.9 399.9L875.7 382.0L875.8 374.1L884.4 371.6L882.2 383.1L871.0 403.1L866.3 408.5L852.5 418.8L846.3 426.7Z"},{"n":"Kenya","k":"af","d":"M831.1 434.7L830.8 432.3L815.6 423.8L815.6 419.5L820.1 412.3L816.0 402.9L821.2 397.9L823.3 398.6L824.6 402.1L827.4 402.1L832.5 405.5L838.2 406.3L843.1 402.9L847.4 404.3L843.9 408.8L844.0 423.4L846.3 426.7L841.1 430.2L836.8 438.7Z"},{"n":"Sudan","k":"af","d":"M775.2 385.2L773.6 382.8L774.2 379.5L769.2 369.1L767.7 369.3L772.1 356.7L775.6 357.0L775.4 338.9L780.0 338.9L780.0 330.5L827.5 330.5L829.9 344.6L833.6 347.2L827.4 351.5L825.1 365.4L817.0 377.3L815.9 382.0L812.8 376.9L812.8 371.0L811.0 370.7L808.3 371.8L809.6 375.5L805.4 380.6L803.3 381.0L800.0 378.6L795.9 382.3L787.0 382.0L783.2 378.2L780.3 378.7L778.1 384.2Z"},{"n":"Chad","k":"af","d":"M775.6 357.0L772.1 356.7L769.2 362.3L770.1 363.2L767.7 369.3L769.2 369.1L771.5 375.2L766.9 377.5L764.0 381.9L755.2 383.9L755.7 385.3L751.9 388.3L741.1 390.2L739.9 384.7L735.8 381.6L736.7 379.7L741.9 379.9L739.7 376.2L738.4 366.3L735.8 366.2L734.2 362.1L735.9 356.7L741.0 352.8L743.6 337.3L740.4 333.4L739.4 326.9L743.4 324.6L775.4 340.6Z"},{"n":"Haiti","k":"na","d":"M393.2 340.1L392.2 344.6L393.2 347.0L384.3 347.1L382.2 345.8L382.5 344.4L390.7 344.4L388.9 341.0L386.3 340.4L387.2 339.2Z"},{"n":"Dominican Rep.","k":"na","d":"M394.4 348.8L392.2 344.6L393.6 339.4L400.2 340.4L406.7 344.7L405.2 346.3L397.3 345.4Z"},{"n":"Russia","k":"eu","d":"M814.8 220.7L826.1 224.5L825.3 226.2L815.5 229.9L813.3 228.9L814.2 226.6L809.8 225.2ZM771.0 175.3L770.9 178.2L760.0 177.8L760.0 175.1L765.1 173.4ZM920.1 83.9L922.2 81.5L939.1 85.7L922.0 85.7ZM798.7 86.0L808.5 81.1L818.6 86.0ZM944.0 28.2L944.0 35.2L926.3 40.6L913.9 48.2L901.7 63.1L902.5 69.3L910.1 75.3L894.7 75.0L893.6 71.7L886.4 69.8L885.8 65.7L889.9 64.1L889.8 60.0L897.7 53.5L894.0 52.5L903.6 45.6L902.5 42.0L924.7 32.5ZM826.2 116.0L831.3 114.7L838.4 117.6L841.7 116.0L841.0 114.7L918.5 114.7L916.0 157.4L918.0 174.5L912.0 190.8L901.7 197.6L889.3 192.3L883.1 192.5L874.8 198.2L874.3 202.0L870.2 199.0L867.0 204.7L868.2 205.8L865.9 209.7L873.6 214.8L866.7 228.7L874.0 241.9L867.9 243.4L861.9 239.0L839.8 234.5L826.7 225.6L829.6 224.8L832.9 220.6L830.7 218.6L836.6 216.6L832.9 216.3L833.0 214.0L839.0 212.2L840.3 203.5L821.4 198.4L820.1 195.0L816.9 194.8L817.6 192.1L815.0 189.0L807.1 190.3L805.2 185.0L810.8 183.5L803.0 175.5L803.5 171.4L792.7 167.9L791.1 161.8L789.1 160.5L790.9 158.6L789.7 153.2L791.9 148.8L796.5 145.5L792.3 142.6L806.1 128.1L800.1 123.8L801.8 119.7L798.3 114.7L819.6 114.7L819.8 118.3L828.1 121.9L828.6 118.8Z"},{"n":"Russia","k":"as","d":"M954.2 66.3L956.8 59.5L959.8 58.0L970.4 60.0L971.2 64.2L967.4 70.2L971.2 77.7L970.4 85.6L947.7 84.3L949.0 81.0L946.8 73.0ZM952.6 26.8L955.4 30.1L944.0 35.2L944.0 28.2ZM1053.2 5.2L1050.8 0.0L1080.7 2.0L1079.8 10.1L1071.0 11.1ZM1250.2 212.4L1254.1 217.6L1254.0 221.1L1251.0 218.1L1248.4 222.0L1247.6 217.8L1248.7 196.4L1246.4 191.2L1246.7 183.8L1250.4 181.3L1248.8 178.8L1250.6 178.0L1252.9 192.1L1258.6 206.7L1252.7 205.0ZM1394.8 117.5L1389.6 117.1L1397.5 127.4L1396.9 131.6L1389.5 130.3L1374.7 135.7L1361.3 146.4L1355.6 142.2L1345.2 146.9L1343.4 144.7L1339.5 147.3L1334.2 146.4L1328.1 156.0L1328.2 158.4L1332.8 159.7L1332.2 168.0L1328.5 168.2L1326.8 172.9L1328.5 175.3L1321.5 178.1L1320.1 184.3L1314.1 185.7L1312.9 191.1L1307.2 196.1L1301.7 172.3L1303.7 164.5L1307.0 161.1L1307.2 158.4L1313.5 157.1L1334.7 138.8L1337.9 130.1L1333.0 130.6L1330.6 135.7L1320.5 142.4L1317.2 134.9L1306.9 137.0L1296.9 147.1L1300.2 150.7L1285.1 152.9L1285.3 148.6L1279.1 147.7L1274.2 150.6L1248.8 151.4L1220.5 176.0L1226.8 176.7L1228.8 180.1L1232.7 181.3L1235.2 178.6L1239.6 178.9L1245.4 185.0L1245.5 189.6L1242.4 194.9L1240.2 209.4L1219.5 234.6L1214.2 237.5L1209.1 235.2L1203.1 240.3L1202.5 237.0L1204.6 236.9L1205.2 231.2L1204.1 226.9L1207.5 225.2L1212.4 226.1L1220.1 209.3L1210.0 212.8L1203.9 212.8L1202.3 208.0L1197.6 204.3L1190.6 202.6L1183.8 186.6L1174.3 183.0L1164.0 184.1L1160.7 186.8L1162.9 188.1L1163.0 191.0L1157.1 198.3L1157.2 200.6L1151.5 203.9L1137.5 200.1L1131.6 203.8L1122.7 205.9L1113.9 205.1L1107.6 200.0L1094.7 200.9L1089.0 198.7L1088.3 194.8L1075.4 190.6L1071.3 196.1L1072.9 199.2L1069.0 202.8L1048.9 197.2L1029.4 205.5L1027.3 202.3L1022.2 203.0L1013.5 195.8L1007.8 197.1L1002.3 194.1L1000.1 196.9L991.2 183.2L986.1 179.0L987.6 177.3L973.7 182.8L974.0 179.8L968.9 177.9L964.7 179.3L963.5 173.5L956.3 172.3L940.7 178.0L925.7 180.0L923.9 181.8L926.8 185.6L923.0 187.0L923.7 188.4L919.9 191.0L926.4 194.7L925.4 197.2L919.7 197.0L918.6 198.5L913.4 195.8L907.1 195.9L901.7 197.6L912.0 190.8L918.0 174.5L916.0 157.4L918.5 114.7L1400.0 114.7ZM874.4 219.0L876.4 219.8L874.6 222.8L869.9 224.6L873.6 214.8ZM874.3 242.3L869.5 245.1L867.9 243.4ZM1361.4 84.8L1360.0 82.9L1361.8 79.8L1394.4 84.7ZM1394.9 72.5L1400.0 70.9L1400.0 74.5L1395.6 74.8ZM980.6 59.4L982.7 63.6L981.2 70.8L985.4 72.1L983.6 66.8L990.3 63.8L998.6 63.4L1006.0 67.7L1002.4 61.5L1002.0 53.3L1027.3 51.1L1024.0 47.0L1028.7 41.7L1052.9 34.2L1066.7 35.3L1083.0 31.0L1088.0 23.8L1097.4 20.3L1104.3 23.1L1098.8 25.2L1107.9 26.5L1109.0 30.6L1124.3 28.7L1136.5 35.8L1135.5 40.0L1117.6 49.2L1132.1 50.8L1134.1 55.7L1142.3 52.5L1155.1 53.8L1156.1 57.4L1172.8 58.5L1173.0 52.6L1187.9 53.9L1194.4 58.0L1196.2 62.9L1193.8 66.0L1205.2 74.8L1209.0 67.1L1215.4 70.4L1239.5 69.7L1236.6 62.7L1241.9 59.4L1278.0 64.4L1291.9 74.4L1316.0 74.2L1319.3 77.2L1318.8 82.4L1323.8 84.5L1336.2 82.8L1352.9 84.8L975.0 85.6L974.4 83.1L977.6 75.9L972.4 70.0L979.6 64.9L978.6 59.6ZM1240.2 55.9L1248.3 51.7L1254.4 56.7L1248.4 56.7ZM1265.4 38.7L1282.9 42.0L1278.3 45.2L1264.5 41.3ZM1230.0 35.0L1245.9 33.8L1260.3 38.1L1257.2 44.1L1235.8 45.8L1227.9 40.6ZM1101.5 11.5L1100.3 15.1L1077.8 18.4L1085.1 6.9L1088.4 5.9Z"},{"n":"Bahamas","k":"na","d":"M369.8 320.7L368.9 323.3L366.4 319.7L367.2 317.0ZM368.7 311.1L364.4 311.8L364.1 310.2L368.6 310.0Z"},{"n":"Falkland Is.","k":"sa","d":"M440.0 645.1L443.4 646.4L445.8 644.3L449.0 646.7L442.4 650.1L440.6 648.3L437.2 650.7L435.2 648.3Z"},{"n":"Norway","k":"eu","d":"M796.1 82.1L790.9 79.3L784.7 81.7L782.8 86.9L778.9 90.0L769.4 88.6L765.0 84.9L760.1 87.1L759.5 91.7L752.0 90.6L750.9 94.4L747.1 94.4L734.2 115.9L735.7 118.1L734.3 120.6L730.3 120.5L727.7 126.5L728.0 134.7L730.5 137.8L729.2 144.9L724.1 152.4L721.4 148.8L713.5 155.6L708.2 157.0L702.7 154.0L700.0 133.7L722.1 117.8L739.0 95.8L756.7 81.8L772.1 79.0L778.2 73.0L792.7 71.9L805.2 77.2L800.0 79.1L804.4 83.6L794.4 87.1ZM765.7 18.3L763.3 15.5L771.5 13.8L778.9 19.0L770.0 22.5L762.9 20.5ZM742.0 0.0L766.2 9.4L756.1 12.9L753.9 19.2L750.4 20.9L748.5 27.9L743.7 28.2L735.0 23.0L738.7 20.0L724.9 10.2L721.8 3.2L732.3 0.0L734.9 3.1L740.6 3.0ZM760.3 3.9L752.5 0.0L789.0 0.0L783.7 4.4Z"},{"n":"Greenland","k":"na","d":"M608.2 0.0L601.2 11.2L601.3 20.9L606.1 26.4L593.3 29.4L600.7 33.8L601.6 40.7L597.3 41.4L602.5 48.3L593.6 48.8L598.3 52.0L596.9 54.7L585.7 55.9L590.7 61.1L590.8 64.5L582.9 61.4L580.8 63.4L591.5 69.8L593.0 75.7L585.9 77.1L577.8 70.1L579.2 75.0L574.6 78.8L590.6 79.5L569.0 91.2L552.9 93.6L543.2 103.4L520.8 111.5L517.3 115.6L515.2 124.3L508.7 129.3L510.3 134.1L506.5 145.1L500.9 145.4L495.0 140.5L486.9 140.5L473.5 123.3L470.9 113.4L465.4 107.3L466.8 102.4L464.1 100.0L468.1 92.0L474.1 89.4L476.5 81.0L466.2 85.5L461.3 83.2L462.6 74.5L474.4 76.4L464.0 69.2L456.7 68.4L461.1 61.4L450.7 45.0L445.6 41.9L445.7 38.5L434.9 33.7L406.0 34.1L394.4 26.2L412.9 23.1L386.8 17.4L387.4 14.0L417.2 5.5L418.7 2.2L411.4 0.0Z"},{"n":"Timor-Leste","k":"as","d":"M1180.3 454.7L1187.8 453.1L1189.3 453.6L1180.4 457.6Z"},{"n":"South Africa","k":"af","d":"M747.3 535.3L749.5 538.3L756.0 539.1L759.6 536.9L759.6 521.1L763.0 525.8L763.6 529.9L766.4 529.4L773.2 523.2L776.8 524.9L782.7 524.1L783.8 520.8L785.9 520.4L788.5 516.0L797.7 509.7L804.8 510.4L807.7 519.4L807.3 525.6L804.2 525.2L802.7 529.5L805.1 531.8L808.3 529.5L811.3 529.5L808.8 538.2L792.9 555.9L783.1 561.1L770.3 560.8L760.3 565.0L753.0 560.8L751.7 555.2L753.0 554.3L752.9 550.9L745.4 537.4ZM794.2 537.7L788.0 543.1L791.0 546.5L795.4 543.9L797.3 540.4Z"},{"n":"Lesotho","k":"af","d":"M797.3 540.4L795.4 543.9L791.0 546.5L788.0 543.1L794.2 537.7Z"},{"n":"Mexico","k":"na","d":"M211.5 285.1L221.1 284.3L235.9 290.4L247.0 290.4L247.0 288.6L254.0 288.6L259.9 293.5L262.2 298.2L267.6 300.8L270.1 297.3L273.3 297.2L281.9 307.0L283.9 312.0L291.4 314.1L288.5 328.7L291.2 336.2L296.4 343.8L302.3 346.6L314.4 343.6L316.9 341.9L318.9 334.7L331.8 332.4L332.6 335.4L329.5 340.4L328.7 346.1L326.0 345.2L324.6 347.7L316.0 347.9L316.0 350.3L314.2 350.3L318.1 355.1L313.0 355.1L311.1 361.4L304.5 355.7L301.2 354.6L293.8 356.8L266.0 346.0L258.0 339.1L257.1 337.1L258.4 336.7L258.9 333.0L255.9 327.3L246.4 317.1L243.0 315.4L242.8 311.7L238.4 308.6L237.4 305.6L231.1 300.8L227.4 291.1L220.9 288.4L221.3 295.6L233.5 310.7L237.4 320.8L239.3 321.0L242.3 325.5L239.9 327.1L238.8 324.5L231.3 319.0L230.8 313.5L219.8 306.2L221.7 306.1L223.3 302.5L217.9 298.2Z"},{"n":"Uruguay","k":"sa","d":"M452.1 544.1L467.2 555.7L465.4 557.8L466.5 560.3L464.8 563.2L460.3 565.7L455.1 565.2L448.7 563.5L446.3 561.0L449.5 544.6Z"},{"n":"Brazil","k":"sa","d":"M465.4 557.8L467.2 555.7L464.9 552.6L452.1 544.1L449.5 544.6L465.4 530.3L465.5 526.8L463.5 524.4L461.5 525.2L462.8 517.9L458.4 517.6L456.8 510.9L448.3 509.7L447.3 501.7L450.0 493.4L446.9 489.7L447.0 485.7L439.4 485.6L438.0 475.4L422.7 470.1L418.4 466.4L418.6 459.1L413.4 459.8L406.9 464.2L397.8 464.2L398.1 458.0L394.8 460.4L391.3 460.3L389.7 458.1L387.1 457.9L387.9 456.2L384.1 450.1L387.5 446.5L388.4 441.1L396.8 437.0L400.4 437.2L402.3 424.4L399.9 417.8L403.0 417.5L403.1 416.0L400.8 415.6L400.7 413.1L408.5 413.2L409.8 411.8L411.7 415.4L417.8 416.8L426.5 411.1L422.9 410.0L422.5 404.8L420.7 403.7L427.6 404.9L436.1 401.8L437.1 399.1L440.1 399.9L439.6 401.6L441.8 404.1L440.1 408.9L441.4 412.8L443.9 414.7L450.7 412.2L456.0 412.7L456.1 409.9L468.2 411.5L474.7 403.1L478.0 412.3L480.1 413.0L480.2 415.8L477.2 419.1L478.4 420.3L485.5 420.9L485.7 424.9L488.7 422.3L500.4 426.2L502.3 428.5L501.7 430.7L506.3 429.5L520.1 431.4L531.1 439.3L537.6 440.6L541.1 449.4L539.5 456.0L525.3 472.5L522.9 492.2L516.2 509.1L513.0 510.9L512.0 513.5L501.4 515.1L489.4 521.6L486.0 525.8L484.5 537.8L477.2 547.9L471.0 553.5L469.1 557.8L466.5 560.3Z"},{"n":"Bolivia","k":"sa","d":"M404.8 464.3L413.4 459.8L418.6 459.1L418.4 466.4L422.7 470.1L438.0 475.4L439.4 485.6L447.0 485.7L446.9 489.7L450.0 493.4L448.6 500.9L447.3 501.7L443.5 498.3L432.9 499.5L429.3 510.4L424.1 509.3L422.5 512.7L420.1 509.7L414.9 508.7L411.6 512.5L408.7 513.0L405.0 502.6L406.2 498.5L401.6 491.0L404.2 486.5L402.6 480.2L405.3 470.5L401.9 463.9Z"},{"n":"Peru","k":"sa","d":"M396.8 437.0L388.4 441.1L387.5 446.5L384.1 450.1L387.9 456.2L387.1 457.9L389.7 458.1L391.3 460.3L394.8 460.4L398.1 458.0L397.8 464.2L401.9 463.9L405.3 470.5L402.6 480.2L404.2 486.5L400.6 493.1L398.5 494.2L376.0 479.0L375.0 474.4L361.0 448.8L355.0 444.5L356.3 442.7L354.4 438.9L358.8 433.6L358.2 437.7L361.5 437.8L363.2 439.8L365.4 438.2L368.6 432.0L373.5 430.4L377.8 426.2L379.6 420.2L385.4 425.0L387.7 429.2L396.7 429.0L399.8 430.9L397.2 434.9L400.4 437.2Z"},{"n":"Colombia","k":"sa","d":"M411.7 415.4L409.8 411.8L408.5 413.2L400.7 413.1L400.8 415.6L403.1 416.0L403.0 417.5L399.9 417.8L402.3 424.4L400.4 437.2L397.2 434.9L399.8 430.9L396.7 429.0L387.7 429.2L385.4 425.0L379.6 420.2L370.3 418.4L364.6 414.4L366.3 409.4L368.3 409.2L371.5 404.5L370.0 403.6L370.7 396.5L368.5 391.0L371.0 388.1L370.1 385.8L377.3 382.1L378.1 377.3L380.4 375.4L386.3 374.9L394.4 370.2L394.7 372.6L392.1 373.3L388.4 378.0L386.8 383.2L388.9 383.5L390.2 390.2L392.2 391.9L399.6 392.1L402.4 395.5L410.6 395.5L408.7 401.9L410.8 406.7L408.8 408.7L411.3 411.0Z"},{"n":"Panama","k":"na","d":"M367.8 382.9L371.0 388.1L368.5 391.0L366.3 387.7L367.3 386.6L361.8 384.1L358.1 387.5L360.0 389.7L356.5 391.0L355.8 388.6L353.9 389.1L353.1 387.4L348.6 387.6L348.3 381.9L354.2 384.7L363.9 381.6Z"},{"n":"Costa Rica","k":"na","d":"M348.3 381.9L348.1 387.0L340.1 379.5L339.6 381.6L337.4 380.1L336.2 376.2L337.8 374.9L345.4 376.0L349.8 381.6Z"},{"n":"Nicaragua","k":"na","d":"M344.4 376.9L337.2 375.4L329.3 368.0L333.1 366.6L333.0 364.6L336.8 364.3L340.3 360.4L347.4 359.5Z"},{"n":"Honduras","k":"na","d":"M347.4 359.5L340.3 360.4L336.8 364.3L333.0 364.6L333.1 366.6L330.7 367.7L328.6 364.0L326.0 364.2L322.6 361.9L323.4 359.2L328.4 356.0L340.1 355.4Z"},{"n":"El Salvador","k":"na","d":"M321.6 362.1L329.1 364.5L328.4 367.1L319.6 364.7Z"},{"n":"Guatemala","k":"na","d":"M311.2 360.2L313.0 355.1L318.1 355.1L314.2 350.3L316.0 350.3L316.0 347.9L323.4 348.0L323.1 355.9L327.1 356.5L323.4 359.2L321.9 362.6L319.6 364.7L315.1 363.9Z"},{"n":"Belize","k":"na","d":"M323.4 347.4L326.0 345.2L327.6 345.7L326.6 353.2L324.3 355.9L323.1 355.9Z"},{"n":"Venezuela","k":"sa","d":"M437.6 400.3L427.6 404.9L420.7 403.7L422.5 404.8L422.9 410.0L426.5 411.1L417.8 416.8L414.7 417.1L408.8 408.7L410.8 406.7L408.7 401.9L410.6 395.5L402.4 395.5L399.6 392.1L392.2 391.9L390.2 390.2L388.9 383.5L386.8 383.2L388.4 378.0L392.1 373.3L394.7 372.6L392.2 374.1L393.5 378.0L391.7 380.4L393.2 383.6L394.9 383.3L395.8 380.4L394.4 375.9L399.4 374.3L398.8 372.3L400.2 371.1L401.7 373.9L404.5 374.0L407.2 377.6L415.1 377.2L420.4 379.5L422.7 377.2L432.5 376.9L429.1 378.1L436.7 382.3L437.3 385.5L441.0 386.4L437.8 388.8L438.8 391.7L435.4 393.1L434.4 396.1Z"},{"n":"Guyana","k":"sa","d":"M452.9 412.5L450.7 412.2L445.8 414.9L441.4 412.8L440.1 408.9L441.8 404.1L439.6 401.6L440.1 399.9L437.1 399.1L434.4 396.1L435.4 393.1L438.8 391.7L437.8 388.8L441.0 386.4L451.4 396.0L447.8 403.7L450.9 406.6Z"},{"n":"Suriname","k":"sa","d":"M461.9 410.7L456.1 409.9L456.0 412.7L453.8 412.4L447.8 403.7L451.4 396.0L464.2 396.9L462.1 400.3L464.0 405.5L462.9 409.0Z"},{"n":"France","k":"sa","d":"M469.8 409.9L466.3 411.7L461.9 410.7L464.0 405.5L462.1 400.3L464.2 396.9L472.7 401.7L473.4 403.3Z"},{"n":"France","k":"eu","d":"M716.9 244.4L714.2 240.2L717.6 236.5L718.2 240.7ZM709.9 213.7L706.9 214.1L704.1 220.4L706.0 219.7L707.4 221.9L708.4 225.1L707.0 226.6L708.0 230.5L710.2 231.1L709.7 233.2L706.1 236.0L698.2 234.6L692.4 236.2L691.9 239.1L687.3 239.8L674.0 236.4L672.4 234.5L674.5 231.6L675.2 221.7L668.1 213.9L662.0 212.0L661.6 208.2L673.5 208.4L672.3 202.6L676.0 204.8L685.3 200.7L686.6 196.4L690.1 195.4L697.1 201.9L712.4 206.5Z"},{"n":"Ecuador","k":"sa","d":"M379.1 423.6L373.5 430.4L368.6 432.0L363.2 439.8L361.5 437.8L358.2 437.7L360.9 430.6L360.1 428.8L358.5 430.7L356.1 428.9L356.3 424.2L357.7 423.6L359.6 416.9L364.6 414.4L370.3 418.4L374.8 418.3L378.5 420.6Z"},{"n":"Puerto Rico","k":"na","d":"M416.9 345.4L416.6 347.3L411.3 347.4L411.6 345.0Z"},{"n":"Jamaica","k":"na","d":"M372.4 345.5L375.2 347.6L371.2 348.4L366.6 346.2Z"},{"n":"Cuba","k":"na","d":"M354.4 325.8L362.9 328.9L366.6 328.4L373.9 333.9L377.6 334.7L377.3 335.8L383.3 337.7L380.2 339.2L369.0 339.5L371.7 337.2L367.5 335.8L365.1 332.2L351.3 328.9L352.8 327.9L348.9 327.6L343.8 330.9L340.1 331.0L346.9 326.4Z"},{"n":"Zimbabwe","k":"af","d":"M804.8 510.4L792.1 507.2L790.9 503.1L784.7 498.1L781.1 491.6L788.2 492.5L795.8 484.7L801.1 482.5L801.4 484.0L804.7 483.9L811.4 487.4L810.6 502.3Z"},{"n":"Botswana","k":"af","d":"M792.1 512.8L785.9 520.4L783.8 520.8L782.7 524.1L776.8 524.9L773.2 523.2L766.4 529.4L763.6 529.9L763.0 525.8L759.6 521.1L759.6 508.7L763.5 508.6L763.6 493.8L772.8 492.2L774.3 493.9L781.1 491.6L784.7 498.1L790.9 503.1L792.1 507.2L797.7 509.7Z"},{"n":"Namibia","k":"af","d":"M759.6 536.9L753.9 539.5L749.5 538.3L747.3 535.3L745.4 537.4L742.4 534.1L739.0 523.7L737.0 509.8L727.2 493.0L726.9 489.8L733.8 488.5L736.2 490.3L753.1 489.9L755.8 491.9L765.5 492.4L776.1 489.8L780.3 491.0L774.3 493.9L772.8 492.2L763.6 493.8L763.5 508.6L759.6 508.7Z"},{"n":"Senegal","k":"af","d":"M613.1 365.2L609.5 360.6L615.5 353.5L621.7 353.0L626.3 355.3L631.3 361.1L633.9 369.9L613.3 370.2L612.6 367.0L624.6 365.6L619.7 364.1Z"},{"n":"Mali","k":"af","d":"M634.2 371.4L631.5 363.6L633.3 357.9L637.4 359.0L641.8 357.5L657.8 357.5L658.7 354.6L654.2 318.0L660.3 318.0L692.6 340.2L692.6 342.8L697.1 342.4L697.1 351.9L694.6 357.2L685.5 358.2L684.1 359.6L675.7 359.6L667.6 365.5L664.0 365.7L659.1 372.9L658.4 378.3L655.8 379.4L655.2 377.7L652.6 379.3L647.9 379.0L643.5 370.5L639.3 372.4Z"},{"n":"Mauritania","k":"af","d":"M612.6 333.3L628.3 333.4L628.5 325.1L632.3 324.7L632.1 313.9L645.2 314.1L645.3 307.6L660.3 318.0L654.2 318.0L658.7 354.6L657.8 357.5L641.8 357.5L637.4 359.0L633.3 357.9L631.3 361.1L626.3 355.3L621.7 353.0L614.1 354.9L614.9 338.5L611.8 334.7Z"},{"n":"Benin","k":"af","d":"M687.5 395.4L686.7 383.3L683.1 377.9L685.8 373.6L691.4 370.8L694.5 373.1L694.8 379.6L690.9 385.8L690.8 394.9Z"},{"n":"Niger","k":"af","d":"M740.4 333.4L743.6 337.3L741.0 352.8L735.9 356.7L734.2 362.1L735.8 366.2L738.4 366.3L736.7 369.8L732.3 365.2L729.2 367.5L724.0 366.1L716.1 368.4L711.2 366.3L707.3 367.2L701.8 364.1L696.4 365.5L694.5 373.1L691.4 370.8L688.6 372.0L688.7 369.2L684.1 368.3L681.5 359.8L694.6 357.2L697.1 351.9L697.1 342.4L702.7 340.6L728.0 324.3L734.3 326.2L736.6 328.5L739.4 326.9Z"},{"n":"Nigeria","k":"af","d":"M690.8 394.9L691.6 383.3L694.8 379.6L694.7 369.5L697.5 364.6L701.8 364.1L707.3 367.2L711.2 366.3L716.1 368.4L724.0 366.1L729.2 367.5L732.3 365.2L738.3 371.4L734.3 376.6L727.0 392.0L724.2 393.3L720.5 391.8L716.9 394.1L714.0 400.9L703.6 402.9L697.3 394.8Z"},{"n":"Cameroon","k":"af","d":"M739.6 370.8L739.7 376.2L741.9 379.9L736.7 379.7L735.8 381.6L739.9 384.7L741.7 389.1L738.1 395.0L737.9 401.0L743.5 407.9L743.8 413.0L737.3 411.0L718.6 410.8L719.2 407.7L713.9 402.0L716.9 394.1L720.5 391.8L724.2 393.3L727.0 392.0L734.3 376.6L737.7 373.5L736.9 368.5Z"},{"n":"Togo","k":"af","d":"M683.1 377.9L686.7 383.3L687.5 395.4L684.2 396.2L682.3 392.3L682.8 386.6L680.1 375.7L683.6 375.8Z"},{"n":"Ghana","k":"af","d":"M680.1 375.7L681.5 379.0L682.3 392.3L684.2 396.2L672.1 401.1L668.6 400.0L667.0 394.9L669.8 387.0L668.2 375.9L678.3 375.4Z"},{"n":"C\u00f4te d'Ivoire","k":"af","d":"M648.4 378.6L652.6 379.3L655.2 377.7L655.8 379.4L658.4 378.3L662.7 381.4L666.0 380.2L668.7 381.3L669.8 387.0L667.0 394.9L668.6 400.0L661.4 399.3L649.1 402.5L649.7 397.1L645.6 394.0L646.8 386.6L648.7 385.6L646.8 380.7Z"},{"n":"Guinea","k":"af","d":"M625.2 369.3L633.9 369.9L634.2 371.4L639.3 372.4L642.7 370.4L644.4 371.4L646.5 374.2L645.5 376.5L647.9 379.0L646.8 380.7L648.7 385.6L646.8 386.6L646.9 389.1L643.2 390.6L641.0 385.7L638.0 386.5L635.5 379.6L630.3 380.5L627.0 384.2L621.7 379.0L619.5 375.6L625.0 372.5Z"},{"n":"Guinea-Bissau","k":"af","d":"M615.4 369.5L625.2 369.3L625.0 372.5L619.5 375.6L613.6 371.0Z"},{"n":"Liberia","k":"af","d":"M645.1 389.0L645.6 394.0L649.7 397.1L649.1 402.5L644.0 400.6L634.2 392.8L637.2 388.1L641.0 385.7L643.2 390.6Z"},{"n":"Sierra Leone","k":"af","d":"M627.0 384.2L630.3 380.5L635.5 379.6L637.5 382.8L638.0 386.5L639.1 386.3L634.2 392.8L628.2 388.7Z"},{"n":"Burkina Faso","k":"af","d":"M658.1 376.0L664.0 365.7L665.9 366.3L672.0 361.3L677.9 359.0L681.5 359.8L684.1 368.3L688.7 369.2L687.7 373.2L683.6 375.8L668.2 375.9L668.7 381.3L660.9 380.5Z"},{"n":"Central African Rep.","k":"af","d":"M789.5 399.0L777.6 399.5L771.4 401.1L769.6 403.8L757.9 399.8L754.2 403.1L753.8 405.9L748.5 405.0L744.0 410.9L743.5 407.9L737.9 401.0L737.8 398.1L741.1 390.2L751.9 388.3L755.7 385.3L755.2 383.9L764.0 381.9L766.9 377.5L771.5 375.2L774.2 379.5L773.8 384.0L780.5 388.6L785.9 396.1L788.9 397.7Z"},{"n":"Congo","k":"af","d":"M753.8 405.9L750.1 422.9L745.6 426.9L743.0 435.4L738.3 439.8L736.6 438.0L733.0 439.5L730.5 437.7L727.7 440.1L724.4 435.9L727.4 433.7L725.9 431.0L730.0 429.5L730.3 427.7L732.4 429.7L736.0 429.8L737.7 425.3L735.4 419.8L737.1 415.2L733.1 414.7L732.3 410.9L743.8 413.0L748.5 405.0Z"},{"n":"Gabon","k":"af","d":"M725.1 410.9L732.3 410.9L733.1 414.7L737.1 415.2L735.4 419.8L737.7 425.3L736.0 429.8L732.4 429.7L730.3 427.7L730.0 429.5L725.9 431.0L727.4 433.7L724.4 435.9L717.6 428.5L715.3 423.1L718.0 415.9L725.1 415.7Z"},{"n":"Eq. Guinea","k":"af","d":"M725.1 410.9L725.1 415.7L717.2 415.3L718.6 410.8Z"},{"n":"Zambia","k":"af","d":"M801.4 453.0L812.9 458.8L813.2 469.9L810.7 475.1L812.9 476.2L800.7 479.6L801.1 482.5L795.8 484.7L788.2 492.5L778.7 490.1L772.9 490.8L770.3 488.2L767.5 484.8L767.7 471.8L776.1 471.9L775.7 463.8L781.7 465.5L783.0 467.3L788.7 466.6L795.7 473.3L798.8 473.3L798.5 468.9L797.4 469.6L793.5 467.3L793.8 456.7L796.0 453.7Z"},{"n":"Malawi","k":"af","d":"M815.0 457.7L818.2 466.2L817.1 469.3L818.2 474.6L821.1 475.9L822.7 478.8L823.1 484.1L820.1 487.8L817.5 485.2L817.8 478.8L810.7 475.1L813.2 469.9L812.5 466.6L813.9 462.2L811.0 457.0Z"},{"n":"Mozambique","k":"af","d":"M818.2 466.2L829.9 466.4L841.3 461.4L843.1 479.1L837.8 487.4L829.6 491.0L819.1 500.1L818.8 503.1L822.3 509.7L821.8 518.3L812.1 523.6L810.3 525.2L811.3 529.5L808.3 529.5L807.7 519.4L804.8 510.4L810.6 502.3L811.4 487.4L804.7 483.9L801.4 484.0L800.7 479.6L812.9 476.2L817.8 478.8L817.5 485.2L820.1 487.8L823.1 484.1L822.7 478.8L821.1 475.9L818.2 474.6L817.1 469.3Z"},{"n":"eSwatini","k":"af","d":"M807.5 531.4L805.1 531.8L802.7 529.5L804.2 525.2L807.3 525.6Z"},{"n":"Angola","k":"af","d":"M728.9 445.2L745.3 443.5L749.9 452.3L756.1 452.0L757.7 448.6L760.4 447.8L762.4 447.8L762.1 449.2L766.9 449.2L768.6 464.5L773.8 463.6L776.1 465.1L776.1 471.9L767.7 471.8L767.5 484.8L772.9 490.8L765.5 492.4L755.8 491.9L753.1 489.9L736.2 490.3L733.8 488.5L726.9 489.8L728.7 478.1L735.0 465.3L731.5 456.7L732.9 454.3ZM732.0 439.1L728.7 443.1L727.7 440.1L730.5 437.7Z"},{"n":"Burundi","k":"af","d":"M801.9 429.6L803.0 433.4L797.4 438.0L796.1 431.3L798.5 431.6L799.8 429.3Z"},{"n":"Israel","k":"as","d":"M822.2 285.7L820.7 285.1L819.9 288.1L820.9 288.6L819.7 290.3L821.6 289.7L821.7 291.4L819.7 298.5L817.1 290.9L820.4 282.7L823.3 281.8Z"},{"n":"Lebanon","k":"as","d":"M826.4 277.6L820.5 282.6L824.0 275.6L825.8 275.9Z"},{"n":"Madagascar","k":"af","d":"M879.2 471.8L881.5 483.3L880.8 484.5L879.4 482.1L878.7 483.3L879.1 488.1L868.4 521.8L861.6 524.6L856.2 522.0L853.4 512.6L853.7 506.6L855.6 505.9L857.9 498.7L855.8 490.3L857.8 485.4L865.3 483.6L870.8 478.7L871.5 474.9L873.2 475.4L876.8 468.3Z"},{"n":"Palestine","k":"as","d":"M819.7 290.3L820.7 285.1L822.2 285.7L821.6 289.7Z"},{"n":"Gambia","k":"af","d":"M613.1 365.2L619.7 364.1L624.6 365.6L612.6 367.0Z"},{"n":"Tunisia","k":"af","d":"M716.2 287.0L710.4 281.5L710.1 278.1L713.5 271.8L712.9 267.5L713.7 265.1L718.0 263.3L720.8 263.8L720.7 266.2L724.1 264.5L722.4 267.6L723.2 274.8L720.6 277.0L721.4 279.5L726.0 282.4L725.7 285.8L719.8 290.2L719.9 293.9L717.9 294.9Z"},{"n":"Algeria","k":"af","d":"M645.3 306.8L645.3 301.3L659.0 296.3L665.2 292.3L665.4 289.1L674.8 286.3L675.5 284.6L671.3 273.3L675.2 270.8L685.9 266.7L701.3 266.2L705.0 264.4L713.7 265.1L712.6 275.6L710.1 278.1L710.4 281.5L716.2 287.0L719.2 298.8L718.9 311.4L717.3 313.2L721.2 320.5L723.1 319.7L728.0 324.3L702.7 340.6L692.6 342.8L692.6 340.2Z"},{"n":"Jordan","k":"as","d":"M822.9 284.3L827.3 286.1L835.2 281.3L836.8 286.8L828.0 289.6L832.0 294.0L824.3 299.8L819.7 298.5Z"},{"n":"United Arab Emirates","k":"as","d":"M887.0 320.9L887.2 322.0L896.0 321.6L904.3 313.4L905.0 314.8L905.6 318.2L903.5 318.2L903.9 321.5L902.1 322.4L900.0 328.4L888.0 326.3L886.5 322.0Z"},{"n":"Qatar","k":"as","d":"M883.0 315.8L885.2 313.1L886.4 314.4L885.6 319.4L883.2 318.9Z"},{"n":"Kuwait","k":"as","d":"M871.9 296.4L873.7 302.6L866.3 300.2L869.2 296.0Z"},{"n":"Iraq","k":"as","d":"M835.2 281.3L844.0 276.6L845.2 267.8L849.4 263.8L859.1 264.1L861.7 269.6L864.3 270.9L864.6 273.6L861.7 278.7L864.4 282.9L869.3 285.4L871.4 288.8L870.7 292.0L874.3 296.6L869.2 296.0L866.3 300.2L858.8 299.9L847.6 291.1L836.8 286.8Z"},{"n":"Oman","k":"as","d":"M900.8 327.6L903.9 321.5L903.5 318.2L905.6 318.2L909.6 322.6L914.9 323.9L919.2 329.2L914.0 337.1L911.3 337.9L910.8 343.3L906.4 344.8L905.1 347.7L902.6 347.7L899.2 351.5L892.4 352.7L888.0 343.0L900.0 338.9L902.7 330.5Z"},{"n":"Vanuatu","k":"oc","d":"M1346.5 478.9L1348.4 480.1L1349.1 483.4L1347.2 483.1Z"},{"n":"Cambodia","k":"as","d":"M1089.4 366.1L1092.0 362.7L1097.1 361.9L1104.2 364.1L1106.0 361.3L1109.5 362.8L1110.5 365.5L1110.0 370.4L1103.2 373.5L1105.0 375.9L1097.3 377.9L1094.0 377.3L1092.4 375.2Z"},{"n":"Thailand","k":"as","d":"M1100.9 362.5L1092.0 362.7L1089.4 366.1L1090.3 371.0L1083.3 369.2L1083.9 366.0L1080.4 366.0L1076.9 382.9L1079.5 383.0L1081.8 390.2L1088.6 395.0L1084.6 397.2L1084.3 395.1L1080.3 394.1L1074.0 386.3L1073.4 388.7L1072.6 386.5L1078.3 372.2L1076.4 364.3L1072.8 359.0L1075.6 354.7L1069.5 345.3L1073.0 340.1L1080.5 337.2L1082.2 338.4L1082.4 340.9L1085.1 341.1L1084.2 349.2L1088.5 346.7L1095.8 346.2L1102.3 357.2Z"},{"n":"Laos","k":"as","d":"M1106.0 361.3L1104.2 364.1L1100.9 362.5L1102.3 357.2L1095.8 346.2L1088.5 346.7L1084.2 349.2L1085.1 341.1L1082.4 340.9L1080.5 337.2L1084.7 332.9L1087.2 334.0L1086.6 329.2L1088.7 328.6L1092.8 335.7L1097.7 335.7L1099.3 339.4L1095.6 341.9L1100.4 344.4L1110.3 358.7L1109.5 362.8Z"},{"n":"Myanmar","k":"as","d":"M1084.7 332.9L1073.0 340.1L1069.5 345.3L1075.6 354.7L1072.8 359.0L1076.4 364.3L1078.3 372.2L1074.2 380.1L1074.0 367.2L1068.7 351.6L1061.5 356.6L1056.8 355.3L1058.1 350.2L1057.3 346.3L1054.2 341.5L1054.7 340.0L1049.5 336.1L1049.2 332.7L1050.6 333.4L1050.7 330.4L1052.7 329.4L1053.3 321.8L1056.4 322.7L1060.5 311.1L1065.7 308.2L1068.5 308.9L1069.3 303.9L1071.6 303.5L1074.7 307.1L1074.7 313.9L1070.9 317.5L1070.4 322.5L1074.6 321.8L1075.6 325.7L1078.1 326.5L1077.0 330.0L1081.7 332.4L1084.6 331.2Z"},{"n":"Vietnam","k":"as","d":"M1097.3 377.9L1105.0 375.9L1103.2 373.5L1110.0 370.4L1110.3 358.7L1100.4 344.4L1095.6 341.9L1099.3 339.4L1097.7 335.7L1092.8 335.7L1088.7 328.6L1097.9 327.1L1101.3 324.8L1106.9 327.2L1106.3 329.6L1108.2 331.3L1112.2 332.4L1106.9 336.0L1102.7 342.8L1115.5 358.4L1117.3 365.9L1116.8 373.1L1100.6 385.5L1099.2 382.9L1100.3 380.1Z"},{"n":"North Korea","k":"as","d":"M1203.1 240.3L1198.7 243.3L1198.8 246.7L1190.1 252.1L1189.5 254.6L1193.4 257.4L1192.8 258.6L1181.1 261.8L1178.8 259.8L1181.5 253.8L1177.1 251.3L1187.5 242.3L1192.8 244.0L1192.2 241.4L1198.4 239.4L1200.0 236.7Z"},{"n":"South Korea","k":"as","d":"M1184.9 261.0L1193.4 257.4L1197.8 265.9L1197.9 271.2L1196.4 273.6L1185.9 276.8L1186.2 270.9L1184.5 266.2L1187.4 265.4Z"},{"n":"Mongolia","k":"as","d":"M1031.0 205.0L1048.9 197.2L1069.0 202.8L1072.9 199.2L1071.3 196.1L1075.4 190.6L1088.3 194.8L1089.0 198.7L1094.7 200.9L1107.6 200.0L1113.9 205.1L1122.7 205.9L1131.6 203.8L1137.5 200.1L1141.9 202.4L1146.7 202.0L1141.9 211.0L1143.0 213.1L1149.2 213.3L1152.3 211.4L1159.1 216.5L1158.7 218.3L1149.7 218.4L1133.9 227.7L1127.5 226.3L1125.4 229.5L1127.3 233.0L1121.6 237.2L1104.5 240.8L1099.9 243.3L1083.4 238.2L1065.4 237.9L1061.2 230.5L1053.9 226.9L1043.8 225.4L1042.3 223.2L1043.9 217.4L1041.1 213.3L1032.1 208.7Z"},{"n":"India","k":"as","d":"M1069.3 303.9L1068.2 306.3L1068.5 308.9L1065.7 308.2L1060.5 311.1L1058.2 319.2L1056.4 322.7L1053.3 321.8L1052.7 329.4L1050.7 330.4L1048.6 323.7L1046.8 326.4L1044.6 324.2L1049.5 318.0L1039.7 316.7L1039.3 313.7L1034.3 311.7L1032.8 314.6L1035.7 316.8L1032.3 320.0L1034.8 321.1L1035.6 331.8L1027.9 332.6L1028.1 335.8L1026.0 338.3L1020.2 341.1L1008.8 351.2L1008.8 353.1L1001.3 355.8L999.4 378.4L997.4 378.6L995.5 381.7L996.8 383.0L993.1 384.1L990.2 388.0L986.4 384.3L979.5 368.7L977.8 361.1L974.1 355.5L970.5 333.2L964.7 335.7L961.9 335.2L956.7 330.2L958.6 328.6L957.4 327.0L952.7 323.4L955.4 320.6L964.2 320.6L960.7 311.5L958.1 309.6L962.5 305.0L967.1 305.4L977.7 292.0L977.6 288.8L981.0 286.3L977.8 284.1L975.0 277.1L977.0 275.2L987.5 275.6L991.4 271.8L995.6 277.1L995.2 280.8L996.8 283.0L996.7 285.3L993.8 284.7L995.0 289.6L1004.4 295.5L1000.4 301.5L1013.2 307.7L1032.2 311.8L1032.5 305.5L1034.9 304.6L1035.3 308.9L1039.0 310.5L1048.1 310.0L1048.4 307.4L1046.8 306.0L1050.0 305.4L1058.3 299.4L1061.6 300.5L1064.5 298.7L1066.3 301.4L1065.0 303.2Z"},{"n":"Bangladesh","k":"as","d":"M1050.6 333.4L1049.2 332.7L1049.5 336.1L1045.7 327.3L1042.0 327.2L1041.1 331.2L1036.1 330.3L1034.1 323.7L1034.8 321.1L1032.3 320.0L1035.7 316.8L1032.8 314.6L1034.3 311.7L1039.3 313.7L1039.7 316.7L1049.5 318.0L1044.6 324.2L1046.8 326.4L1048.6 323.7Z"},{"n":"Bhutan","k":"as","d":"M1048.4 307.4L1048.1 310.0L1039.0 310.5L1035.3 308.0L1040.1 303.7Z"},{"n":"Nepal","k":"as","d":"M1032.5 305.5L1032.2 311.8L1021.0 310.5L1018.7 308.3L1013.2 307.7L1000.4 301.5L1001.9 297.5L1006.1 294.4L1023.3 304.1Z"},{"n":"Pakistan","k":"as","d":"M987.5 275.6L977.0 275.2L975.0 277.1L977.8 284.1L981.0 286.3L977.6 288.8L977.7 292.0L967.1 305.4L962.5 305.0L958.1 309.6L960.7 311.5L964.2 320.6L955.4 320.6L952.7 323.4L949.8 322.3L945.5 316.0L926.0 317.5L927.5 312.6L933.3 310.3L931.0 307.7L930.9 303.9L927.1 302.0L923.5 297.0L930.2 299.3L945.4 296.8L945.5 293.0L947.7 290.5L957.3 287.9L957.1 285.2L961.3 281.4L959.7 278.4L963.5 278.6L966.5 273.3L965.0 269.1L967.4 267.1L980.6 264.3L983.6 266.4L984.8 269.9L991.4 271.8Z"},{"n":"Afghanistan","k":"as","d":"M943.0 261.8L956.8 264.2L958.1 262.1L960.5 262.2L963.2 258.0L965.4 259.1L965.8 264.6L967.4 266.1L973.0 262.6L980.6 264.3L967.4 267.1L965.0 269.1L966.5 273.3L963.5 278.6L959.7 278.4L961.3 281.4L957.1 285.2L957.3 287.9L947.7 290.5L945.5 293.0L945.4 296.8L930.2 299.3L923.5 297.0L927.1 293.1L926.8 290.2L923.8 289.5L922.1 283.1L923.9 280.7L922.1 280.0L924.8 271.1L931.9 272.2L932.8 270.1L938.2 268.0L939.0 264.4Z"},{"n":"Tajikistan","k":"as","d":"M953.6 259.5L952.7 256.1L949.8 255.0L950.8 252.9L954.1 253.1L957.3 247.5L962.7 246.4L961.8 248.6L964.1 249.8L962.6 251.2L958.2 250.4L957.9 253.1L974.7 253.6L975.7 257.9L979.5 258.5L979.9 263.0L973.0 262.6L967.4 266.1L965.8 264.6L965.4 259.1L963.2 258.0L960.5 262.2L952.5 264.8L951.3 264.2Z"},{"n":"Kyrgyzstan","k":"as","d":"M964.7 238.0L974.0 239.0L974.6 236.1L976.9 235.1L982.6 237.2L996.6 237.3L1001.0 239.7L992.7 245.3L987.6 245.9L986.1 248.9L979.1 249.2L975.3 251.4L974.7 253.6L957.9 253.1L958.2 250.4L967.1 250.2L972.2 246.8L961.7 243.7L965.0 240.6L963.8 240.1Z"},{"n":"Turkmenistan","k":"as","d":"M890.0 242.4L896.3 239.8L901.8 244.9L908.4 244.6L907.7 242.2L914.5 237.8L919.9 240.3L920.3 244.2L921.9 245.1L927.5 245.8L929.5 250.7L936.7 256.1L946.2 260.4L946.1 263.2L943.0 261.8L939.0 264.4L938.2 268.0L928.9 272.8L924.8 271.1L924.5 267.2L909.3 260.1L902.0 260.4L895.7 264.0L895.5 255.8L892.4 254.3L893.4 251.0L890.8 250.8L891.7 246.8L895.4 247.9L898.9 246.4L894.9 240.8L891.7 242.0L891.3 245.5Z"},{"n":"Iran","k":"as","d":"M872.1 294.3L869.3 285.4L864.4 282.9L861.7 278.7L864.6 273.6L864.3 270.9L861.7 269.6L856.9 260.4L856.4 253.6L859.2 252.3L861.8 256.2L864.6 256.8L872.2 252.9L873.4 254.3L872.0 256.6L875.5 258.8L876.8 262.2L883.4 265.5L895.3 265.1L902.0 260.4L906.5 259.7L924.5 267.2L924.8 271.1L922.1 280.0L923.9 280.7L922.1 283.1L923.8 289.5L926.8 290.2L927.1 293.1L923.5 297.0L927.1 302.0L930.9 303.9L931.0 307.7L933.3 310.3L927.5 312.6L926.0 317.5L909.6 314.7L907.9 309.4L906.0 308.7L898.9 311.5L894.0 310.1L886.1 305.6L880.5 295.6L875.8 294.9L874.3 296.6Z"},{"n":"Syria","k":"as","d":"M822.8 284.3L824.3 279.3L826.4 277.6L824.0 275.6L823.6 272.2L827.0 265.7L838.1 266.2L849.4 263.8L845.2 267.8L844.0 276.6L827.3 286.1Z"},{"n":"Armenia","k":"as","d":"M864.6 256.8L863.0 253.4L854.6 249.7L854.3 245.7L859.9 245.0L862.2 247.1L861.4 248.3L863.6 249.9L862.4 251.4L865.9 253.4L866.0 256.7Z"},{"n":"Sweden","k":"eu","d":"M724.1 152.4L729.2 144.9L730.5 137.8L728.0 134.7L727.7 126.5L730.3 120.5L734.3 120.6L735.7 118.1L734.2 115.9L747.1 94.4L750.9 94.4L752.0 90.6L759.5 91.7L760.1 87.1L762.6 86.8L774.2 94.9L774.3 105.3L775.6 107.9L768.7 109.8L764.9 114.4L765.5 118.3L751.4 128.9L748.5 137.6L755.1 145.2L751.5 151.9L747.3 153.2L743.5 168.3L738.7 167.7L736.4 172.2L731.8 172.4Z"},{"n":"Belarus","k":"eu","d":"M792.7 167.9L803.5 171.4L803.0 175.5L810.8 183.5L805.2 185.0L807.1 190.3L803.7 190.6L802.2 194.5L781.3 191.3L774.1 193.1L772.8 188.2L775.2 187.1L773.9 180.5L782.1 178.4L783.1 175.3L786.4 173.5L786.0 171.0Z"},{"n":"Ukraine","k":"eu","d":"M803.7 190.6L815.0 189.0L817.6 192.1L816.9 194.8L820.1 195.0L821.4 198.4L840.3 203.5L839.0 212.2L835.1 212.6L832.9 216.3L819.8 220.4L820.0 223.1L807.0 220.2L806.7 218.3L803.0 218.9L798.4 225.3L794.7 225.3L792.9 224.4L795.5 219.6L800.1 219.7L794.7 211.1L790.1 209.3L779.5 213.1L770.8 212.3L768.3 209.6L771.1 206.4L770.1 204.1L775.7 199.2L774.1 193.1L781.3 191.3L802.2 194.5Z"},{"n":"Poland","k":"eu","d":"M773.0 178.8L775.2 187.1L772.8 188.2L776.1 197.7L770.1 204.1L771.1 206.4L766.4 204.1L759.3 205.5L750.2 199.5L744.7 199.2L745.0 197.7L740.1 195.6L736.3 185.5L737.4 184.1L736.5 181.3L750.5 175.3L754.8 177.6Z"},{"n":"Austria","k":"eu","d":"M747.6 213.2L745.4 213.2L744.0 218.4L738.5 219.7L729.5 218.0L728.6 216.2L724.2 218.1L717.9 216.3L719.6 213.9L721.6 215.3L728.6 213.2L731.7 214.4L731.5 210.2L734.4 207.2L737.3 208.9L741.0 206.4L747.8 208.7Z"},{"n":"Hungary","k":"eu","d":"M770.6 210.9L764.1 220.2L753.8 223.0L744.8 217.5L745.4 213.2L747.6 213.2L747.9 211.1L751.4 213.0L763.2 208.5Z"},{"n":"Moldova","k":"eu","d":"M786.5 210.6L796.5 212.5L800.1 219.7L795.5 219.6L792.9 224.4L792.5 217.8Z"},{"n":"Romania","k":"eu","d":"M794.7 225.3L796.6 224.5L798.5 226.6L795.4 227.2L794.2 233.1L789.0 230.8L782.3 233.2L771.8 232.6L769.9 229.7L770.8 228.9L766.2 227.9L760.9 221.2L764.1 220.2L768.4 213.4L772.6 211.2L779.5 213.1L786.5 210.6L792.5 217.8L792.2 222.1Z"},{"n":"Lithuania","k":"eu","d":"M786.4 173.5L783.1 175.3L782.1 178.4L773.9 180.5L770.9 178.2L771.0 175.3L765.1 173.4L764.2 168.7L779.4 166.8L786.0 171.0Z"},{"n":"Latvia","k":"eu","d":"M791.1 161.8L792.7 167.9L786.0 171.0L779.4 166.8L764.2 168.7L766.3 160.8L770.1 158.9L773.3 163.2L776.5 163.0L777.3 158.6L780.7 157.6Z"},{"n":"Estonia","k":"eu","d":"M792.5 149.8L789.7 153.2L790.9 158.6L789.1 160.5L780.7 157.6L777.3 158.6L777.7 155.2L773.7 153.9L773.4 150.5L783.5 148.0Z"},{"n":"Germany","k":"eu","d":"M737.4 184.1L736.3 185.5L740.1 195.6L729.0 200.0L730.1 203.8L734.4 207.2L731.5 210.2L731.7 214.4L709.9 213.7L712.4 206.5L704.7 204.2L704.0 191.6L707.4 189.6L708.4 181.7L712.5 182.6L715.2 179.9L714.1 174.7L719.7 174.6L719.8 176.7L723.8 178.0L723.8 179.9L730.1 177.4L734.6 179.6Z"},{"n":"Bulgaria","k":"eu","d":"M771.8 232.6L782.3 233.2L789.0 230.8L794.2 233.1L790.7 238.6L792.0 241.4L788.5 240.7L784.5 242.2L784.4 244.6L780.8 245.1L778.0 243.4L771.8 244.6L771.5 241.4L769.5 239.9L771.9 235.6L769.6 231.7L770.6 230.6Z"},{"n":"Greece","k":"eu","d":"M784.7 274.0L774.1 272.8L774.8 270.8L785.2 272.7ZM778.0 243.4L780.8 245.1L784.4 244.6L784.5 242.2L786.4 243.5L784.2 247.0L774.9 247.7L777.6 250.3L770.5 249.7L773.4 254.7L771.9 255.7L776.1 259.3L776.2 261.9L772.5 260.6L773.6 263.0L771.1 263.5L772.6 267.5L770.0 267.6L766.7 265.6L760.6 252.7L764.1 246.9Z"},{"n":"Turkey","k":"as","d":"M859.1 264.1L851.1 263.1L838.1 266.2L827.0 265.7L824.6 270.3L823.1 268.2L824.6 266.5L818.9 265.8L816.1 268.5L810.0 269.0L806.8 266.5L802.5 266.4L798.8 268.8L794.9 266.4L790.6 266.5L785.3 259.3L787.2 255.7L784.7 253.4L789.1 248.9L795.3 248.7L797.0 245.1L804.6 245.8L814.1 241.3L820.7 241.2L833.4 246.4L850.5 243.4L854.3 245.7L854.6 249.7L859.2 252.3L856.4 253.6L856.9 260.4ZM792.0 241.4L796.0 244.7L795.2 245.9L790.5 246.2L785.4 250.2L784.2 247.0L786.4 243.5L784.5 242.2Z"},{"n":"Albania","k":"eu","d":"M764.0 248.2L760.6 252.7L757.6 249.7L757.2 240.5L758.9 238.1L762.1 240.4L761.9 243.7Z"},{"n":"Croatia","k":"eu","d":"M747.5 219.9L755.3 222.3L757.6 225.6L756.0 227.5L743.8 225.6L743.0 227.7L753.8 239.1L744.1 234.1L740.7 230.5L739.6 226.4L737.0 225.6L735.8 227.8L734.6 226.1L734.9 224.3L741.3 224.5L743.1 220.6Z"},{"n":"Switzerland","k":"eu","d":"M718.5 215.0L717.9 216.3L721.8 217.3L721.5 219.4L709.1 222.9L706.0 219.7L704.1 220.4L706.9 214.1L714.1 212.6Z"},{"n":"Belgium","k":"eu","d":"M704.6 197.2L702.7 203.8L697.1 201.9L690.1 195.4L699.9 193.6Z"},{"n":"Netherlands","k":"eu","d":"M707.6 182.8L706.4 191.6L704.0 191.6L704.6 197.2L699.9 193.6L693.3 194.3L698.8 184.9L704.3 182.7Z"},{"n":"Portugal","k":"eu","d":"M643.9 242.0L646.9 240.1L648.0 242.4L653.3 242.0L654.4 244.4L652.6 245.7L651.7 252.3L650.0 252.7L651.9 259.9L648.6 265.6L644.4 265.5L644.6 259.0L641.9 256.8L644.9 247.3Z"},{"n":"Spain","k":"eu","d":"M649.9 262.9L651.9 259.9L650.0 252.7L651.7 252.3L652.6 245.7L654.4 244.4L653.3 242.0L648.0 242.4L646.9 240.1L643.9 242.0L644.1 238.6L642.4 236.4L648.1 232.9L672.4 234.5L681.3 238.6L691.9 239.1L692.2 241.9L688.4 245.1L683.2 246.1L678.9 254.2L680.4 256.8L677.3 261.9L674.2 262.8L671.4 266.4L662.5 266.4L658.5 269.7Z"},{"n":"Ireland","k":"eu","d":"M655.9 184.6L652.8 189.4L645.7 192.6L640.1 191.8L643.3 186.2L641.2 180.6L649.7 173.7L649.7 179.7L655.2 180.7Z"},{"n":"New Caledonia","k":"oc","d":"M1336.1 501.5L1348.5 510.0L1347.0 511.1L1339.3 505.8Z"},{"n":"Solomon Is.","k":"oc","d":"M1325.3 460.9L1328.5 462.0L1329.6 463.4L1326.8 463.4ZM1322.3 453.3L1323.7 453.3L1326.1 459.2L1323.1 455.7Z"},{"n":"New Zealand","k":"oc","d":"M1364.5 601.0L1371.2 591.3L1373.0 595.3L1375.8 593.4L1377.0 595.4L1377.0 597.4L1370.8 605.1L1372.3 607.5L1365.8 609.4L1362.5 617.6L1357.3 621.3L1346.7 619.2L1346.0 617.4L1348.2 613.7ZM1384.0 595.1L1381.0 597.0L1378.6 595.1L1380.9 591.2L1379.6 588.6L1375.3 586.7L1378.3 583.3L1378.8 576.8L1370.5 563.8L1377.3 567.1L1381.4 576.0L1381.4 572.8L1383.2 574.1L1383.8 577.6L1389.8 579.5L1394.1 578.2L1391.9 585.1L1388.8 585.0Z"},{"n":"Australia","k":"oc","d":"M1273.4 598.8L1271.7 604.4L1270.3 603.0L1267.5 606.4L1264.2 606.0L1259.0 592.3L1265.5 594.4L1273.1 593.1ZM1176.9 556.7L1174.6 560.9L1159.6 561.3L1152.1 566.2L1146.5 566.0L1140.1 562.2L1140.2 559.7L1142.9 558.0L1143.2 553.3L1140.2 541.3L1133.4 526.8L1135.1 528.7L1133.8 524.7L1136.9 527.6L1133.6 519.4L1135.0 511.4L1136.6 508.3L1136.9 511.5L1138.6 508.7L1146.8 503.9L1163.4 499.7L1169.0 493.5L1169.3 489.6L1172.0 486.2L1173.7 489.7L1175.4 488.9L1174.0 486.9L1175.3 484.9L1177.0 485.8L1177.5 482.7L1182.7 477.3L1188.3 475.6L1193.4 479.9L1198.5 480.3L1197.6 478.0L1202.5 470.4L1210.3 468.6L1210.2 466.6L1207.3 465.2L1209.4 464.6L1221.2 469.2L1226.0 467.6L1227.8 469.6L1223.8 473.6L1222.0 480.4L1240.9 491.5L1243.5 490.1L1245.1 486.1L1246.8 480.6L1246.8 469.8L1250.1 462.8L1255.7 478.6L1258.3 477.0L1261.5 480.3L1265.5 496.7L1275.4 502.6L1278.7 510.8L1282.9 511.1L1283.6 515.5L1291.4 523.2L1292.4 531.7L1294.3 535.4L1291.6 550.8L1284.0 562.8L1280.0 577.0L1273.2 578.7L1265.3 584.5L1259.5 581.6L1260.1 579.1L1254.4 583.4L1242.5 579.7L1240.0 576.9L1238.3 571.1L1232.5 568.7L1233.8 566.5L1232.8 563.1L1230.9 566.2L1227.3 567.1L1231.6 559.8L1231.2 556.4L1225.5 561.8L1224.0 565.4L1220.8 563.5L1221.0 561.1L1216.3 556.2L1217.1 555.2L1205.3 550.2L1184.6 553.4Z"},{"n":"Sri Lanka","k":"as","d":"M1006.5 394.0L1001.4 396.0L999.5 392.9L998.8 387.1L1000.6 380.5L1007.1 389.8Z"},{"n":"China","k":"as","d":"M1114.5 341.5L1120.9 338.5L1124.0 340.2L1121.4 344.4L1117.9 346.4L1114.6 345.1ZM1003.5 235.7L999.9 227.2L1009.8 224.1L1012.7 215.1L1020.7 216.8L1022.9 214.5L1023.1 209.4L1031.0 205.0L1032.1 208.7L1041.1 213.3L1043.9 217.4L1042.3 223.2L1043.8 225.4L1053.9 226.9L1061.2 230.5L1065.4 237.9L1083.4 238.2L1099.9 243.3L1104.5 240.8L1117.0 238.9L1127.3 233.0L1125.4 229.5L1127.5 226.3L1133.9 227.7L1149.7 218.4L1158.7 218.3L1159.1 216.5L1152.3 211.4L1149.2 213.3L1143.0 213.1L1141.9 211.0L1146.7 202.0L1151.5 203.9L1157.2 200.6L1157.1 198.3L1163.0 191.0L1162.9 188.1L1160.7 186.8L1169.0 183.1L1174.3 183.0L1183.8 186.6L1190.6 202.6L1197.6 204.3L1202.3 208.0L1203.9 212.8L1210.0 212.8L1220.1 209.3L1212.4 226.1L1207.5 225.2L1204.1 226.9L1204.6 236.9L1202.5 237.0L1202.6 239.5L1200.0 236.7L1198.4 239.4L1192.2 241.4L1192.8 244.0L1187.5 242.3L1177.1 251.3L1164.2 256.1L1168.7 248.9L1166.6 246.4L1156.1 254.4L1152.2 254.7L1150.1 256.8L1158.8 264.2L1163.3 260.9L1169.4 262.8L1170.1 265.2L1164.4 266.5L1156.6 274.4L1160.9 276.9L1167.6 288.8L1167.6 292.1L1165.1 293.3L1168.4 297.0L1166.7 304.0L1164.5 304.4L1154.6 319.8L1143.6 327.2L1136.6 329.6L1135.2 328.2L1133.0 330.3L1123.1 333.1L1121.8 337.5L1119.6 337.7L1119.5 333.1L1108.2 331.3L1106.3 329.6L1106.9 327.2L1101.3 324.8L1097.9 327.1L1086.6 329.2L1087.2 334.0L1085.1 333.9L1084.6 331.2L1081.7 332.4L1077.0 330.0L1078.1 326.5L1075.6 325.7L1074.6 321.8L1070.4 322.5L1070.9 317.5L1074.7 313.9L1074.7 307.1L1071.6 303.5L1065.0 303.2L1066.3 301.4L1064.5 298.7L1061.6 300.5L1058.3 299.4L1050.0 305.4L1046.8 306.0L1040.1 303.7L1035.3 308.0L1034.9 304.6L1023.3 304.1L1009.3 295.8L1006.1 294.4L1004.4 295.5L995.0 289.6L993.8 284.7L996.7 285.3L996.8 283.0L995.2 280.8L995.6 277.1L991.4 271.8L984.8 269.9L979.9 263.0L979.5 258.5L975.7 257.9L974.7 253.6L975.3 251.4L979.1 249.2L986.1 248.9L987.6 245.9L992.7 245.3L1000.5 240.8L1000.7 237.0Z"},{"n":"Taiwan","k":"as","d":"M1167.8 317.9L1163.0 330.7L1160.4 324.0L1166.0 316.6Z"},{"n":"Italy","k":"eu","d":"M742.1 259.2L740.4 266.6L729.7 262.1L730.3 259.7ZM718.7 254.8L715.2 256.0L713.7 254.8L712.6 246.4L716.8 245.2L719.2 248.6ZM728.6 216.2L735.2 219.3L735.8 223.9L729.3 224.9L730.4 231.3L740.6 241.6L743.7 241.6L744.7 242.6L743.6 243.6L753.9 250.1L753.2 251.8L747.5 248.8L745.8 251.9L748.7 253.6L748.2 256.1L744.4 260.3L742.7 260.7L744.4 255.8L741.7 250.7L724.8 239.7L722.0 236.9L720.8 232.1L715.6 229.9L709.7 233.2L710.2 231.1L708.0 230.5L707.4 221.9L715.9 221.6L716.7 219.6L721.5 219.4L721.8 217.3Z"},{"n":"Denmark","k":"eu","d":"M728.4 175.6L724.2 172.4L723.6 170.1L729.5 168.2L730.8 171.1ZM714.1 174.7L712.5 171.6L713.0 164.3L722.3 159.0L721.0 163.8L723.7 166.3L718.6 171.8L719.7 174.6Z"},{"n":"United Kingdom","k":"eu","d":"M668.2 180.1L665.5 176.6L660.6 175.6L659.7 174.1L661.1 171.6L659.8 170.1L657.7 172.7L657.4 167.3L655.4 164.4L660.0 153.8L668.0 153.7L663.7 160.0L672.2 159.3L667.5 169.0L671.7 169.4L675.5 176.5L678.3 177.4L681.9 185.8L686.7 186.9L686.2 190.3L684.2 191.9L685.8 194.6L682.2 197.4L668.2 197.7L665.5 200.2L656.9 200.6L666.3 193.9L660.1 193.0L658.9 190.9L663.1 189.2L660.9 186.3L661.7 182.7L667.6 183.2ZM649.7 179.7L649.7 173.7L653.1 173.5L657.4 176.9L655.2 180.7Z"},{"n":"Iceland","k":"eu","d":"M621.0 109.2L625.6 113.7L620.4 118.6L605.4 124.2L589.0 121.2L592.9 118.4L584.2 115.2L591.3 114.0L591.1 112.0L582.7 110.5L585.4 106.2L591.5 105.2L597.7 109.7L603.8 106.1L608.8 108.0L615.3 104.5L622.0 104.9Z"},{"n":"Azerbaijan","k":"as","d":"M865.6 242.1L871.3 245.5L874.3 242.3L878.5 248.2L881.6 249.7L878.3 250.1L875.5 258.8L872.0 256.6L873.4 254.3L872.2 252.9L866.0 256.7L865.9 253.4L862.4 251.4L863.6 249.9L859.9 245.0L866.0 245.9L864.6 242.7Z"},{"n":"Georgia","k":"as","d":"M840.3 233.9L861.9 239.0L865.6 242.1L864.6 242.7L866.5 245.3L860.9 244.2L854.3 245.7L850.5 243.4L846.2 243.6L845.8 238.3Z"},{"n":"Philippines","k":"as","d":"M1184.8 394.8L1183.3 390.7L1181.4 392.8L1182.7 395.7L1181.6 397.6L1176.9 395.3L1175.8 392.4L1177.0 390.5L1174.4 388.6L1168.3 392.3L1167.7 391.1L1169.3 387.7L1173.9 385.1L1175.4 386.9L1178.4 385.8L1179.1 384.0L1181.9 383.9L1181.7 380.8L1184.9 382.7L1186.1 391.1ZM1148.7 386.4L1158.0 374.3L1158.8 377.6ZM1173.4 378.7L1176.3 374.8L1175.9 378.7L1172.0 383.8L1169.5 381.0L1171.8 376.3L1174.0 376.0ZM1172.4 375.1L1168.0 378.0L1167.5 372.2L1172.5 373.4ZM1181.1 378.4L1179.2 379.3L1177.2 373.8L1179.6 374.1L1179.5 372.6L1177.1 369.5L1180.9 369.6L1182.0 371.1L1183.1 375.6L1180.1 374.5ZM1165.0 370.9L1163.3 368.9L1161.3 365.8L1166.1 367.4ZM1166.6 355.7L1166.9 362.3L1175.8 364.5L1176.3 369.5L1171.7 365.4L1170.7 366.9L1168.1 364.5L1162.5 364.2L1164.0 361.4L1162.8 360.5L1162.3 362.0L1160.3 359.6L1159.5 353.9L1161.1 355.3L1162.9 345.1L1169.4 346.3L1170.1 350.9L1169.0 354.3Z"},{"n":"Malaysia","k":"as","d":"M1143.5 402.7L1138.5 414.2L1131.4 414.0L1127.2 416.3L1122.1 416.9L1119.3 414.6L1118.6 411.9L1121.6 413.3L1124.7 412.5L1125.5 409.2L1132.0 407.5L1136.8 401.8L1138.6 403.9L1141.4 402.7L1141.8 398.1L1146.9 392.2L1148.5 392.2L1150.8 396.0L1156.7 398.3L1156.4 399.9L1153.8 400.1L1154.5 402.0L1151.5 403.4ZM1084.3 395.1L1084.6 397.2L1088.6 395.0L1091.9 397.8L1093.5 400.5L1094.0 408.8L1096.9 414.8L1094.1 415.0L1085.6 408.9L1080.8 398.7L1080.3 394.1Z"},{"n":"Brunei","k":"as","d":"M1141.8 398.1L1141.4 402.7L1138.6 403.9L1136.8 401.8Z"},{"n":"Slovenia","k":"eu","d":"M735.2 219.3L744.8 217.5L746.3 219.3L743.1 220.6L741.3 224.5L734.9 224.3Z"},{"n":"Finland","k":"eu","d":"M793.8 92.0L799.9 96.5L796.2 101.7L800.9 109.2L798.2 114.8L801.8 119.7L800.1 123.8L806.1 128.1L804.6 131.3L792.3 142.6L771.5 146.6L765.3 141.3L766.2 135.3L764.2 129.7L766.1 126.1L781.6 113.8L781.2 111.0L774.3 105.3L774.2 94.9L762.6 86.8L765.0 84.9L769.4 88.6L778.9 90.0L782.8 86.9L784.7 81.7L790.9 79.3L796.1 82.1Z"},{"n":"Slovakia","k":"eu","d":"M770.2 206.1L767.5 210.1L763.2 208.5L751.4 213.0L747.5 209.3L757.3 203.6L759.3 205.5L766.4 204.1Z"},{"n":"Czechia","k":"eu","d":"M737.2 195.5L746.9 200.3L750.2 199.5L755.4 204.0L747.8 208.7L741.0 206.4L737.3 208.9L730.1 203.8L729.0 200.0Z"},{"n":"Eritrea","k":"af","d":"M825.7 361.9L827.4 351.5L833.6 347.2L837.1 355.7L852.3 368.9L849.4 369.5L843.6 363.1L840.1 361.5L834.0 361.5L831.6 359.7L830.4 362.7Z"},{"n":"Japan","k":"as","d":"M1214.0 278.8L1215.6 276.9L1219.1 279.4L1216.8 282.1L1215.2 280.7L1213.1 281.7L1212.1 284.3L1209.5 283.1L1211.7 278.3ZM1243.8 259.5L1243.1 270.2L1241.0 273.4L1228.9 275.8L1223.2 280.9L1220.5 279.2L1220.3 275.8L1203.9 279.0L1208.0 282.3L1205.3 289.9L1202.7 291.8L1200.8 290.0L1201.8 286.0L1197.6 281.7L1201.4 280.3L1210.5 272.1L1222.7 271.6L1226.9 263.5L1229.6 265.7L1237.7 259.3L1240.2 253.6L1239.5 248.3L1241.2 245.2L1245.5 244.4L1247.5 254.8ZM1256.2 236.6L1252.7 241.4L1246.5 238.1L1244.3 243.4L1239.8 243.5L1239.3 238.7L1241.3 235.0L1245.5 234.7L1247.9 224.1L1255.6 230.8L1258.4 231.9L1261.3 229.8L1262.2 235.3Z"},{"n":"Paraguay","k":"sa","d":"M447.3 500.5L448.3 509.7L456.8 510.9L458.4 517.6L462.8 517.9L460.9 529.0L457.2 532.3L445.5 531.1L449.5 524.6L448.9 522.7L436.6 517.3L429.3 510.4L432.9 499.5L443.5 498.3Z"},{"n":"Yemen","k":"as","d":"M888.0 343.0L892.4 352.7L889.5 353.8L888.7 357.1L878.3 360.7L874.7 363.6L862.5 366.5L860.0 368.9L853.9 369.1L850.4 358.6L853.5 348.9L867.0 350.1L868.0 351.5L876.5 344.6Z"},{"n":"Saudi Arabia","k":"as","d":"M824.3 299.8L832.0 294.0L828.0 289.6L836.8 286.8L847.6 291.1L858.8 299.9L869.8 300.6L870.8 302.7L873.7 302.6L875.2 306.3L880.6 310.6L881.0 315.3L883.2 318.9L885.6 319.4L888.0 326.3L900.8 327.6L902.7 330.5L900.0 338.9L888.0 343.0L876.5 344.6L868.0 351.5L867.0 350.1L853.5 348.9L852.9 352.7L851.1 354.0L843.8 341.0L836.6 333.5L836.3 328.1L834.0 323.4L829.9 320.9L820.5 304.7L818.5 304.7L819.8 299.1Z"},{"n":"N. Cyprus","k":"as","d":"M811.2 273.4L811.8 272.3L818.3 271.0L815.9 273.8Z"},{"n":"Cyprus","k":"as","d":"M809.0 273.6L813.5 273.3L816.0 274.1L811.9 276.0Z"},{"n":"Morocco","k":"af","d":"M671.3 273.3L675.5 284.6L674.8 286.3L665.4 289.1L665.2 292.3L659.0 296.3L645.3 301.3L644.8 308.8L634.4 309.8L630.0 318.8L624.4 323.4L621.0 332.6L611.9 333.0L622.2 312.5L629.5 304.8L633.2 304.3L641.7 296.6L640.7 291.1L642.8 285.0L652.3 278.0L656.3 270.6Z"},{"n":"Egypt","k":"af","d":"M827.5 330.5L780.0 330.5L780.0 299.6L778.8 296.1L780.7 289.4L786.0 289.3L795.7 292.5L803.9 289.4L806.8 290.0L807.8 292.2L808.8 290.7L815.1 292.0L817.1 290.9L819.7 298.5L816.6 305.8L815.7 306.5L812.5 303.2L809.3 297.3L816.4 313.0L822.8 322.4L822.1 325.9Z"},{"n":"Libya","k":"af","d":"M780.0 338.9L775.4 338.9L775.4 340.6L743.4 324.6L736.6 328.5L734.3 326.2L728.0 324.3L723.1 319.7L721.2 320.5L717.3 313.2L718.9 311.4L719.4 300.8L717.9 294.9L719.9 293.9L719.8 290.2L725.7 285.8L726.0 282.4L741.0 286.3L742.8 290.2L756.3 295.1L760.2 291.9L759.3 288.6L763.4 284.3L771.6 284.6L772.9 286.6L779.7 287.9Z"},{"n":"Ethiopia","k":"af","d":"M859.9 399.9L854.6 400.1L847.4 404.3L843.1 402.9L838.2 406.3L832.5 405.5L827.4 402.1L824.6 402.1L818.8 393.5L814.3 389.0L811.8 388.8L813.2 386.5L815.3 386.4L817.0 377.3L823.5 369.4L825.7 361.9L830.4 362.7L831.6 359.7L834.0 361.5L836.4 360.6L843.6 363.1L849.4 369.5L846.6 373.2L847.0 375.6L851.1 376.1L850.2 377.5L854.7 383.1L871.2 387.9Z"},{"n":"Djibouti","k":"af","d":"M849.4 369.5L852.3 368.9L853.3 370.1L853.1 371.8L850.9 372.8L852.6 373.9L851.1 376.1L847.0 375.6L848.0 371.3Z"},{"n":"Somaliland","k":"af","d":"M875.8 374.2L875.7 382.0L871.2 387.9L854.7 383.1L850.2 377.5L852.6 373.9L856.5 378.0Z"},{"n":"Uganda","k":"af","d":"M815.6 423.8L798.3 425.3L799.5 417.6L804.7 411.1L803.1 410.6L803.3 405.9L813.6 404.8L816.0 402.9L820.1 412.3L815.6 419.5Z"},{"n":"Rwanda","k":"af","d":"M801.7 424.5L803.0 429.1L799.8 429.3L798.5 431.6L796.1 431.3L798.3 425.3Z"},{"n":"Bosnia and Herz.","k":"eu","d":"M754.2 238.3L743.0 227.7L743.8 225.6L757.5 227.5L756.5 229.6L758.4 231.5L757.8 233.8L754.8 235.6Z"},{"n":"Macedonia","k":"eu","d":"M771.5 241.4L771.8 244.6L766.7 246.5L764.1 246.9L761.9 243.7L765.4 240.4Z"},{"n":"Serbia","k":"eu","d":"M755.3 222.3L760.9 221.2L766.2 227.9L770.8 228.9L769.6 231.7L771.9 235.6L769.5 239.9L766.3 240.2L767.1 238.1L763.3 235.3L761.0 237.5L756.9 234.0L758.4 231.5L756.5 229.6L757.6 225.6Z"},{"n":"Montenegro","k":"eu","d":"M761.4 237.1L757.5 242.0L753.8 239.1L756.9 234.0Z"},{"n":"Kosovo","k":"eu","d":"M762.9 242.1L760.3 238.6L762.5 235.5L767.1 238.1Z"},{"n":"Trinidad and Tobago","k":"na","d":"M435.6 376.2L436.3 379.4L432.2 379.5L433.3 376.7Z"},{"n":"S. Sudan","k":"af","d":"M803.3 405.9L798.9 401.5L791.9 402.3L780.5 388.6L775.6 385.4L778.1 384.2L780.3 378.7L783.2 378.2L787.0 382.0L795.9 382.3L800.0 378.6L803.3 381.0L805.4 380.6L809.6 375.5L808.3 371.8L812.8 371.0L812.8 376.9L814.9 378.5L815.9 385.1L811.8 388.8L816.3 391.0L821.2 397.9L813.6 404.8Z"}],"p":{"Venice":[729.2,224.8],"Acre":[820.4,283.5],"Tabriz":[865.2,259.8],"Hormuz":[905.2,308.9],"Balkh":[947.6,265.8],"Kashgar":[984.0,253.3],"Dunhuang":[1058.8,250.4],"Beijing":[1145.6,251.4],"Lisbon":[643.6,257.0],"CapeVerde":[586.0,359.5],"Atl1":[568.0,440.0],"Atl2":[608.0,534.9],"Cape":[754.0,572.7],"Mozambique":[842.8,480.4],"Malindi":[840.4,432.8],"Calicut":[983.2,374.8],"Palos":[652.4,264.0],"Canaries":[618.0,305.0],"Bahamas":[382.0,321.7]},"l":{"Italy":[736.8,245.2],"Portugal":[628.8,253.7],"China":[1096.0,274.0],"India":[994.0,330.5],"Europe":[760.0,190.8],"Asia":[1040.0,201.4],"Africa":[760.0,387.9],"North America":[280.0,226.8],"South America":[440.0,468.2],"Oceania":[1216.0,522.0],"Atlantic Ocean":[592.0,420.0],"Indian Ocean":[980.0,501.0],"Pacific Ocean":[120.0,399.9],"Spain":[669.6,248.1],"Caribbean":[392.0,351.3]}};
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- saved state ---------- */
+let S = {coins: 0, done: {}, seen: {}, tab: "learn", q: {}, learn: {}};
+try { Object.assign(S, JSON.parse(localStorage.getItem("liv-explorer-quest") || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem("liv-explorer-quest", JSON.stringify(S)); } catch (e) {} };
+
+const RANKS = [[0, "Cabin Kid"], [40, "Deckhand"], [100, "Map Reader"], [180, "Navigator"], [280, "Captain"], [400, "Admiral of the Seas"]];
+function showCoins() {
+  $("#coins").textContent = S.coins;
+  let r = RANKS[0][1]; for (const [n, t] of RANKS) if (S.coins >= n) r = t;
+  $("#rank").textContent = "Rank: " + r;
+}
+function coins(n, el) {
+  S.coins += n; save(); showCoins();
+  if (el && el.getBoundingClientRect) {
+    const b = el.getBoundingClientRect(), p = document.createElement("span");
+    p.className = "pop"; p.textContent = "+" + n + " gold";
+    p.style.left = Math.max(8, b.left + b.width / 2 - 30) + "px"; p.style.top = (b.top - 6) + "px";
+    document.body.appendChild(p); setTimeout(() => p.remove(), 1000);
+  }
+}
+
+/* ---------- tabs ---------- */
+const TABS = [["learn", "Learn"], ["log", "Story cards"], ["match", "Word match"], ["map", "Map mission"], ["sort", "Exchange"], ["q", "Big questions"], ["final", "Final voyage"]];
+function drawTabs() {
+  $("#tabs").innerHTML = TABS.map(([id, t], i) =>
+    (i ? `<span class="leg ${S.done[TABS[i - 1][0]] ? "on" : ""}"></span>` : "") +
+    `<button type="button" role="tab" data-tab="${id}" aria-selected="${S.tab === id}" class="${S.done[id] ? "done" : ""}"><span class="n">${S.done[id] ? "★" : i + 1}</span>${t}</button>`).join("");
+}
+function go(id) {
+  S.tab = id; save(); drawTabs();
+  for (const [t] of TABS) $("#p-" + t).hidden = t !== id;
+  if (id === "map") drawMap();
+}
+function finish(id, el) {
+  if (S.done[id]) return;
+  S.done[id] = true; coins(25, el); drawTabs();
+}
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("[data-tab]"); if (b) go(b.dataset.tab); });
+
+/* ---------- 1 logbook ---------- */
+const STORY = [
+  {y: "500–1500", t: "The Middle Ages", b: "The Middle Ages is the time in history between the years 500 and 1500. Most people in Europe were farmers, and new tools were making farm work easier.", r: "Middle Ages = the years 500 to 1500"},
+  {y: "About 1000", t: "Leif Erikson, the Viking", b: "Leif Erikson was a Viking who sailed from Greenland and reached North America around the year 1000. That was almost 500 years before Columbus!", r: "Leif Erikson reached North America LONG before Columbus"},
+  {y: "1100s", t: "New technology", b: "Technology is a new tool that solves a problem or makes life easier. Farmers switched from wooden plows to strong iron (metal) plows, and water mills used moving water to grind grain into flour.", r: "Iron plows and water mills"},
+  {y: "Middle Ages", t: "Merchants and the Silk Road", b: "A merchant buys, sells and trades items to earn money: spices, silk cloth, perfume, medicine, fur and lumber. The Silk Road was 4,000 miles of trade routes connecting Europe and Asia.", r: "Silk Road = 4,000 miles of trade routes connecting Europe and Asia"},
+  {y: "1271–1295", t: "Marco Polo", b: "Marco Polo was a merchant from Venice, Italy. At 17 he set out with his father and uncle along the Silk Road to China. He worked for China's ruler, Kublai Khan, for about 17 years before sailing home.", r: "The merchant who famously traveled the Silk Road = Marco Polo"},
+  {y: "About 1298", t: "The Book of Marvels", b: "A writer named Rustichello wrote down Marco Polo's stories. The book described Asia's cities, riches and geography. It helped mapmakers and made explorers excited to reach Asia. Columbus owned a copy!", r: "Book of Marvels = a record of Marco Polo's travels from Europe to Asia"},
+  {y: "Amazing China", t: "Chinese technology", b: "Marco Polo was amazed by what he saw in China: paper money, burning coal for heat, and a postal system for mailing letters. Europe did not have these yet.", r: "Paper money, coal for heat, postal system"},
+  {y: "Money and salt", t: "Banks and African riches", b: "Gold coins are heavy, and carrying them is dangerous because of robbers. Banks stored money safely and exchanged heavy coins for paper money. Africa's great natural resources were salt and gold. Salt kept meat from spoiling (there were no refrigerators!) and gave food flavor.", r: "Banks = safe storage + paper money. Africa = salt and gold"},
+  {y: "1492", t: "Christopher Columbus", b: "Columbus sailed WEST for Spain to find a new sea route to Asia. He landed on islands in the Caribbean and met the Taíno people. He never reached Asia, but he believed he had, so he called the people \"Indians.\" He was searching for silk, spices and gold.", r: "Columbus did NOT reach Asia. He reached the Caribbean islands in the Americas"},
+  {y: "1500s", t: "Old World meets New World", b: "The Old World is Europe, Africa and Asia. The New World is North America, Central America and South America. Explorer Amerigo Vespucci realized this was a whole New World, and America is named after him. Spain built colonies there: settlements owned by a country far away.", r: "Old World = Europe, Africa, Asia. New World = the Americas"},
+  {y: "1497–1498", t: "Vasco da Gama", b: "Portugal wanted a SEA route to India. The land route was long, slow and dangerous, and every merchant along the way raised the price. In a caravel (a light, fast European ship), Vasco da Gama sailed from Portugal, around the southern tip of Africa, to India. He was the first European to reach Asia by sea.", r: "Portugal → around Africa → India"},
+  {y: "After 1492", t: "The Columbian Exchange", b: "Ships carried animals, food, ideas and diseases back and forth between Europe and the Americas. New foods like corn and potatoes helped Europe's population grow. But diseases like smallpox, which Native Americans had never faced, killed millions of people.", r: "Good: new foods. Bad: disease"},
+  {y: "1521 and 1532", t: "Conquistadors, the Aztec and the Inca", b: "Conquistadors were Spanish soldiers who came for gold and land. Hernán Cortés defeated the Aztec Empire in Mexico in 1521. Francisco Pizarro defeated the Inca Empire in the Andes Mountains of South America in 1532.", r: "Cortés defeated the Aztec. Pizarro defeated the Inca"}
+];
+const cardsEl = $("#cards");
+cardsEl.innerHTML = STORY.map((s, i) => `<article class="card" data-i="${i}"><div class="yr">${esc(s.y)}</div><h3>${esc(s.t)}</h3><p>${esc(s.b)}</p><div class="rem">${esc(s.r)}</div></article>`).join("");
+function seenUpdate() {
+  const n = Object.keys(S.seen).length;
+  $("#seen").textContent = `${n} of ${STORY.length} read`;
+  checkLog();
+}
+const cardObs = new IntersectionObserver(es => {
+  for (const e of es) if (e.isIntersecting && e.intersectionRatio > .6) { const i = e.target.dataset.i; if (!S.seen[i]) { S.seen[i] = 1; save(); coins(1); seenUpdate(); } }
+}, {root: cardsEl, threshold: [.6]});
+cardsEl.querySelectorAll(".card").forEach(c => cardObs.observe(c));
+const step = d => { const w = cardsEl.querySelector(".card").offsetWidth + 14; cardsEl.scrollBy({left: d * w, behavior: "smooth"}); };
+$("#prev").onclick = () => step(-1); $("#next").onclick = () => step(1);
+cardsEl.addEventListener("keydown", e => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+
+const EVENTS = [["The Middle Ages begin", "500"], ["Leif Erikson reaches North America", "about 1000"], ["Marco Polo sets out on the Silk Road", "1271"], ["Columbus lands in the Caribbean", "1492"], ["Vasco da Gama reaches India", "1498"], ["Cortés defeats the Aztec Empire", "1521"], ["Pizarro defeats the Inca Empire", "1532"]];
+let oNext = 0, oSolved = false;
+function orderGame() {
+  oNext = 0;
+  $("#order").innerHTML = shuffle(EVENTS.map((e, i) => i)).map(i => `<button type="button" data-i="${i}"><b>?</b><span>${esc(EVENTS[i][0])}</span></button>`).join("");
+  $("#omsg").textContent = ""; $("#omsg").className = "msg";
+}
+$("#order").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.classList.contains("ok")) return;
+  const i = +b.dataset.i, m = $("#omsg");
+  if (i === oNext) {
+    b.classList.add("ok"); b.querySelector("b").textContent = oNext + 1;
+    b.querySelector("span").textContent = `${EVENTS[i][0]} (${EVENTS[i][1]})`;
+    oNext++;
+    if (oNext === EVENTS.length) { m.textContent = "Perfect timeline!"; m.className = "msg good"; if (!oSolved) { oSolved = true; coins(10, b); S.order = 1; save(); checkLog(); } }
+    else { m.textContent = "Yes! What came next?"; m.className = "msg good"; }
+  } else {
+    b.classList.add("shake", "no"); setTimeout(() => b.classList.remove("shake", "no"), 400);
+    m.textContent = "Not yet. Think about which happened earlier."; m.className = "msg bad";
+  }
+});
+$("#oreset").onclick = orderGame;
+function checkLog() { if (Object.keys(S.seen).length >= STORY.length && S.order) finish("log", $("#seen")); }
+
+/* ---------- 2 match ---------- */
+const VOCAB = [
+  ["the Middle Ages", "time period in history between the years 500-1500", 1],
+  ["Leif Erikson", "Viking who discovered North America LONG before Christopher Columbus", 1],
+  ["technology", "new tool to solve a problem or to make life easier for people", 1],
+  ["merchant", "a person who buys, sells, and trades items to make a living (earn money)", 1],
+  ["the Silk Road", "4,000 miles of trade routes connecting Europe and Asia", 1],
+  ["The Book of Marvels", "a record of Marco Polo's travels from Europe to Asia along the Silk Road", 1],
+  ["Chinese technology", "paper money; burning coal for heat; postal system (to mail letters)", 1],
+  ["banks (in Europe)", "safely store money; exchange heavy currency for paper money", 1],
+  ["African natural resources", "salt and gold", 1],
+  ["caravel", "European boat to travel", 1],
+  ["continent", "one of the 7 large land masses on Earth", 1],
+  ["country", "an area of land with its own borders and its own government, found inside a continent", 1],
+  ["Christopher Columbus", "wanted to find a NEW sea route to Asia by traveling WEST", 2],
+  ["Old World", "Europe, Africa, and Asia", 2],
+  ["New World", "North America, Central America, and South America", 2],
+  ["colony", "settlement/town owned by a country far away", 2],
+  ["Columbian Exchange", "a trade of animals, food, ideas, and disease between Europe and the Americas", 2],
+  ["conquistador", "Spanish soldier whose job is to raid, destroy, and steal gold and land for Spain", 2],
+  ["Taíno", "a Native American tribe found in the Caribbean Islands", 2]
+];
+const SETS = [["Mixed", 0], ["Trade packet", 1], ["Americas packet", 2]];
+let mSet = 0, mQueue = [], mRound = 0, mSel = null, mLeft = 0, mMiss = 0;
+$("#mset").innerHTML = SETS.map(([t, v]) => `<button class="btn small ${v === 0 ? "on" : ""}" type="button" data-set="${v}">${t}</button>`).join("");
+$("#mset").addEventListener("click", e => { const b = e.target.closest("[data-set]"); if (!b) return; mSet = +b.dataset.set; $("#mset").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); newMatch(); });
+function newMatch() { mQueue = shuffle(VOCAB.filter(v => !mSet || v[2] === mSet)); mRound = 0; matchRound(); }
+function matchRound() {
+  const pairs = mQueue.splice(0, 6);
+  if (pairs.length < 3 && mQueue.length === 0 && pairs.length === 0) { newMatch(); return; }
+  mRound++; mLeft = pairs.length; mMiss = 0; mSel = null;
+  $("#mscore").textContent = `Round ${mRound} · ${mQueue.length} words left after this`;
+  $("#mmsg").textContent = ""; $("#mnext").hidden = true;
+  $("#mw").innerHTML = shuffle(pairs).map(p => `<button type="button" data-w="${esc(p[0])}">${esc(p[0])}</button>`).join("");
+  $("#md").innerHTML = shuffle(pairs).map(p => `<button type="button" data-d="${esc(p[0])}">${esc(p[1])}</button>`).join("");
+}
+$("#mw").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.classList.contains("done")) return;
+  $("#mw").querySelectorAll("button").forEach(x => x.classList.toggle("sel", x === b)); mSel = b;
+});
+$("#md").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || b.classList.contains("done")) return;
+  const m = $("#mmsg");
+  if (!mSel) { m.textContent = "Tap a word on the left first."; m.className = "msg"; return; }
+  if (b.dataset.d === mSel.dataset.w) {
+    b.classList.add("done"); mSel.classList.add("done"); mSel.classList.remove("sel"); mSel = null; mLeft--;
+    coins(2, b); m.textContent = "Match!"; m.className = "msg good";
+    if (!mLeft) {
+      m.textContent = mMiss ? `Round done with ${mMiss} ${mMiss === 1 ? "miss" : "misses"}.` : "Perfect round! +5 bonus gold";
+      if (!mMiss) coins(5, b);
+      if (mQueue.length) $("#mnext").hidden = false;
+      else { m.textContent += " You matched every word!"; finish("match", b); $("#mnext").hidden = false; $("#mnext").textContent = "Play again"; }
+    }
+  } else {
+    mMiss++; b.classList.add("shake", "wrong"); setTimeout(() => b.classList.remove("shake", "wrong"), 400);
+    m.textContent = "Not that one. Read the meaning again."; m.className = "msg bad";
+  }
+});
+$("#mnext").onclick = () => { if (!mQueue.length) { $("#mnext").textContent = "Next round"; newMatch(); } else matchRound(); };
+newMatch();
+
+/* ---------- 3 map ---------- */
+const svg = $("#map"), NS = "http://www.w3.org/2000/svg";
+const CONT = {eu: "Europe", as: "Asia", af: "Africa", na: "North America", sa: "South America", oc: "Oceania"};
+const VIEW = {old: "540 60 740 545", world: "0 0 1400 677"};
+let view = "old", mode = "study", mapBuilt = false;
+const P = MAP.p, L = MAP.l;
+const ROUTES = {
+  silk: {name: "Marco Polo's Silk Road", color: "#D94B2F", pts: ["Venice", "Acre", "Tabriz", "Hormuz", "Balkh", "Kashgar", "Dunhuang", "Beijing"],
+    cap: {Venice: "Venice, Italy: Marco Polo's home city. He left in 1271, age 17.", Acre: "Acre: a busy port on the Mediterranean Sea.", Tabriz: "Tabriz (Persia): a trading city full of silk.", Hormuz: "Hormuz: here they hoped to sail, but the ships looked unsafe, so they went over land.", Balkh: "Balkh: across deserts and over mountains.", Kashgar: "Kashgar: a famous Silk Road market town.", Dunhuang: "Dunhuang, China: edge of the Gobi Desert.", Beijing: "Beijing (Khanbaliq), China: the court of Kublai Khan! About 4,000 miles from Europe."}},
+  gama: {name: "Vasco da Gama's route", color: "#0B6E79", pts: ["Lisbon", "CapeVerde", "Atl1", "Atl2", "Cape", "Mozambique", "Malindi", "Calicut"],
+    cap: {Lisbon: "Lisbon, Portugal: da Gama set sail in 1497.", CapeVerde: "Down the west coast of Africa.", Atl1: "He swung far out into the Atlantic Ocean to catch the winds.", Atl2: "Months at sea in the Atlantic Ocean.", Cape: "Around the southern tip of Africa (the Cape of Good Hope).", Mozambique: "Up the east coast of Africa.", Malindi: "Malindi, East Africa: a local guide helped him cross the Indian Ocean.", Calicut: "Calicut, India, 1498! The first European to reach Asia by sea."}},
+  col: {name: "Columbus, 1492", color: "#7A4A26", pts: ["Palos", "Canaries", "Bahamas"],
+    cap: {Palos: "Palos, Spain: Columbus left with three ships, the Niña, Pinta and Santa María.", Canaries: "The Canary Islands: last stop before crossing the Atlantic.", Bahamas: "October 12, 1492: the Caribbean islands, NOT Asia. He met the Taíno people."}}
+};
+function smooth(pts) {
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i - 1] || pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] || p2;
+    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6], c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6];
+    d += `C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${p2[0]} ${p2[1]}`;
+  }
+  return d;
+}
+const lab = (t, k, cls) => L[k] ? `<text class="lab ${cls}" x="${L[k][0]}" y="${L[k][1]}">${esc(t)}</text>` : "";
+const HL = ["Italy", "Portugal", "China", "India"];
+function buildMap() {
+  mapBuilt = true;
+  svg.innerHTML = `<rect x="-50" y="-50" width="1500" height="800" fill="transparent"/>
+  <g class="land">${MAP.f.map(f => `<path class="k-${f.k}${HL.includes(f.n) ? " hl" : ""}" data-n="${esc(f.n)}" data-k="${f.k}" d="${f.d}"/>`).join("")}</g>
+  <g id="labs">${["Europe", "Asia", "Africa", "North America", "South America", "Oceania"].map(n => lab(n, n, "c")).join("")}
+    ${HL.map(n => lab(n, n, "n")).join("")}${lab("Spain", "Spain", "n")}
+    ${["Atlantic Ocean", "Indian Ocean", "Pacific Ocean"].map(n => lab(n, n, "o")).join("")}</g>
+  <g id="routes"></g><g id="ink"></g><g id="marks"></g>`;
+}
+let vbNow = VIEW.old.split(" ").map(Number), vbAnim = 0;
+function setView(v) {
+  view = v;
+  $("#zoom").textContent = v === "old" ? "Show the whole world" : "Zoom in on Europe, Africa and Asia";
+  $("#vname").textContent = v === "old" ? "Showing: Europe, Africa and Asia" : "Showing: the whole world";
+  const from = vbNow.slice(), to = VIEW[v].split(" ").map(Number), id = ++vbAnim;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let t0 = null;
+  const tick = ts => {
+    if (id !== vbAnim) return;
+    if (t0 === null) t0 = ts;
+    let k = reduce ? 1 : Math.min(1, (ts - t0) / 450); const e = k < .5 ? 2 * k * k : 1 - ((-2 * k + 2) ** 2) / 2;
+    vbNow = from.map((a, i) => a + (to[i] - a) * e);
+    svg.setAttribute("viewBox", vbNow.map(x => x.toFixed(1)).join(" "));
+    if (k < 1) requestAnimationFrame(tick);
+  };
+  requestAnimationFrame(tick);
+}
+$("#zoom").onclick = () => setView(view === "old" ? "world" : "old");
+const showMap = () => { const r = $("#mapwrap").getBoundingClientRect(); if (r.bottom > innerHeight || r.top < 0) $("#mapwrap").scrollIntoView({behavior: "smooth", block: "nearest"}); };
+function drawMap() { if (!mapBuilt) { buildMap(); setMode(mode); } }
+function setMode(m) {
+  mode = m; sailing++; drawing = null;
+  svg.classList.toggle("drawing", m === "draw"); svg.classList.toggle("finding", m === "find");
+  document.querySelectorAll("[data-mode]").forEach(b => b.classList.toggle("on", b.dataset.mode === m));
+  for (const k of ["study", "find", "draw"]) $("#m-" + k).hidden = k !== m;
+  $("#labs").style.display = m === "find" ? "none" : "";
+  $("#routes").innerHTML = ""; $("#ink").innerHTML = ""; $("#marks").innerHTML = "";
+  svg.querySelectorAll(".land .hl").forEach(p => p.classList.toggle("hl", m !== "find"));
+  if (m !== "find") svg.querySelectorAll(".land path").forEach(p => { if (HL.includes(p.dataset.n)) p.classList.add("hl"); });
+  if (m === "find") startFind();
+  if (m === "draw") { $("#dmsg").textContent = ""; inkPts = []; setView(dRoute === "col" ? "world" : "old"); }
+  if (m === "study") $("#cap").textContent = "Tap a voyage to watch the ship sail it. Continents are labeled big, countries small.";
+}
+document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { if (b.dataset.mode !== mode) setMode(b.dataset.mode); });
+
+function routePath(key, animate) {
+  const r = ROUTES[key], pts = r.pts.map(n => P[n]);
+  const g = $("#routes");
+  const p = document.createElementNS(NS, "path");
+  p.setAttribute("d", smooth(pts)); p.setAttribute("class", "route"); p.setAttribute("stroke", r.color);
+  g.appendChild(p);
+  return p;
+}
+let sailing = 0;
+document.querySelectorAll("[data-sail]").forEach(b => b.onclick = () => sail(b.dataset.sail));
+function sail(key) {
+  const r = ROUTES[key]; const id = ++sailing;
+  setView(key === "col" ? "world" : "old"); showMap();
+  $("#routes").innerHTML = ""; $("#marks").innerHTML = "";
+  const path = routePath(key), len = path.getTotalLength();
+  path.style.strokeDasharray = `${len}`; path.style.strokeDashoffset = `${len}`;
+  const ship = document.createElementNS(NS, "g");
+  ship.innerHTML = `<circle r="9" fill="${r.color}" stroke="#fff" stroke-width="2.5"/><path d="M-4 2h8l-2 3h-4z M0 -6v8 M0 -6l4 5h-4" fill="#fff" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/>`;
+  $("#marks").appendChild(ship);
+  // stop distances
+  const stops = r.pts.map(n => { let best = 0, bd = 1e9; for (let s = 0; s <= len; s += 2) { const q = path.getPointAtLength(s); const dd = (q.x - P[n][0]) ** 2 + (q.y - P[n][1]) ** 2; if (dd < bd) { bd = dd; best = s; } } return [n, best]; });
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const dur = reduce ? 1 : 1400 * (r.pts.length - 1);
+  let t0 = null, shown = -1;
+  const frame = ts => {
+    if (id !== sailing) return;
+    if (t0 === null) t0 = ts;
+    const k = Math.min(1, (ts - t0) / dur), s = k * len, q = path.getPointAtLength(s);
+    ship.setAttribute("transform", `translate(${q.x} ${q.y})`);
+    path.style.strokeDashoffset = `${len - s}`;
+    while (shown + 1 < stops.length && stops[shown + 1][1] <= s + 1) {
+      shown++; const [n] = stops[shown];
+      if (!/^Atl/.test(n) && n !== "CapeVerde") {
+        const c = document.createElementNS(NS, "g");
+        const label = {Calicut: "Calicut, India", Beijing: "Beijing", Venice: "Venice", Lisbon: "Lisbon", Cape: "Cape of Good Hope", Palos: "Palos", Bahamas: "Bahamas"}[n] || n;
+        c.innerHTML = `<circle class="stop" r="4.5" cx="${P[n][0]}" cy="${P[n][1]}"/><text class="stopl" x="${P[n][0] + 7}" y="${P[n][1] - 7}">${esc(label)}</text>`;
+        if (ship.parentNode) ship.parentNode.insertBefore(c, ship); else return;
+      }
+      $("#cap").textContent = r.cap[n] || "";
+    }
+    if (k < 1) requestAnimationFrame(frame);
+    else { path.style.strokeDasharray = ""; path.style.strokeDashoffset = ""; if (!S["sail_" + key]) { S["sail_" + key] = 1; coins(3, $("#cap")); } }
+  };
+  requestAnimationFrame(frame);
+}
+
+/* find it */
+const FIND = [
+  {t: "Europe", k: "eu", v: "old"}, {t: "Asia", k: "as", v: "old"}, {t: "Africa", k: "af", v: "old"},
+  {t: "Italy", n: "Italy", v: "old"}, {t: "Portugal", n: "Portugal", v: "old"}, {t: "China", n: "China", v: "old"}, {t: "India", n: "India", v: "old"},
+  {t: "the Atlantic Ocean", pt: "Atlantic Ocean", bx: [-75, 65, -6, -50], v: "world"}, {t: "the Indian Ocean", pt: "Indian Ocean", bx: [38, 24, 115, -45], v: "old"},
+  {t: "North America (New World)", k: "na", v: "world"}, {t: "South America (New World)", k: "sa", v: "world"}
+];
+let fOrder = [], fi = 0, fTries = 0;
+function startFind() {
+  fOrder = shuffle(FIND); fi = 0; $("#marks").innerHTML = ""; fNext();
+}
+function fNext() {
+  fTries = 0;
+  $("#ftargets").innerHTML = FIND.map(f => `<span class="${fOrder.indexOf(f) < fi ? "done" : fOrder[fi] === f ? "now" : ""}">${esc(f.t)}</span>`).join("");
+  if (fi >= fOrder.length) {
+    $("#fprompt").textContent = "You found them all! Map master!";
+    $("#fmsg").textContent = ""; finish("map", $("#fprompt")); return;
+  }
+  const f = fOrder[fi]; if (f.v === "world" && view !== "world") setView("world");
+  $("#fprompt").textContent = "Tap " + f.t;
+}
+function svgPt(e) { const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; return p.matrixTransform(svg.getScreenCTM().inverse()); }
+const proj = (lon, lat) => { const g = l => 1.25 * Math.log(Math.tan(Math.PI / 4 + 0.4 * l * Math.PI / 180)); return [(lon + 170) * 4, (g(80) - g(lat)) * 4 * 180 / Math.PI]; };
+function targetXY(f) { return f.pt ? L[f.pt] : f.n ? L[f.n] : L[CONT[f.k]]; }
+function mark(xy, cls, text) {
+  const g = document.createElementNS(NS, "g");
+  g.innerHTML = `<circle class="${cls}" r="7" cx="${xy[0]}" cy="${xy[1]}"/>` + (text ? `<text class="lab n" x="${xy[0]}" y="${xy[1] - 12}">${esc(text)}</text>` : "");
+  $("#marks").appendChild(g); return g;
+}
+function findClick(e) {
+  if (fi >= fOrder.length) return;
+  const f = fOrder[fi], q = svgPt(e), el = e.target.closest("path[data-n]");
+  const n = el && el.dataset.n, k = el && el.dataset.k;
+  const scale = svg.getScreenCTM().a || 1;
+  const xy = targetXY(f), near = f.n && Math.hypot(q.x - xy[0], q.y - xy[1]) < Math.max(26, 24 / scale);
+  let ok = near;
+  if (f.bx) { const a = proj(f.bx[0], f.bx[1]), z = proj(f.bx[2], f.bx[3]); ok = q.x > a[0] && q.x < z[0] && q.y > a[1] && q.y < z[1]; }
+  if (f.k && k === f.k) ok = true;
+  if (f.n && n === f.n) ok = true;
+  if (f.pt && el) ok = false;
+  const m = $("#fmsg");
+  if (ok) {
+    mark(xy, "flag", f.t.replace(/^the /, "").replace(/ \(New World\)/, ""));
+    coins(fTries ? 1 : 3, $("#fprompt")); m.textContent = fTries ? "Got it!" : "First try! +3 gold"; m.className = "msg good";
+    fi++; fNext();
+  } else {
+    fTries++;
+    const what = el ? (n.startsWith("Russia") ? "Russia" : n) + ", in " + CONT[k] : "the ocean";
+    m.textContent = `That's ${what}. Try again!`; m.className = "msg bad";
+    const g = mark([q.x, q.y], "miss"); setTimeout(() => g.remove(), 700);
+  }
+}
+$("#fskip").onclick = () => { if (fi >= fOrder.length) return; const f = fOrder[fi]; const g = mark(targetXY(f), "miss", f.t.replace(/^the /, "")); setTimeout(() => g.remove(), 2200); fTries++; $("#fmsg").textContent = "Here it is. Now tap it!"; $("#fmsg").className = "msg"; };
+$("#freset").onclick = startFind;
+
+/* draw */
+let dRoute = "silk", drawing = null, inkPts = [];
+document.querySelectorAll("[data-route]").forEach(b => b.onclick = () => {
+  dRoute = b.dataset.route; document.querySelectorAll("[data-route]").forEach(x => x.classList.toggle("on", x === b));
+  setView(dRoute === "col" ? "world" : "old"); clearInk(); showMap();
+});
+function clearInk() { $("#ink").innerHTML = ""; $("#routes").innerHTML = ""; inkPts = []; $("#dmsg").textContent = ""; }
+$("#dclear").onclick = clearInk;
+svg.addEventListener("click", e => { if (mapBuilt && mode === "find") findClick(e); });
+svg.addEventListener("pointerdown", e => {
+  if (!mapBuilt || mode !== "draw") return;
+  e.preventDefault();
+  try { svg.setPointerCapture(e.pointerId); } catch (err) {}
+  const q = svgPt(e); drawing = document.createElementNS(NS, "polyline");
+  drawing.setAttribute("class", "ink"); drawing.setAttribute("points", `${q.x.toFixed(1)},${q.y.toFixed(1)}`);
+  $("#ink").appendChild(drawing); inkPts.push([q.x, q.y]);
+});
+svg.addEventListener("pointermove", e => {
+  if (!drawing) return; const q = svgPt(e);
+  drawing.setAttribute("points", drawing.getAttribute("points") + ` ${q.x.toFixed(1)},${q.y.toFixed(1)}`); inkPts.push([q.x, q.y]);
+});
+const endDraw = () => { drawing = null; };
+svg.addEventListener("pointerup", endDraw); svg.addEventListener("pointercancel", endDraw);
+$("#dshow").onclick = () => {
+  $("#routes").innerHTML = "";
+  const r = ROUTES[dRoute], path = routePath(dRoute), m = $("#dmsg");
+  if (inkPts.length < 5) { m.textContent = "Here's the real route. Now try drawing it yourself!"; m.className = "msg"; return; }
+  // how many key stops did the drawing pass near?
+  const need = {silk: [["Venice", 75, "start in Venice, Italy"], ["Beijing", 120, "end in China"]],
+    gama: [["Lisbon", 75, "start in Portugal"], ["Cape", 90, "sail around the southern tip of Africa"], ["Calicut", 80, "end in India"]],
+    col: [["Palos", 90, "start in Spain"], ["Bahamas", 110, "end at the Caribbean islands"]]}[dRoute];
+  const missing = need.filter(([n, rad]) => !inkPts.some(([x, y]) => Math.hypot(x - P[n][0], y - P[n][1]) < rad));
+  if (!missing.length) { m.textContent = "Excellent! Your route matches the real one."; m.className = "msg good"; if (!S["draw_" + dRoute]) { S["draw_" + dRoute] = 1; coins(8, m); } }
+  else { m.textContent = "Close! Compare with the dotted line. Remember to " + missing.map(x => x[2]).join(", and ") + "."; m.className = "msg bad"; }
+};
+
+/* ---------- 4 sort ---------- */
+const TYPE = {a: ["animal", "#B5651D"], f: ["food or plant", "#1A8A5E"], i: ["idea or tech", "#0B6E79"], d: ["disease", "#C22F45"]};
+const CARGO = [
+  ["horses", "ea", "a", "Native Americans had never seen horses before!"], ["cows", "ea", "a"], ["pigs", "ea", "a"], ["sheep", "ea", "a"], ["chickens", "ea", "a"],
+  ["wheat", "ea", "f"], ["sugar cane", "ea", "f"], ["onions", "ea", "f"],
+  ["iron tools", "ea", "i", "Iron is stronger than wood."], ["wheels for carts", "ea", "i"],
+  ["smallpox", "ea", "d", "Smallpox came FROM Europe and hurt the Americas the most."], ["measles", "ea", "d"],
+  ["turkeys", "ae", "a", "Turkeys are American birds!"], ["corn", "ae", "f"], ["potatoes", "ae", "f", "Potatoes come from the Andes in South America."], ["tomatoes", "ae", "f", "Italy had no tomato sauce before the Americas!"],
+  ["peppers", "ae", "f"], ["pumpkins", "ae", "f"], ["beans", "ae", "f"], ["peanuts", "ae", "f"], ["avocados", "ae", "f"], ["pineapples", "ae", "f"],
+  ["cacao (chocolate)", "ae", "f", "Chocolate came from the Americas. The Aztec loved it!"], ["tobacco", "ae", "f"]
+];
+let sSel = null, sLeft = 0;
+function sortGame() {
+  sLeft = CARGO.length;
+  $("#pool").innerHTML = shuffle(CARGO.map((c, i) => i)).map(i => `<button class="it" type="button" data-i="${i}"><i style="background:${TYPE[CARGO[i][2]][1]}"></i>${esc(CARGO[i][0])}</button>`).join("");
+  document.querySelectorAll(".bin .got").forEach(g => g.innerHTML = "");
+}
+$("#pool").addEventListener("click", e => {
+  const b = e.target.closest(".it"); if (!b) return;
+  sSel = b; $("#pool").querySelectorAll(".it").forEach(x => x.classList.toggle("sel", x === b));
+  document.querySelectorAll(".bin").forEach(x => x.classList.add("ready"));
+});
+document.querySelectorAll(".bin").forEach(bin => bin.onclick = () => {
+  const m = $("#smsg");
+  if (!sSel) { m.textContent = "Tap an item first, then tap a ship."; m.className = "msg"; return; }
+  const c = CARGO[+sSel.dataset.i], to = bin.id.slice(4);
+  if (c[1] === to) {
+    bin.querySelector(".got").insertAdjacentHTML("beforeend", `<span><i style="background:${TYPE[c[2]][1]}"></i>${esc(c[0])}</span>`);
+    sSel.remove(); sSel = null; sLeft--; coins(1, bin);
+    m.textContent = c[3] ? "Yes! " + c[3] : `Yes! ${c[0][0].toUpperCase() + c[0].slice(1)}: ${TYPE[c[2]][0]}.`; m.className = "msg good";
+    document.querySelectorAll(".bin").forEach(x => x.classList.remove("ready"));
+    if (!sLeft) { m.textContent = "Every ship is loaded! That's the Columbian Exchange."; finish("sort", bin); }
+  } else {
+    sSel.classList.add("shake"); const s = sSel; setTimeout(() => s.classList.remove("shake"), 400);
+    m.textContent = `Not that ship. ${c[3] || (c[1] === "ae" ? `${c[0][0].toUpperCase() + c[0].slice(1)} grew in the Americas first.` : `${c[0][0].toUpperCase() + c[0].slice(1)} came from Europe.`)}`; m.className = "msg bad";
+  }
+});
+sortGame();
+
+/* ---------- 5 questions ---------- */
+const QS = [
+  {p: 2, gap: 1, q: "Did Columbus make it to India, Asia?", keys: [["No, he never reached Asia", /\bno\b|never|didn|did not|not/], ["He landed on the Caribbean islands, in the Americas", /caribb|carib|bahama|island|america|new world|hispaniola/], ["He thought he was in Asia, so he called the people Indians", /thought|believ|indian|indies/]],
+    a: "No. Columbus never reached Asia. He landed on islands in the Caribbean, in the Americas. He believed he was near Asia (the Indies), so he called the Taíno people \"Indians.\""},
+  {p: 2, q: "Thinking he was in Asia, Columbus searched for silk, spices, and…", keys: [["gold", /gold/]], a: "Gold."},
+  {p: 2, q: "Give an example of a colony.", keys: [["Spain owned settlements", /spain|spanish|spin/], ["on the Caribbean islands / in the Americas", /caribb|carib|island|america|mexico|hispaniola/], ["far away from Spain", /far|away|own/]],
+    a: "Spain set up colonies on the Caribbean islands (like Hispaniola). They were settlements owned and ruled by Spain, a country far away across the ocean."},
+  {p: 2, q: "What kinds of things were traded in the Columbian Exchange?", keys: [["animals", /animal/], ["food and plants", /food|plant|crop/], ["ideas and technology", /idea|tech/], ["disease", /diseas|sick|germ/]], a: "Animals, food (plants), ideas (technology) and disease."},
+  {p: 2, q: "Describe a positive change in the Eastern Hemisphere (Africa and Europe) caused by the Columbian Exchange.", keys: [["New foods from the Americas, like potatoes and corn", /food|potato|corn|tomato/], ["More nutrition / healthier", /nutri|health|vitamin|longer|better/], ["The population grew", /popul|grew|grow|increase|more people/]],
+    a: "New foods from the Americas, like potatoes and corn, gave people more nutrition. People were healthier and lived longer, so the population grew."},
+  {p: 2, q: "List one negative change in the Americas caused by the Columbian Exchange.", keys: [["Diseases like smallpox", /diseas|smallpox|small pox|measles|sick/], ["Native Americans had no protection", /never|immun|protect|new to/], ["Millions died, population dropped", /died|killed|death|million|decreas|drop|fell/]],
+    a: "Diseases from Europe, like smallpox, were new to Native Americans, so their bodies could not fight them. Disease killed millions of Native Americans and the population dropped."},
+  {p: 2, gap: 1, q: "How were the conquistadors so successful at overpowering the Native Americans?", keys: [["Disease weakened and killed many Native people", /diseas|smallpox|sick/], ["Better weapons: guns, cannons, steel swords, armor", /gun|cannon|steel|sword|armor|armour|weapon/], ["Horses, which Native Americans had never seen", /horse/], ["Help from Native groups who were enemies of the Aztec and Inca", /help|allies|ally|enem|other tribe|native group/]],
+    a: "1) Diseases like smallpox had already made many Native people sick or killed them. 2) The Spanish had guns, cannons, steel swords and armor. 3) They had horses, which Native Americans had never seen. 4) Other Native groups who were enemies of the Aztec and Inca helped the Spanish."},
+  {p: 2, gap: 1, q: "What happened after the Aztec and Inca Empires were destroyed? (List as many as you can.)", keys: [["Spain took their gold and silver and grew rich", /gold|silver|rich/], ["Cities were destroyed; Mexico City was built on the Aztec capital", /destroy|tenochtitlan|mexico city|city|cities|temple/], ["Spain ruled the land as colonies", /colon|spain ruled|rule|new spain|took .*land|land/], ["Millions of Native people died from disease and war", /died|diseas|killed|death/], ["Native people were forced to work in mines and on farms", /forc|work|mine|slave|labor/], ["Enslaved Africans were brought over to work", /africa|slave/], ["The Spanish language and Catholic religion spread", /language|spanish|religion|catholic|christian|church/]],
+    a: "Spain took huge amounts of gold and silver and became rich. Aztec and Inca cities were destroyed, and Mexico City was built on top of the Aztec capital, Tenochtitlan. Spain ruled the land as colonies for about 300 years. Millions of Native people died from disease and war. Many were forced to work in mines and on farms, and the Spanish brought enslaved Africans to do hard work too. The Spanish language and the Catholic religion spread across Mexico and South America."},
+  {p: 2, q: "Look at the 1492 world map. Name similarities and differences with today's world map.", keys: [["Same: Europe, Asia and Africa are on both", /europe|asia|africa/], ["Same: the Atlantic and Indian Oceans", /atlantic|indian/], ["Different: North and South America are missing in 1492", /north|south|america/], ["Different: also missing Australia, Antarctica, the Pacific Ocean", /australia|antar|pacific/]],
+    a: "Similar: both show Europe, Asia, Africa, the Atlantic Ocean and the Indian Ocean. Different: the 1492 map is missing North America, South America, Australia, Antarctica and the Pacific Ocean, because Europeans did not know about them yet."},
+  {p: 1, q: "What were some technological advancements of the Middle Ages?", keys: [["Iron (metal) plows instead of wooden ones", /iron|metal|plow|plough/], ["Water mills to grind grain", /water|mill|grain/]], a: "Strong iron (metal) plows instead of wooden plows, and water mills that used moving water to grind grain into flour."},
+  {p: 1, q: "What are some items a merchant might buy or sell during the Middle Ages?", keys: [["spices", /spice/], ["cloth / silk", /cloth|silk/], ["perfume or medicine", /perfume|medic/], ["fur or lumber", /fur|lumber|wood/]], a: "Spices, silk and other cloth, perfume, medicine, fur and lumber (wood)."},
+  {p: 1, gap: 1, q: "Which merchant famously traveled the Silk Road?", keys: [["Marco Polo", /marco|polo/], ["from Venice, Italy", /venice|italy/]], a: "Marco Polo, a merchant from Venice, Italy."},
+  {p: 1, q: "What was Marco Polo's book (the Book of Marvels) about?", keys: [["Marco Polo's journeys from Europe to Asia on the Silk Road", /journey|travel|trip|expedition|silk|asia/], ["It described Asia's riches and geography", /geograph|rich|describ|cities|china/], ["It helped mapmakers and inspired explorers", /map|explor|columbus|inspir/]],
+    a: "Rustichello wrote about Marco Polo's journeys from Europe to Asia along the Silk Road. The book described the riches and geography of Asia. It helped mapmakers and inspired explorers, even Columbus."},
+  {p: 1, q: "Give two reasons banking in Europe became necessary.", keys: [["Carrying gold is not safe (robbers)", /safe|rob|steal|thie|danger/], ["Gold coins are very heavy to carry", /heavy|weigh/]], a: "1) It was not safe to carry gold while traveling, because of robbers. 2) Gold coins are very heavy to carry around."},
+  {p: 1, q: "What kind of currency was exchanged at banks?", keys: [["Heavy gold and silver coins", /coin|gold|silver|heavy/], ["were exchanged for paper money", /paper/]], a: "People traded heavy gold and silver coins for paper money, which was light and easy to carry. Banks also changed coins from one country into another country's coins."},
+  {p: 1, q: "What was the importance of salt in the Middle Ages?", keys: [["It preserved meat so it didn't spoil", /preserv|spoil|rot|fresh|keep/], ["It flavored food", /flavor|flavour|tast/], ["It was so valuable it was traded for gold", /gold|valu|trade|money/]], a: "There were no refrigerators, so salt kept (preserved) meat from spoiling. It also gave food flavor. Salt was so valuable that it was traded for gold."},
+  {p: 1, q: "Why did the Portuguese want to find a SEA route to India, Asia?", keys: [["The land route was long, slow and dangerous", /long|slow|danger|far|desert|mountain|walk/], ["Many merchants along the way raised prices", /price|cost|expensive|cheap|middle|money/], ["Ships could carry more goods, faster", /ship|boat|caravel|faster|more goods|carry/]],
+    a: "The land route (the Silk Road) was long, slow and dangerous, and every merchant along the way raised the price. Sailing in caravels was faster and cheaper, and ships could carry much more spice and silk straight to Portugal."},
+  {p: 1, q: "Who was the first European explorer to successfully reach Asia by sea?", keys: [["Vasco da Gama", /vasco|gama/], ["from Portugal, around Africa, to India (1498)", /portugal|africa|india|1498/]], a: "Vasco da Gama. He sailed from Portugal, around the southern tip of Africa, to India in 1498."},
+  {p: 1, q: "Define continent.", keys: [["one of the 7 large land masses on Earth", /large|big|huge|land|7|seven/]], a: "A continent is one of the 7 large land masses on Earth: Africa, Antarctica, Asia, Australia, Europe, North America and South America."},
+  {p: 1, q: "Define country.", keys: [["an area of land with its own borders", /border|lines|land|area/], ["and its own government", /govern|leader|rule/], ["found inside a continent", /contin/]], a: "A country is an area of land with its own borders and its own government. Countries are found inside continents (for example, Italy is a country in the continent of Europe)."}
+];
+let qf = "all";
+$("#qfilter").innerHTML = [["all", "All 20"], ["gap", "Fill the gap only"], ["1", "Trade packet"], ["2", "Americas packet"]].map(([v, t]) => `<button class="btn small ${v === "all" ? "on" : ""}" type="button" data-f="${v}">${t}</button>`).join("");
+$("#qfilter").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (!b) return; qf = b.dataset.f; $("#qfilter").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); drawQs(); });
+function drawQs() {
+  $("#qlist").innerHTML = QS.map((q, i) => (qf === "all" || (qf === "gap" && q.gap) || qf === String(q.p)) ? `
+    <div class="box q" data-i="${i}">
+      <div class="row">${q.gap ? '<span class="tag">Fill the gap</span>' : ""}<span class="chip">${q.p === 1 ? "Trade packet" : "Americas packet"}</span></div>
+      <h3>${esc(q.q)}</h3>
+      <textarea id="ta${i}" aria-label="Your answer" placeholder="Type your answer here">${esc((S.q[i] && S.q[i].t) || "")}</textarea>
+      <div class="row"><button class="btn small pri" type="button" data-check="${i}">Check</button><span class="msg"></span></div>
+      <div class="res" hidden>
+        <ul class="keys">${q.keys.map((k, j) => `<li><label><input type="checkbox" data-k="${j}">${esc(k[0])}</label></li>`).join("")}</ul>
+        <p class="model"><b>Model answer:</b> ${esc(q.a)}</p>
+      </div>
+    </div>` : "").join("");
+}
+drawQs();
+$("#qlist").addEventListener("input", e => { const t = e.target.closest("textarea"); if (!t) return; const i = t.id.slice(2); S.q[i] = Object.assign(S.q[i] || {}, {t: t.value}); save(); });
+$("#qlist").addEventListener("click", e => {
+  const b = e.target.closest("[data-check]"); if (!b) return;
+  const i = +b.dataset.check, q = QS[i], box = b.closest(".q"), text = box.querySelector("textarea").value.toLowerCase();
+  const res = box.querySelector(".res"), m = box.querySelector(".msg");
+  if (text.trim().length < 2) { m.textContent = "Write your answer first, then check!"; m.className = "msg"; return; }
+  res.hidden = false;
+  let n = 0;
+  box.querySelectorAll(".keys input").forEach((c, j) => { const ok = q.keys[j][1].test(text); c.checked = ok; if (ok) n++; });
+  m.textContent = n === q.keys.length ? "You got every key idea!" : `You included ${n} of ${q.keys.length} key ideas. Tick any you did include, and read the model answer.`;
+  m.className = "msg " + (n === q.keys.length ? "good" : "");
+  const prev = (S.q[i] && S.q[i].best) || 0;
+  if (n > prev) { coins((n - prev) * 2, b); S.q[i] = Object.assign(S.q[i] || {}, {best: n}); save(); }
+  if (Object.keys(S.q).filter(k => S.q[k].best).length >= 15) finish("q", b);
+});
+
+/* ---------- 6 final voyage ---------- */
+const MC = [
+  ["Which time period was between the years 500 and 1500?", "the Middle Ages", ["the Stone Age", "the Ice Age", "the Space Age"]],
+  ["Who reached North America LONG before Columbus?", "Leif Erikson", ["Marco Polo", "Vasco da Gama", "Amerigo Vespucci"]],
+  ["The Silk Road was 4,000 miles of trade routes connecting…", "Europe and Asia", ["Europe and the Americas", "Africa and Australia", "Spain and Portugal"]],
+  ["The Book of Marvels is a record of…", "Marco Polo's travels from Europe to Asia", ["Columbus's trip to the Caribbean", "Viking stories", "the Aztec Empire"]],
+  ["Which was NOT a Chinese technology Marco Polo saw?", "the telephone", ["paper money", "burning coal for heat", "a postal system"]],
+  ["What were Africa's two great natural resources?", "salt and gold", ["silk and spices", "corn and potatoes", "iron and coal"]],
+  ["Why was salt so important in the Middle Ages?", "It preserved meat and flavored food", ["It was used to build ships", "It made paper money", "It cured smallpox"]],
+  ["What did banks in Europe do?", "Safely stored money and exchanged heavy coins for paper money", ["Built caravels", "Sold spices", "Made maps"]],
+  ["Who was the first European to reach Asia by sea?", "Vasco da Gama", ["Christopher Columbus", "Leif Erikson", "Marco Polo"]],
+  ["Vasco da Gama sailed from Portugal…", "around the southern tip of Africa to India", ["west across the Atlantic to the Caribbean", "along the Silk Road to China", "north to Greenland"]],
+  ["A caravel is…", "a European boat to travel", ["a Chinese coin", "a desert animal", "a Spanish soldier"]],
+  ["Columbus wanted to find a new sea route to Asia by sailing…", "WEST", ["EAST", "NORTH", "SOUTH"]],
+  ["Where did Columbus actually land in 1492?", "islands in the Caribbean", ["India", "China", "Portugal"]],
+  ["The Old World is…", "Europe, Africa, and Asia", ["North, Central, and South America", "Australia and Antarctica", "only Europe"]],
+  ["The New World is…", "North America, Central America, and South America", ["Europe, Africa, and Asia", "China and India", "Spain and Italy"]],
+  ["The Taíno were…", "a Native American tribe in the Caribbean Islands", ["Spanish soldiers", "Viking sailors", "merchants from Venice"]],
+  ["A colony is…", "a settlement owned by a country far away", ["a type of ship", "a trade route", "a kind of bank"]],
+  ["Which traveled FROM the Americas TO Europe?", "potatoes", ["horses", "wheat", "smallpox"]],
+  ["Which traveled FROM Europe TO the Americas?", "horses", ["turkeys", "corn", "tomatoes"]],
+  ["A conquistador was…", "a Spanish soldier who took gold and land for Spain", ["an Aztec king", "a Portuguese merchant", "a Chinese mapmaker"]],
+  ["What helped the conquistadors defeat the Aztec and Inca?", "all of these: disease, guns and horses, and Native allies", ["only disease", "only horses", "only good luck"]],
+  ["Hernán Cortés defeated which empire, in Mexico?", "the Aztec", ["the Inca", "the Taíno", "the Vikings"]],
+  ["The Inca Empire was in…", "the Andes Mountains of South America", ["Mexico", "the Caribbean", "India"]],
+  ["The Americas are named after…", "Amerigo Vespucci", ["Christopher Columbus", "Marco Polo", "Leif Erikson"]]
+];
+const SPELL = [
+  ["The explorer who sailed west for Spain in 1492", "Christopher Columbus", ["columbus"]],
+  ["The country Vasco da Gama sailed from", "Portugal", ["portugal"]],
+  ["The Portuguese explorer who reached India by sea", "Vasco da Gama", ["vasco da gama", "vascodagama", "da gama"]],
+  ["The continent Italy and Portugal are in", "Europe", ["europe"]],
+  ["Spanish soldiers who conquered the Aztec and Inca", "conquistadors", ["conquistador", "conquistadors"]],
+  ["The sea with the islands where Columbus landed", "Caribbean", ["caribbean"]],
+  ["The trade of animals, food, ideas and disease", "Columbian Exchange", ["columbian exchange"]],
+  ["The merchant from Venice who traveled the Silk Road", "Marco Polo", ["marco polo"]]
+];
+const norm = s => s.toLowerCase().replace(/[^a-z]/g, "");
+function lev(a, b) { const d = Array.from({length: a.length + 1}, (_, i) => [i]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
+let QZ = [], qi = 0, qScore = 0, qMiss = [];
+function quizStart() {
+  QZ = shuffle(MC).slice(0, 15).map(x => ({t: "mc", x})).concat(shuffle(SPELL).slice(0, 6).map(x => ({t: "sp", x})));
+  qi = 0; qScore = 0; qMiss = []; quizShow();
+}
+function quizIntro() {
+  $("#fz").innerHTML = `<h3>Ready to sail?</h3><p>Answer one at a time. Wrong answers show you the right one, and you'll get a list of what to review at the end.</p>${S.best ? `<p class="chip">Your best score: ${S.best}%</p>` : ""}<div class="row"><button class="btn pri" type="button" id="qgo">Start the final voyage</button></div>`;
+  $("#qgo").onclick = quizStart;
+}
+function quizShow() {
+  const it = QZ[qi], pct = Math.round(qi / QZ.length * 100);
+  const head = `<div class="row"><span class="chip">Question ${qi + 1} of ${QZ.length}</span><span class="chip">Score ${qScore}</span></div><div class="bar"><i style="width:${pct}%"></i></div>`;
+  if (it.t === "mc") {
+    const [q, a, wr] = it.x, opts = shuffle([a, ...wr]);
+    $("#fz").innerHTML = head + `<h3>${esc(q)}</h3><div class="opts">${opts.map(o => `<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div class="row"><span class="msg" id="qm"></span><button class="btn pri" type="button" id="qn" hidden>Next</button></div>`;
+    $("#fz .opts").onclick = e => {
+      const b = e.target.closest("button"); if (!b || $("#fz .opts").dataset.done) return;
+      $("#fz .opts").dataset.done = 1;
+      const ok = b.dataset.o === a;
+      $("#fz .opts").querySelectorAll("button").forEach(x => { if (x.dataset.o === a) x.classList.add("right"); else if (x === b) x.classList.add("wrongc"); });
+      if (ok) { qScore++; coins(2, b); $("#qm").textContent = "Correct!"; $("#qm").className = "msg good"; }
+      else { qMiss.push(`${q} → ${a}`); $("#qm").textContent = "The answer is: " + a; $("#qm").className = "msg bad"; }
+      $("#qn").hidden = false; $("#qn").focus();
+    };
+  } else {
+    const [q, a, ok] = it.x;
+    $("#fz").innerHTML = head + `<h3>Spell it! ${esc(q)}</h3><form class="row spell" id="sf"><input id="si" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Type the answer"><button class="btn pri" type="submit">Check</button></form><div class="row"><span class="msg" id="qm"></span><button class="btn pri" type="button" id="qn" hidden>Next</button></div>`;
+    $("#si").focus();
+    $("#sf").onsubmit = e => {
+      e.preventDefault(); if ($("#sf").dataset.done) return;
+      const v = norm($("#si").value); if (!v) return;
+      $("#sf").dataset.done = 1;
+      const exact = ok.some(o => norm(o) === v || norm(a) === v), close = ok.some(o => lev(norm(o), v) <= 2);
+      if (exact) { qScore++; coins(3, $("#si")); $("#qm").textContent = "Perfect spelling!"; $("#qm").className = "msg good"; }
+      else if (close) { qScore += .5; qMiss.push(`Spell: ${a}`); $("#qm").textContent = `So close! It's spelled: ${a}`; $("#qm").className = "msg"; }
+      else { qMiss.push(`${q} → ${a}`); $("#qm").textContent = "The answer is: " + a; $("#qm").className = "msg bad"; }
+      $("#qn").hidden = false; $("#qn").focus();
+    };
+  }
+  $("#qn").onclick = () => { qi++; qi < QZ.length ? quizShow() : quizEnd(); };
+}
+function quizEnd() {
+  const pct = Math.round(qScore / QZ.length * 100);
+  S.best = Math.max(S.best || 0, pct); save();
+  const msg = pct >= 90 ? "Admiral-level! You are ready for that quiz." : pct >= 80 ? "Captain's star earned! Ready to sail." : pct >= 60 ? "Good voyage! Review the list below and sail again." : "Keep practicing. Review the logbook and try again!";
+  $("#fz").innerHTML = `<div class="big">${pct}%</div><h3>${msg}</h3>${qMiss.length ? `<p><b>Review these:</b></p><div class="review">${qMiss.map(x => `<div>${esc(x)}</div>`).join("")}</div>` : "<p>No mistakes at all!</p>"}<div class="row"><button class="btn pri" type="button" id="qa">Sail again</button></div>`;
+  $("#qa").onclick = quizStart;
+  if (pct >= 80) finish("final", $("#fz"));
+}
+quizIntro();
+
+/* ---------- 0 learn ---------- */
+const vb = (w, n, e, s) => { const a = proj(w, n), z = proj(e, s); return [a[0], a[1], z[0] - a[0], z[1] - a[1]]; };
+const LEIF = [[-45.5, 61.2], [-58, 60.5], [-58, 54.5], [-55.5, 51.6]].map(([a, b]) => proj(a, b).map(x => +x.toFixed(1)));
+function miniMap(o) {
+  const v = vb(...o.box), fade = o.fade || [];
+  const land = MAP.f.map(f => {
+    const hl = (o.hl || []).includes(f.n), fd = fade.includes(f.k);
+    return `<path class="k-${f.k}" d="${f.d}" style="${fd ? "opacity:.12" : ""}${hl ? ";stroke:var(--ink);stroke-width:" + (v[2] / 320).toFixed(2) : ""}"/>`;
+  }).join("");
+  const fs = (v[2] / 30).toFixed(1), sw = (v[2] / 180).toFixed(2);
+  let routes = "";
+  for (const r of o.routes || []) {
+    const pts = r === "leif" ? LEIF : ROUTES[r].pts.map(n => P[n]);
+    const col = r === "leif" ? "#7A3FA0" : ROUTES[r].color;
+    routes += `<path d="${smooth(pts)}" fill="none" stroke="${col}" stroke-width="${sw * 1.4}" stroke-dasharray="${sw * 3} ${sw * 2}" stroke-linecap="round"/>`;
+  }
+  const pins = (o.pins || []).map(([t, lon, lat, anchor]) => { const [x, y] = proj(lon, lat); return `<circle cx="${x}" cy="${y}" r="${sw * 1.6}" fill="#fff" stroke="#10262D" stroke-width="${sw * .6}"/><text x="${x + (anchor === "end" ? -sw * 3 : anchor === "middle" ? 0 : sw * 3)}" y="${y - sw * 2.2}" text-anchor="${anchor || "start"}" class="ml" style="font-size:${fs}px;stroke-width:${sw}px">${esc(t)}</text>`; }).join("");
+  const labs = (o.labels || []).map(([t, lon, lat, big]) => { const [x, y] = proj(lon, lat); return `<text x="${x}" y="${y}" text-anchor="middle" class="ml ${big ? "big" : ""}" style="font-size:${big ? fs * 1.35 : fs}px;stroke-width:${sw}px">${esc(t)}</text>`; }).join("");
+  return `<svg class="mini" viewBox="${v.map(x => x.toFixed(1)).join(" ")}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${esc(o.alt || "map")}"><rect x="${v[0]}" y="${v[1]}" width="${v[2]}" height="${v[3]}" fill="var(--sea2)"/><g style="stroke:var(--paper);stroke-width:${(v[2] / 900).toFixed(2)}">${land}</g>${routes}${labs}${pins}</svg>`;
+}
+const ART = {
+  plow: `<svg viewBox="0 0 400 200" class="art2"><text x="100" y="26" class="at">Before</text><text x="300" y="26" class="at">After</text>
+    <path d="M30 150 Q100 140 170 150" stroke="#8B5A2B" stroke-width="8" fill="none"/><path d="M60 150 L110 95 L160 92" stroke="#B5814B" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M60 150 l-14 18 h26z" fill="#B5814B"/><text x="100" y="190" class="as">wooden plow: breaks easily</text>
+    <path d="M230 150 Q300 140 370 150" stroke="#8B5A2B" stroke-width="8" fill="none"/><path d="M260 150 L310 95 L360 92" stroke="#B5814B" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M252 142 l-22 30 h40z" fill="#6E7B85" stroke="#3B444B" stroke-width="3"/><text x="300" y="190" class="as">iron blade: digs deep, lasts</text>
+    <path d="M200 40 V175" stroke="var(--line)" stroke-width="3" stroke-dasharray="6 6"/></svg>`,
+  mill: `<svg viewBox="0 0 400 200" class="art2"><rect x="0" y="150" width="400" height="50" fill="#6FBFD9"/><path d="M0 160 q20 -8 40 0 t40 0 t40 0 t40 0 t40 0" stroke="#fff" stroke-width="3" fill="none"/>
+    <rect x="170" y="70" width="140" height="90" fill="#F2DDB6" stroke="#7A4A26" stroke-width="4"/><path d="M160 72 L240 25 L320 72Z" fill="#D94B2F" stroke="#7A4A26" stroke-width="4" stroke-linejoin="round"/><rect x="225" y="110" width="30" height="50" fill="#7A4A26"/>
+    <g transform="translate(130 125)"><circle r="52" fill="none" stroke="#7A4A26" stroke-width="7"/><circle r="8" fill="#7A4A26"/>${[0, 45, 90, 135].map(a => `<path d="M-52 0H52" stroke="#7A4A26" stroke-width="5" transform="rotate(${a})"/>`).join("")}</g>
+    <text x="330" y="40" class="as" text-anchor="start">water turns</text><text x="330" y="58" class="as" text-anchor="start">the wheel</text><text x="330" y="76" class="as" text-anchor="start">→ grinds grain</text><text x="330" y="94" class="as" text-anchor="start">into flour</text></svg>`,
+  price: `<svg viewBox="0 0 400 200" class="art2">${[0, 1, 2, 3].map(i => `<g transform="translate(${20 + i * 98} 40)"><circle cx="30" cy="22" r="16" fill="#F2C9A0" stroke="#7A4A26" stroke-width="3"/><path d="M6 90 q24 -60 48 0z" fill="${["#0B6E79", "#D94B2F", "#7A3FA0", "#1A8A5E"][i]}"/><text x="30" y="118" class="as">${["China", "Persia", "Arabia", "Venice"][i]}</text><text x="30" y="150" class="at" style="fill:#B07800">${2 ** i} gold</text></g>${i < 3 ? `<path d="M${78 + i * 98} 70 h30 l-8 -6 m8 6 l-8 6" stroke="var(--ink)" stroke-width="3" fill="none"/>` : ""}`).join("")}<text x="200" y="20" class="as">each merchant adds a profit, so the price keeps growing</text></svg>`,
+  bank: `<svg viewBox="0 0 400 200" class="art2"><g transform="translate(20 50)"><path d="M10 100 q-10 -70 50 -80 q60 10 50 80z" fill="#C9A36B" stroke="#7A4A26" stroke-width="3"/><text x="60" y="80" class="at">gold</text><text x="60" y="130" class="as">heavy, easy to steal</text></g>
+    <path d="M150 100 h40 l-10 -8 m10 8 l-10 8" stroke="var(--ink)" stroke-width="4" fill="none"/>
+    <g transform="translate(200 40)"><path d="M0 40 L50 10 L100 40Z" fill="#0B6E79"/><rect x="8" y="40" width="84" height="70" fill="#E3F1F0" stroke="#0B6E79" stroke-width="3"/>${[20, 45, 70].map(x => `<rect x="${x}" y="48" width="10" height="54" fill="#0B6E79"/>`).join("")}<text x="50" y="135" class="as">bank keeps it safe</text></g>
+    <path d="M308 100 h20 l-8 -8 m8 8 l-8 8" stroke="var(--ink)" stroke-width="4" fill="none"/>
+    <g transform="translate(335 70)"><rect width="56" height="34" rx="4" fill="#FFF6E0" stroke="#1A8A5E" stroke-width="3"/><text x="28" y="23" class="as" fill="#1A8A5E">paper</text><text x="28" y="60" class="as">light!</text></g></svg>`,
+  salt: `<svg viewBox="0 0 400 200" class="art2"><path d="M200 40 V150 M110 60 H290" stroke="#7A4A26" stroke-width="6" stroke-linecap="round"/><path d="M160 170 h80 l-40 -25z" fill="#7A4A26"/>
+    <path d="M110 60 l-35 50 h70z M290 60 l-35 50 h70z" fill="none" stroke="#7A4A26" stroke-width="3"/>
+    <rect x="80" y="88" width="60" height="22" rx="3" fill="#F7F7F2" stroke="#9AA" stroke-width="2"/><text x="110" y="135" class="at">salt</text>
+    <path d="M262 108 l10 -20 h36 l10 20z" fill="#F2B941" stroke="#B07800" stroke-width="3"/><text x="290" y="135" class="at">gold</text>
+    <text x="200" y="22" class="as">salt was worth as much as gold!</text></svg>`,
+  caravel: `<svg viewBox="0 0 400 200" class="art2"><rect y="160" width="400" height="40" fill="#6FBFD9"/><path d="M110 140 H290 L272 168 H128Z" fill="#7A4A26"/><path d="M200 140 V30 M150 140 V60 M255 140 V70" stroke="#4A2A12" stroke-width="5"/>
+    <path d="M202 36 L262 132 H202Z M152 66 L196 132 H152Z M257 76 L292 132 H257Z" fill="#FFF6E0" stroke="#4A2A12" stroke-width="3" stroke-linejoin="round"/>
+    <text x="320" y="60" class="as" text-anchor="start">triangle sails:</text><text x="320" y="78" class="as" text-anchor="start">can sail into</text><text x="320" y="96" class="as" text-anchor="start">the wind</text>
+    <text x="70" y="110" class="as" text-anchor="end">small, light</text><text x="70" y="128" class="as" text-anchor="end">and fast</text></svg>`,
+  exchange: `<svg viewBox="0 0 400 200" class="art2"><text x="40" y="30" class="at" text-anchor="start">Europe</text><text x="360" y="30" class="at" text-anchor="end">Americas</text>
+    <path d="M60 70 H330 l-12 -8 m12 8 l-12 8" stroke="#D94B2F" stroke-width="5" fill="none"/><text x="195" y="60" class="as">horses · cows · pigs · wheat · iron · smallpox</text>
+    <path d="M340 140 H70 l12 -8 m-12 8 l12 8" stroke="#1A8A5E" stroke-width="5" fill="none"/><text x="205" y="130" class="as">corn · potatoes · tomatoes · turkeys · chocolate</text>
+    <text x="200" y="185" class="as">animals, food, ideas and disease crossed the Atlantic Ocean</text></svg>`,
+  why: `<svg viewBox="0 0 400 200" class="art2">${[["disease", "#C22F45"], ["guns, steel, armor", "#3B444B"], ["horses", "#B5651D"], ["Native allies", "#0B6E79"]].map(([t, c], i) => `<g transform="translate(${10 + i * 97} 40)"><circle cx="44" cy="44" r="40" fill="${c}"/><text x="44" y="54" class="at" fill="#fff" style="font-size:26px">${i + 1}</text><text x="44" y="112" class="as">${t}</text></g>`).join("")}<text x="200" y="22" class="as">4 reasons the conquistadors won</text></svg>`
+};
+const LESSONS = [
+  {t: "The Middle Ages", hook: "Imagine living 800 years ago with no cars, no phones and no grocery stores. How would you get food?", slides: [
+    {v: {art: "timeline"}, h: "A time called the Middle Ages", x: "The <b>Middle Ages</b> is the time in history between the years <b>500 and 1500</b>. Most people in Europe were farmers who grew their own food. Farming was hard work, so people invented new tools to help."},
+    {v: {art: "plow"}, h: "What is technology?", x: "<b>Technology</b> is a new tool that solves a problem or makes life easier. In the 1100s, farmers switched from wooden plows, which broke easily, to strong <b>iron plows</b> that dug deep into the soil. More food could grow!"},
+    {v: {art: "mill"}, h: "Water does the work", x: "Grinding grain into flour by hand took hours. <b>Water mills</b> used a river to turn a big wheel, and the wheel turned heavy stones that ground the grain. That's technology too."},
+    {v: {map: {box: [-80, 72, 20, 40], routes: ["leif"], pins: [["Greenland", -45.5, 63], ["Newfoundland", -55.5, 51.6, "end"]], labels: [["North America", -95, 52, 1], ["Europe", 8, 55, 1]], alt: "Leif Erikson's route from Greenland to North America"}}, h: "A Viking surprise", x: "Around the year <b>1000</b>, a Viking named <b>Leif Erikson</b> sailed from Greenland to North America. That was almost 500 years before Columbus! But most of Europe never heard about it."}
+  ], check: [
+    ["The Middle Ages were between the years…", "500 and 1500", ["1500 and 2000", "100 and 300", "1800 and 1900"], "Middle Ages = 500 to 1500. Think: they're in the middle, between ancient times and modern times."],
+    ["Which is an example of Middle Ages technology?", "a water mill that grinds grain", ["a cell phone", "a car", "a TV"], "Water mills and iron plows were the new technology that made farm life easier."],
+    ["Who reached North America LONG before Columbus?", "Leif Erikson, a Viking", ["Marco Polo", "Vasco da Gama", "Kublai Khan"], "Leif Erikson sailed from Greenland around the year 1000."]
+  ]},
+  {t: "Merchants and the Silk Road", hook: "If you wanted silk from China but lived in Italy, how would you get it?", slides: [
+    {v: {art: "price"}, h: "Meet the merchants", x: "A <b>merchant</b> is a person who buys, sells and trades items to make a living (earn money). Merchants traded <b>spices</b>, <b>silk cloth</b>, perfume, medicine, fur and lumber."},
+    {v: {map: {box: [-15, 60, 130, 15], routes: ["silk"], labels: [["EUROPE", 15, 52, 1], ["ASIA", 85, 50, 1]], pins: [["China", 112, 36]], alt: "The Silk Road from Europe to China"}}, h: "The Silk Road", x: "The <b>Silk Road</b> was <b>4,000 miles of trade routes connecting Europe and Asia</b>. It was named after silk, the soft, shiny cloth that only China knew how to make."},
+    {v: {art: "price"}, h: "Why was everything so expensive?", x: "The road crossed hot deserts and high mountains, and robbers waited along the way. Most goods were passed from merchant to merchant, and <b>each one raised the price</b>. By the time pepper reached Europe, it cost a fortune!"}
+  ], check: [
+    ["A merchant is a person who…", "buys, sells and trades items to earn money", ["fights in wars", "makes maps", "grows wheat"], "Merchants earn a living by trading goods."],
+    ["The Silk Road connected…", "Europe and Asia", ["Europe and the Americas", "Africa and Australia", "Spain and Portugal"], "4,000 miles of trade routes connecting Europe and Asia."],
+    ["Why did goods from Asia cost so much in Europe?", "Many merchants each added to the price on the long trip", ["Asia charged a tax on silk only", "Ships were free", "Nobody wanted them"], "Every merchant along the long, dangerous road added a profit."]
+  ]},
+  {t: "Marco Polo's adventure", hook: "Would you go on a trip that lasted 24 years?", slides: [
+    {v: {map: {box: [-5, 58, 125, 18], routes: ["silk"], pins: [["Venice, Italy", 12.3, 45.4, "middle"], ["Beijing, China", 116.4, 39.9, "end"]], labels: [["ITALY", 12.5, 42, 0]], alt: "Marco Polo's route from Venice to Beijing"}}, h: "From Venice to China", x: "<b>Marco Polo</b> was a merchant from <b>Venice, Italy</b>. In <b>1271</b>, when he was 17, he set out with his father and uncle along the <b>Silk Road</b>. It took about 3 years to reach China!"},
+    {v: {map: {box: [70, 55, 140, 15], hl: ["China"], pins: [["Kublai Khan's court", 116.4, 39.9, "end"]], labels: [["CHINA", 102, 33, 1]], alt: "China"}}, h: "Amazing China", x: "He worked for China's great ruler, <b>Kublai Khan</b>, for about 17 years. He was amazed by <b>Chinese technology</b>: <b>paper money</b>, <b>burning coal for heat</b>, and a <b>postal system</b> to mail letters. Europe had none of these yet!"},
+    {v: {art: "book"}, h: "The Book of Marvels", x: "Back home, Marco Polo told his stories to a writer named <b>Rustichello</b>, who wrote them down. <b>The Book of Marvels</b> is a record of Marco Polo's travels from Europe to Asia along the Silk Road. It described Asia's riches and geography, helped mapmakers, and made explorers dream of Asia. <b>Columbus owned a copy!</b>"}
+  ], check: [
+    ["Which merchant famously traveled the Silk Road?", "Marco Polo", ["Leif Erikson", "Christopher Columbus", "Rustichello"], "Marco Polo, from Venice, Italy."],
+    ["Which was a Chinese technology Marco Polo saw?", "paper money", ["the telephone", "iron plows", "caravels"], "Paper money, burning coal for heat, and a postal system."],
+    ["The Book of Marvels is about…", "Marco Polo's travels from Europe to Asia", ["Columbus's voyage", "the Aztec Empire", "Viking ships"], "Rustichello wrote down Marco Polo's journey."]
+  ]},
+  {t: "Money, salt and gold", hook: "Would you walk 1,000 miles with a heavy bag of gold coins on your back?", slides: [
+    {v: {art: "bank"}, h: "Why Europe needed banks", x: "Traders carried gold coins, but there were <b>2 problems</b>: 1) it was <b>not safe</b>, because robbers could steal it, and 2) gold coins are <b>very heavy</b>. <b>Banks</b> stored money safely and <b>exchanged heavy coins for paper money</b>, which was easy to carry."},
+    {v: {map: {box: [-20, 38, 45, -5], hl: [], labels: [["AFRICA", 15, 10, 1], ["Sahara Desert", 5, 23, 0]], pins: [["salt mines", -5, 23, "end"], ["gold", -9, 12, "end"]], alt: "West Africa"}}, h: "Africa's treasures", x: "Africa's most important <b>natural resources</b> were <b>salt and gold</b>. Merchants crossed the Sahara Desert with camel caravans to trade them."},
+    {v: {art: "salt"}, h: "Why was salt so important?", x: "There were no refrigerators! Salt <b>preserved meat</b> so it didn't spoil, and it <b>gave food flavor</b>. People needed it so badly that salt was sometimes traded for the same amount of gold."}
+  ], check: [
+    ["Why did banks become necessary?", "Gold was heavy and unsafe to carry", ["People wanted to buy ships", "Kings needed castles", "Salt was too salty"], "Banks kept money safe and traded heavy coins for paper money."],
+    ["What were Africa's two great natural resources?", "salt and gold", ["silk and spices", "corn and potatoes", "iron and coal"], "Salt and gold!"],
+    ["Why was salt so important in the Middle Ages?", "It preserved meat and flavored food", ["It made paper money", "It powered water mills", "It was used to build roads"], "No refrigerators, so salt kept meat from spoiling."]
+  ]},
+  {t: "Caravels and Vasco da Gama", hook: "What if you could skip the dangerous Silk Road and sail straight to the spices?", slides: [
+    {v: {art: "price"}, h: "Why Portugal wanted a SEA route", x: "The land route to Asia was long, slow and dangerous, and every merchant raised the price. <b>Portugal</b> wanted its own <b>sea route to India</b>. Ships could carry far more spices, and the Portuguese could buy straight from Asia."},
+    {v: {art: "caravel"}, h: "The caravel", x: "A <b>caravel</b> is a <b>European boat to travel</b>. It was small, light and fast, and its triangle sails could even sail against the wind. That made long ocean trips possible."},
+    {v: {map: {box: [-40, 50, 90, -42], routes: ["gama"], hl: ["Portugal", "India"], pins: [["Portugal", -9.1, 38.7, "end"], ["Cape of Good Hope", 18.5, -34.4, "middle"], ["India", 75.8, 11.25]], labels: [["AFRICA", 20, 5, 1], ["Atlantic Ocean", -25, -15, 0], ["Indian Ocean", 70, -15, 0]], alt: "Vasco da Gama's route"}}, h: "Vasco da Gama's voyage", x: "In <b>1497</b>, <b>Vasco da Gama</b> sailed from <b>Portugal</b>, down the coast of Africa, <b>around the southern tip of Africa</b>, and across the Indian Ocean. In <b>1498</b> he reached <b>India</b>. He was the <b>first European to reach Asia by sea</b>!"},
+    {v: {map: {box: [-30, 65, 150, -10], hl: ["Italy", "Portugal", "China", "India"], labels: [["EUROPE", 20, 54, 1], ["ASIA", 90, 52, 1], ["AFRICA", 20, 8, 1]], pins: [["Portugal", -8, 39.6, "middle"], ["Italy", 12.5, 42.5], ["China", 104, 34], ["India", 78.5, 21]], alt: "Continents and countries"}}, h: "Continents and countries", x: "A <b>continent</b> is one of the <b>7 large land masses</b> on Earth, like Europe, Asia and Africa. A <b>country</b> is an area of land with its own borders and government, found <b>inside</b> a continent. Italy and Portugal are countries in Europe. China and India are countries in Asia."}
+  ], check: [
+    ["Who was the first European to reach Asia by sea?", "Vasco da Gama", ["Christopher Columbus", "Marco Polo", "Leif Erikson"], "Vasco da Gama reached India in 1498."],
+    ["How did da Gama get from Portugal to India?", "He sailed around the southern tip of Africa", ["He walked the Silk Road", "He sailed west across the Atlantic", "He flew"], "Portugal → around Africa → India."],
+    ["Italy is a ___, and Europe is a ___.", "country, continent", ["continent, country", "city, ocean", "ocean, country"], "Countries are inside continents."]
+  ]},
+  {t: "Columbus and the New World", hook: "If the Earth is round, could you reach the East by sailing West?", slides: [
+    {v: {map: {box: [-95, 50, 20, 5], routes: ["col"], pins: [["Spain", -6.9, 37.2], ["Caribbean islands", -74.5, 24.1, "middle"]], labels: [["Atlantic Ocean", -45, 32, 0]], alt: "Columbus's 1492 voyage"}}, h: "Sail WEST to reach the East", x: "<b>Christopher Columbus</b> wanted to find a <b>NEW sea route to Asia by traveling WEST</b>. Spain's king and queen paid for his trip. In <b>1492</b> he sailed with three ships: the Niña, the Pinta and the Santa María."},
+    {v: {map: {box: [-90, 30, -60, 15], pins: [["Bahamas", -76, 24.5], ["Hispaniola", -71, 19, "middle"], ["Cuba", -79, 21.8, "end"]], labels: [["Caribbean Sea", -73, 15.8, 0]], alt: "The Caribbean islands"}}, h: "Where did he really land?", x: "Columbus landed on <b>islands in the Caribbean</b> and met the <b>Taíno</b>, a Native American people of the Caribbean Islands. He was searching for silk, spices and <b>gold</b>. He believed he was near Asia (the \"Indies\"), so he called the people \"Indians.\" But he <b>never reached Asia</b>!"},
+    {v: {map: {box: [-170, 80, 180, -57], fade: ["na", "sa", "oc"], labels: [["Old World", 60, 45, 1], ["?", -100, 45, 1], ["?", -60, -12, 1]], alt: "World in 1492 with the Americas unknown"}}, h: "Old World and New World", x: "The <b>Old World</b> is <b>Europe, Africa and Asia</b>, the lands Europeans already knew. The <b>New World</b> is <b>North America, Central America and South America</b>. A 1492 map shows Europe, Asia, Africa and the Atlantic and Indian Oceans, but no Americas, Australia, Antarctica or Pacific Ocean."},
+    {v: {map: {box: [-170, 80, 180, -57], labels: [["New World", -85, 30, 1], ["Old World", 60, 45, 1]], alt: "Old World and New World"}}, h: "Who named America?", x: "An explorer named <b>Amerigo Vespucci</b> realized these lands were not Asia at all. \"Columbus found a whole New World!\" The <b>Americas are named after Amerigo</b>."}
+  ], check: [
+    ["Did Columbus make it to India, Asia?", "No, he reached islands in the Caribbean", ["Yes, he reached India", "Yes, he reached China", "No, he never left Spain"], "He thought he was in Asia, but he was in the Americas."],
+    ["Columbus wanted a new sea route to Asia by sailing…", "WEST", ["EAST", "NORTH", "SOUTH"], "West, across the Atlantic Ocean."],
+    ["The New World is…", "North America, Central America and South America", ["Europe, Africa and Asia", "China and India", "only Spain"], "Old World = Europe, Africa, Asia. New World = the Americas."],
+    ["The Taíno were…", "a Native American tribe of the Caribbean Islands", ["Spanish soldiers", "Viking sailors", "Italian merchants"], "The first people Columbus met."]
+  ]},
+  {t: "Colonies and the Columbian Exchange", hook: "What do pizza sauce, French fries and chocolate have in common? None existed in Europe before 1492!", slides: [
+    {v: {map: {box: [-90, 30, -60, 15], hl: [], pins: [["Spanish colony", -71, 19, "middle"]], labels: [["Caribbean Sea", -73, 15.8, 0]], alt: "Spain's first colonies"}}, h: "Colonies", x: "A <b>colony</b> is a <b>settlement or town owned by a country far away</b>. Spain claimed the Caribbean islands, like Hispaniola, and built colonies there, ruled from Spain across the ocean."},
+    {v: {art: "exchange"}, h: "The Columbian Exchange", x: "The <b>Columbian Exchange</b> is the trade of <b>animals, food, ideas and disease</b> between Europe and the Americas. From Europe came horses, cows, pigs, wheat, sugar, iron tools and germs. From the Americas came corn, potatoes, tomatoes, peppers, peanuts, turkeys and chocolate."},
+    {v: {art: "exchange"}, h: "The good and the bad", x: "<b>Positive:</b> new foods like potatoes and corn gave Europeans more nutrition, so the <b>population grew</b>. <b>Negative:</b> diseases like <b>smallpox</b> were new to Native Americans, whose bodies had no protection. Disease killed <b>millions</b> of Native Americans."}
+  ], check: [
+    ["A colony is…", "a settlement owned by a country far away", ["a type of ship", "a trade route", "a kind of food"], "Like Spain's settlements in the Caribbean."],
+    ["Which traveled FROM the Americas TO Europe?", "potatoes", ["horses", "wheat", "smallpox"], "Potatoes, corn, tomatoes and chocolate all came from the Americas."],
+    ["What was a negative change in the Americas?", "Diseases like smallpox killed millions of Native Americans", ["Too many potatoes", "Horses arrived", "People ate more chocolate"], "Native Americans had never faced these germs."]
+  ]},
+  {t: "Conquistadors, the Aztec and the Inca", hook: "How could a few hundred soldiers defeat empires with millions of people?", slides: [
+    {v: {map: {box: [-120, 35, -30, -30], hl: ["Mexico", "Peru"], pins: [["Aztec Empire (Mexico)", -99.1, 19.4], ["Inca Empire (Andes)", -72, -13.5]], labels: [["SOUTH AMERICA", -52, -22, 0]], alt: "Aztec and Inca empires"}}, h: "Two great empires", x: "The <b>Aztec Empire</b> was in <b>Mexico</b>, with an amazing capital city, Tenochtitlan, built on a lake. The <b>Inca Empire</b> stretched along the <b>Andes Mountains</b> of South America, with thousands of miles of stone roads."},
+    {v: {map: {box: [-120, 35, -30, -30], hl: ["Mexico", "Peru"], pins: [["Cortés, 1521", -99.1, 19.4], ["Pizarro, 1532", -72, -13.5]], alt: "Conquistadors"}}, h: "The conquistadors", x: "A <b>conquistador</b> was a <b>Spanish soldier whose job was to raid, destroy, and take gold and land for Spain</b>. <b>Hernán Cortés</b> defeated the Aztec in <b>1521</b>. <b>Francisco Pizarro</b> defeated the Inca in <b>1532</b>."},
+    {v: {art: "why"}, h: "How did they win?", x: "1) <b>Disease</b>: smallpox had already made many Native people sick or killed them. 2) <b>Weapons</b>: guns, cannons, steel swords and armor. 3) <b>Horses</b>, which Native Americans had never seen. 4) <b>Native allies</b>: groups who were enemies of the Aztec and Inca helped the Spanish."},
+    {v: {art: "why"}, h: "What happened afterward", x: "Spain took huge amounts of <b>gold and silver</b> and grew rich. Cities were destroyed, and Mexico City was built on top of Tenochtitlan. Spain ruled the land as <b>colonies</b> for about 300 years. Millions of Native people died from disease and war. Many were <b>forced to work</b> in mines and on farms, and the Spanish brought <b>enslaved Africans</b> to work too. The Spanish language and Catholic religion spread."}
+  ], check: [
+    ["A conquistador was…", "a Spanish soldier who took gold and land for Spain", ["an Aztec king", "a Portuguese merchant", "a Viking"], "Cortés and Pizarro were conquistadors."],
+    ["Which helped the conquistadors win?", "All of these: disease, weapons and horses, and Native allies", ["Only luck", "Only horses", "Only ships"], "Remember the 4 reasons!"],
+    ["After the empires fell, what did Spain take?", "gold and silver", ["salt and silk", "corn only", "paper money"], "Spain became rich from American gold and silver."]
+  ]}
+];
+ART.timeline = `<svg viewBox="0 0 400 200" class="art2"><rect x="30" y="92" width="340" height="16" rx="8" fill="#F2B941"/><text x="200" y="74" class="at">the Middle Ages: 500 to 1500</text>
+  ${[[500, "500", "begins"], [1000, "1000", "Leif Erikson"], [1271, "1271", "Marco Polo"], [1492, "1492", "Columbus"]].map(([y, a, b], i) => { const x = 30 + (y - 500) / 1000 * 340; return `<circle cx="${x}" cy="100" r="9" fill="#fff" stroke="#10262D" stroke-width="3"/><text x="${x}" y="${i % 2 ? 140 : 140}" class="as">${a}</text><text x="${x}" y="158" class="as" style="font-weight:600">${b}</text>`; }).join("")}</svg>`;
+ART.book = `<svg viewBox="0 0 400 200" class="art2"><path d="M60 40 h130 q10 0 10 10 v120 q0 -8 -10 -8 H60z" fill="#FFF6E0" stroke="#7A4A26" stroke-width="4"/><path d="M340 40 H210 q-10 0 -10 10 v120 q0 -8 10 -8 H340z" fill="#FFF6E0" stroke="#7A4A26" stroke-width="4"/>
+  <text x="125" y="80" class="at">The Book</text><text x="125" y="105" class="at">of Marvels</text><path d="M225 70 h95 M225 90 h95 M225 110 h80 M225 130 h95" stroke="#C9A36B" stroke-width="5" stroke-linecap="round"/><text x="200" y="195" class="as">Marco Polo's stories, written by Rustichello</text></svg>`;
+
+let lc = 0, ls = 0;
+if (!S.learn) S.learn = {};
+function learnNav() {
+  $("#chaps").innerHTML = LESSONS.map((L2, i) => `<button type="button" data-c="${i}" aria-current="${i === lc}"><span class="n">${S.learn[i] ? "★" : i + 1}</span>${esc(L2.t)}</button>`).join("");
+}
+function learnShow() {
+  const L2 = LESSONS[lc], n = L2.slides.length;
+  learnNav();
+  const dots = Array.from({length: n + 1}, (_, i) => `<i class="${i === ls ? "on" : i < ls ? "past" : ""}"></i>`).join("");
+  let body;
+  if (ls < n) {
+    const sl = L2.slides[ls];
+    body = (ls === 0 ? `<div class="vid"><button class="btn pri" type="button" id="vbtn"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>Watch the chapter video (about 2 minutes)</button><video id="vplay" controls playsinline preload="none" poster="videos/chapter-${lc + 1}.jpg" src="videos/chapter-${lc + 1}.mp4" hidden></video></div>` : "") +
+      `<div class="vis">${sl.v.map ? miniMap(sl.v.map) : ART[sl.v.art]}</div>
+      ${ls === 0 ? `<p class="hook">${esc(L2.hook)}</p>` : ""}
+      <h3>${esc(sl.h)}</h3><p class="lx">${sl.x}</p>`;
+  } else {
+    body = `<h3>Check your understanding</h3><p class="lx">Answer these to earn this chapter's star.</p><div class="checks">${L2.check.map((c, i) => `<div class="ck" data-q="${i}"><p><b>${i + 1}. ${esc(c[0])}</b></p><div class="opts">${shuffle([c[1], ...c[2]]).map(o => `<button type="button" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><p class="msg"></p></div>`).join("")}</div>`;
+  }
+  $("#lstage").innerHTML = `<div class="ltop"><span class="chip">Chapter ${lc + 1} of ${LESSONS.length}</span><h2>${esc(L2.t)}</h2></div>${body}
+    <div class="dots">${dots}</div>
+    <div class="row lnav"><button class="btn" type="button" id="lback" ${lc === 0 && ls === 0 ? "disabled" : ""}>Back</button>
+    ${ls < n ? `<button class="btn pri" type="button" id="lnext">${ls === n - 1 ? "Check what I learned" : "Next"}</button>` : lc < LESSONS.length - 1 ? `<button class="btn pri" type="button" id="lnext">Next chapter</button>` : `<button class="btn pri" type="button" id="lnext">Go practice: Story cards</button>`}</div>`;
+  if ($("#vbtn")) $("#vbtn").onclick = () => { const v = $("#vplay"); v.hidden = false; $("#vbtn").hidden = true; const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); if (!S["vid" + lc]) { S["vid" + lc] = 1; coins(3, v); } };
+  $("#lback").onclick = () => { if (ls > 0) ls--; else if (lc > 0) { lc--; ls = LESSONS[lc].slides.length; } learnShow(); };
+  $("#lnext").onclick = () => { if (ls < n) ls++; else if (lc < LESSONS.length - 1) { lc++; ls = 0; } else { go("log"); return; } learnShow(); $("#lstage").scrollIntoView({behavior: "smooth", block: "start"}); };
+  const checks = $("#lstage .checks");
+  if (checks) checks.onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const box = b.closest(".ck"), c = L2.check[+box.dataset.q], m = box.querySelector(".msg");
+    if (box.dataset.done) return;
+    if (b.dataset.o === c[1]) {
+      b.classList.add("right"); box.dataset.done = 1; m.textContent = "Yes! " + c[3]; m.className = "msg good";
+      coins(box.dataset.miss ? 1 : 2, b);
+      if ([...checks.querySelectorAll(".ck")].every(x => x.dataset.done) && !S.learn[lc]) {
+        S.learn[lc] = 1; save(); coins(5, b); learnNav();
+        if (Object.keys(S.learn).length >= LESSONS.length) finish("learn", b);
+      }
+    } else {
+      b.classList.add("wrongc"); box.dataset.miss = 1; m.textContent = "Not quite. Hint: " + c[3]; m.className = "msg bad";
+    }
+  };
+}
+$("#chaps").addEventListener("click", e => { const b = e.target.closest("[data-c]"); if (!b) return; lc = +b.dataset.c; ls = 0; learnShow(); });
+document.addEventListener("keydown", e => { if (S.tab !== "learn" || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return; if (e.key === "ArrowRight" && $("#lnext")) $("#lnext").click(); if (e.key === "ArrowLeft" && $("#lback") && !$("#lback").disabled) $("#lback").click(); });
+learnShow();
+
+/* ---------- start ---------- */
+showCoins(); seenUpdate(); orderGame();
+go(TABS.some(t => t[0] === S.tab) ? S.tab : "learn");
+}
+</script>
+</body>
+</html>
