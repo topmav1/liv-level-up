@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Energy Quest</title>
+<meta name="claude:search" content="A game-style 5th grade science lesson on energy flow in ecosystems (Chapter 2 Section 1): producers and photosynthesis, consumers (herbivore, carnivore, omnivore, scavenger), decomposers, food chains, food webs and the energy pyramid. Seven illustrated teach-first chapters with check questions, then a sorting game, food chain builder, interactive food web detective, energy pyramid builder, kernel-to-expanded sentence lab and a final quiz, earning energy bolts. Leafy green and sunny yellow colors.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#F5FAF0,#0E1A10);--paper:light-dark(#FFFFFF,#16261A);--ink:light-dark(#15291A,#EAF5EC);--muted:light-dark(#53685A,#A7BEAD);
+  --line:light-dark(#D3E6D2,#2A4430);--leaf:light-dark(#2D7D46,#1F6A39);--leaf2:light-dark(#CDEBD2,#1E3D25);--sun:#FFC93C;--sun-ink:#3A2A00;
+  --coral:light-dark(#D9502F,#FF7A5C);--good:light-dark(#1A8A5E,#3CC79D);--bad:light-dark(#C22F45,#FF6B81);--chip:light-dark(#E8F4E6,#1F3524);
+  --sky:light-dark(#E3F3FB,#132A33);
+  --f-d:"Fredoka","Trebuchet MS",system-ui,sans-serif;--f-b:"Nunito","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-b);overflow-x:clip}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.15;text-wrap:balance}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.hero{background:var(--leaf);color:#fff;padding:20px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left))}
+.hero .in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:end}
+.hero h1{font-size:clamp(2rem,6vw,3.1rem)}
+.hero .sub{color:#DDF2E0;margin-top:6px;max-width:44ch}
+.hero .txt{padding-bottom:18px;display:grid;gap:12px}
+.purse{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bolt{display:inline-flex;align-items:center;gap:6px;background:var(--sun);color:var(--sun-ink);border-radius:999px;padding:4px 14px 4px 8px;font-weight:800;font-family:var(--f-d);font-size:1.1rem}
+.rank{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 12px;font-weight:700}
+.hero svg{width:100%;height:auto;display:block}
+.nav{max-width:1000px;margin:0 auto;padding:8px 0 14px;display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin}
+.nav button{flex:none;border:0;border-radius:999px;padding:6px 12px 6px 6px;background:rgba(255,255,255,.15);color:#fff;font-weight:800;font-size:.92rem;display:flex;gap:6px;align-items:center;min-height:42px}
+.nav button .n{width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-family:var(--f-d)}
+.nav button.on{background:#fff;color:var(--leaf)}
+.nav button.on .n{background:var(--leaf);color:#fff}
+.nav button.done .n{background:var(--sun);color:var(--sun-ink)}
+main{max-width:1000px;margin:0 auto;padding:20px max(14px,env(safe-area-inset-right)) 60px max(14px,env(safe-area-inset-left))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:14px}
+.mhead{display:grid;gap:4px;margin-bottom:14px}
+.mhead .k{font:700 .85rem var(--f-d);letter-spacing:.06em;text-transform:uppercase;color:var(--leaf)}
+:root .mhead .k{color:light-dark(#2D7D46,#7FD49A)}
+.mhead h2{font-size:clamp(1.5rem,4vw,2rem)}
+.mhead p{color:var(--muted)}
+.btn{border:0;border-radius:12px;padding:10px 18px;font-weight:800;background:var(--leaf);color:#fff;min-height:44px}
+.btn.alt{background:var(--chip);color:var(--ink)}
+.btn.sun{background:var(--sun);color:var(--sun-ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.spread{justify-content:space-between}
+/* chapters */
+.chap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+.chap .pic{background:#E3F3FB;border-radius:14px;overflow:hidden}
+.chap .pic svg{display:block;width:100%;height:auto}
+.chap .words{display:grid;gap:10px}
+.chap h3{font-size:1.5rem}
+.vocab{background:var(--chip);border-left:5px solid var(--sun);padding:10px 12px;border-radius:10px}
+.vocab b{font-family:var(--f-d)}
+.fun{font-size:.95rem;color:var(--muted)}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);background:var(--paper);font-weight:800}
+.dots button.on{border-color:var(--leaf);background:var(--leaf);color:#fff}
+.dots button.ok{border-color:var(--sun)}
+/* questions */
+.q{display:grid;gap:10px;border-top:2px dashed var(--line);padding-top:14px}
+.q .ask{font-weight:800}
+.opts{display:grid;gap:8px}
+.opt{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;text-align:left;font-weight:700;min-height:46px}
+.opt:hover:not(:disabled){border-color:var(--leaf)}
+.opt.right{border-color:var(--good);background:color-mix(in srgb,var(--good) 14%,var(--paper))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--paper))}
+.fb{font-weight:700;padding:8px 12px;border-radius:10px}
+.fb.good{background:color-mix(in srgb,var(--good) 15%,transparent)}
+.fb.bad{background:color-mix(in srgb,var(--bad) 12%,transparent)}
+/* sort */
+.tray{display:flex;flex-wrap:wrap;gap:8px;min-height:60px}
+.tok{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:6px 12px;font-weight:800;display:flex;gap:6px;align-items:center;min-height:46px}
+.tok .e{font-size:1.5rem;line-height:1}
+.tok.sel{border-color:var(--sun);box-shadow:0 0 0 3px var(--sun)}
+.tok.right{border-color:var(--good)}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.bin{border:2px dashed var(--line);border-radius:14px;padding:10px;min-height:96px;background:var(--paper);text-align:left;display:grid;align-content:start;gap:6px}
+.bin h4{margin:0;font:700 1.05rem var(--f-d)}
+.bin small{color:var(--muted);font-weight:600;line-height:1.3}
+.bin .got{display:flex;flex-wrap:wrap;gap:4px;font-size:1.4rem}
+.bin.ready{border-color:var(--sun);border-style:solid}
+.bin.flash{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* chain */
+.chainline{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:64px;background:var(--sky);border-radius:14px;padding:10px}
+.chainline .slot{display:flex;flex-direction:column;align-items:center;font-weight:800;font-size:.85rem;background:var(--paper);border-radius:12px;padding:6px 10px;border:2px solid var(--line)}
+.chainline .slot .e{font-size:1.8rem;line-height:1.1}
+.chainline .arr{font-size:1.4rem;color:var(--coral);font-weight:900}
+.lvl{font-size:.72rem;color:var(--muted);font-weight:700}
+/* web */
+.webwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+.webbox{background:var(--sky);border-radius:14px;overflow:hidden;touch-action:manipulation}
+.webbox svg{display:block;width:100%;height:auto}
+.node{cursor:pointer}
+.node circle{fill:var(--paper);stroke:var(--line);stroke-width:3}
+.node.pick circle{stroke:var(--sun);stroke-width:6}
+.node.hl circle{stroke:var(--leaf);stroke-width:5}
+.node.right circle{stroke:var(--good);stroke-width:6}
+.node.wrong circle{stroke:var(--bad);stroke-width:6}
+.node text.lab{font:800 13px var(--f-b);fill:var(--ink)}
+.edge{stroke:light-dark(#6F8F77,#7FA389);stroke-width:2.5;fill:none;opacity:.75}
+.edge.in{stroke:var(--coral);stroke-width:4;opacity:1}
+.edge.out{stroke:var(--leaf);stroke-width:4;opacity:1}
+:root .edge.out{stroke:light-dark(#2D7D46,#7FD49A)}
+.info{background:var(--chip);border-radius:12px;padding:10px 12px;font-weight:700}
+/* pyramid */
+.pyr{display:grid;gap:4px;justify-items:center;margin:6px 0}
+.pyr .tier{border:0;color:var(--ink);background:var(--leaf2);border-radius:8px;min-height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:800;padding:4px 8px;text-align:center}
+.pyr .tier .t{font-size:.75rem;color:var(--muted);display:block}
+.pyr .tier.ready{outline:3px solid var(--sun)}
+.pyr .tier.ok{background:color-mix(in srgb,var(--good) 25%,var(--paper))}
+.pyr .tier .e{font-size:1.6rem}
+.energy{font:700 .85rem var(--f-d);color:var(--coral)}
+/* sentence */
+.built{background:var(--sky);border-radius:12px;padding:12px 14px;font-size:1.1rem;font-weight:700;min-height:56px}
+.built .ph{color:var(--muted);font-weight:600}
+.built .w{color:var(--leaf)}
+:root .built .w{color:light-dark(#2D7D46,#7FD49A)}
+textarea{width:100%;min-height:110px;border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--paper)}
+.checks label{display:flex;gap:8px;align-items:center;font-weight:700;padding:4px 0}
+.checks input{width:22px;height:22px}
+/* quiz */
+.bar{height:10px;background:var(--chip);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sun);width:0;transition:width .3s}
+.big{font:700 clamp(2.2rem,8vw,3.4rem) var(--f-d);text-align:center}
+.stars{font-size:2.4rem;text-align:center;letter-spacing:6px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(120px);background:var(--sun);color:var(--sun-ink);font:700 1.05rem var(--f-d);padding:10px 18px;border-radius:999px;box-shadow:0 6px 20px rgba(0,0,0,.2);transition:transform .3s,opacity .3s;z-index:9;opacity:0;white-space:nowrap}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.hint{color:var(--muted);font-size:.95rem}
+@media (max-width:720px){
+  .hero .in{grid-template-columns:1fr}.hero .art{display:none}
+  .chap,.webwrap{grid-template-columns:1fr}
+  body{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<nav style="background:#1d2b4f;padding:8px 14px"><a id="trail-home" href="../index.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 2px;color:#fff;font:700 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Liv Level Up</a></nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="txt">
+      <h1>Energy Quest</h1>
+      <p class="sub">Follow the sun's power through plants, animals and the clean-up crew. Learn it, play it, then beat the final quiz!</p>
+      <div class="purse"><span class="bolt" aria-live="polite">⚡ <span id="pts">0</span> energy</span><span class="rank" id="rank">Seedling</span></div>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 400 170">
+        <circle cx="70" cy="62" r="34" fill="#FFC93C"/><g stroke="#FFC93C" stroke-width="6" stroke-linecap="round"><path d="M70 10v-8M70 122v-8M18 62h-8M130 62h-8M33 25l-6-6M113 105l-6-6M33 99l-6 6M113 19l-6 6"/></g>
+        <path d="M0 170 Q120 120 240 150 T400 140 V170Z" fill="#1F6A39"/>
+        <path d="M120 112 Q160 70 200 102" stroke="#FFE08A" stroke-width="4" fill="none" stroke-dasharray="6 7"/>
+        <text x="200" y="128" font-size="38">🌿</text><text x="250" y="128" font-size="34">🐇</text><text x="300" y="122" font-size="36">🦊</text><text x="352" y="146" font-size="28">🍄</text>
+        <path d="M238 118h10M288 116h10M338 128h10" stroke="#FFE08A" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+  <nav class="nav" id="nav" aria-label="Missions"></nav>
+</header>
+<main id="main"></main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+const KEY = "energy-quest-v1";
+let saved={}; try{ saved=JSON.parse(localStorage.getItem(KEY)||"{}")||{}; }catch(e){}
+const S = Object.assign({pts:0, chap:{}, done:{}, writing:"", best:0}, saved);
+const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const RANKS = [[0,"Seedling"],[60,"Sprout"],[150,"Grazer"],[260,"Hunter"],[380,"Top Predator"],[520,"Sun Master"]];
+function award(n, msg){ S.pts += n; save(); paintPurse(); toast(`+${n} ⚡ ${msg||""}`); }
+function paintPurse(){ $("#pts").textContent = S.pts; $("#rank").textContent = RANKS.filter(r => S.pts >= r[0]).pop()[1]; }
+let tt; function toast(t){ const el=$("#toast"); el.textContent=t; el.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>el.classList.remove("show"),1600); }
+
+/* ---------- creatures ---------- */
+const E = {sun:"☀️",grass:"🌾",tree:"🌳",algae:"🟢",sunflower:"🌻",wheat:"🌾",berries:"🫐",acorn:"🌰",plantain:"🌿",leaves:"🍃",
+  deer:"🦌",rabbit:"🐇",caterpillar:"🐛",cow:"🐄",grasshopper:"🦗",mouse:"🐭",squirrel:"🐿️",butterfly:"🦋",greenfly:"🪲",
+  lion:"🦁",tiger:"🐅",shark:"🦈",hawk:"🦅",eagle:"🦅",snake:"🐍",frog:"🐸",fox:"🦊",owl:"🦉",kookaburra:"🐦",robin:"🐦",ladybird:"🐞",buzzard:"🦅",seal:"🦭",fish:"🐟",shrimp:"🦐",orca:"🐋",
+  bear:"🐻",human:"🧒",raccoon:"🦝",crow:"🐦‍⬛",vulture:"🦅",condor:"🦅",catfish:"🐟",
+  mushroom:"🍄",bacteria:"🦠",mold:"🍊",earthworm:"🪱",pillbug:"🐚",millipede:"🐛"};
+
+/* ---------- illustrations ---------- */
+const T = (x,y,s,e) => `<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;
+const L = (x,y,t,s=15,fill="#15291A",w=800) => `<text x="${x}" y="${y}" font-size="${s}" font-weight="${w}" font-family="Nunito,sans-serif" text-anchor="middle" fill="${fill}">${t}</text>`;
+const ARR = `<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#D9502F"/></marker></defs>`;
+const A = (x1,y1,x2,y2,c="#D9502F") => `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="${c}" stroke-width="4" marker-end="url(#ah)"/>`;
+const sunG = (x,y,r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#FFC93C"/><g stroke="#FFC93C" stroke-width="5" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180);return `<path d="M${x+c*(r+8)} ${y+s*(r+8)}L${x+c*(r+18)} ${y+s*(r+18)}"/>`}).join("")}</g>`;
+const ground = `<path d="M0 230 Q100 205 200 222 T400 214 V260 H0Z" fill="#8BC48A"/>`;
+const PICS = [
+  // 1 sun
+  `<svg viewBox="0 0 400 260">${ARR}${sunG(200,70,42)}${ground}
+    ${T(80,205,46,"🌳")}${T(200,205,42,"🦌")}${T(320,205,42,"🧒")}
+    ${A(170,110,95,170)}${A(200,122,200,170)}${A(230,110,305,170)}
+    ${L(200,250,"Energy for EVERY living thing starts here",14)}</svg>`,
+  // 2 photosynthesis
+  `<svg viewBox="0 0 400 260">${ARR}${sunG(60,55,30)}
+    <rect x="0" y="205" width="400" height="55" fill="#7A5A3A"/>
+    <path d="M200 205V95" stroke="#2D7D46" stroke-width="8"/>
+    <ellipse cx="165" cy="140" rx="34" ry="16" fill="#3FA55B" transform="rotate(-25 165 140)"/>
+    <ellipse cx="238" cy="120" rx="34" ry="16" fill="#3FA55B" transform="rotate(25 238 120)"/>
+    ${T(200,82,44,"🌻")}
+    <path d="M200 205 l-30 30 M200 205 l25 34 M200 205 l2 40" stroke="#E8D3B0" stroke-width="3"/>
+    ${A(92,74,150,118,"#E0A400")}${L(110,105,"sunlight",13,"#7A5600")}
+    ${A(330,170,262,140,"#3577A8")}${L(350,186,"carbon dioxide",13,"#245A80")}${L(350,166,"air in:",12,"#245A80",600)}
+    ${A(255,105,330,75,"#2D7D46")}${L(352,66,"oxygen out",13,"#1D5E30")}
+    ${A(90,240,170,228,"#3577A8")}${L(60,232,"water",13,"#fff")}
+    ${L(200,190,"sugar = food!",13,"#fff")}
+  </svg>`,
+  // 3 consumers
+  `<svg viewBox="0 0 400 260">${ground}
+    <rect x="12" y="12" width="182" height="105" rx="14" fill="#fff" opacity=".85"/><rect x="206" y="12" width="182" height="105" rx="14" fill="#fff" opacity=".85"/>
+    <rect x="12" y="128" width="182" height="105" rx="14" fill="#fff" opacity=".85"/><rect x="206" y="128" width="182" height="105" rx="14" fill="#fff" opacity=".85"/>
+    ${T(62,62,38,"🦌")}${T(140,62,38,"🐛")}${L(103,105,"HERBIVORE: plants",13)}
+    ${T(256,62,38,"🦁")}${T(334,62,38,"🦈")}${L(297,105,"CARNIVORE: animals",13)}
+    ${T(62,178,38,"🐻")}${T(140,178,38,"🧒")}${L(103,221,"OMNIVORE: both",13)}
+    ${T(256,178,38,"🦅")}${T(334,178,30,"🦴")}${L(297,221,"SCAVENGER: dead animals",13)}
+  </svg>`,
+  // 4 decomposers
+  `<svg viewBox="0 0 400 260"><rect x="0" y="170" width="400" height="90" fill="#7A5A3A"/>
+    <rect x="70" y="135" width="250" height="44" rx="22" fill="#8A6440"/><circle cx="320" cy="157" r="22" fill="#B48A5E"/><circle cx="320" cy="157" r="12" fill="none" stroke="#8A6440" stroke-width="3"/>
+    ${T(110,118,40,"🍄")}${T(160,124,30,"🍄")}${T(250,122,34,"🍄")}${T(120,200,30,"🪱")}${T(220,215,28,"🦠")}${T(300,205,28,"🐚")}
+    ${T(60,82,40,"🌱")}${T(355,90,40,"🌱")}
+    <path d="M150 230 C80 230 60 150 60 108" stroke="#FFE08A" stroke-width="4" fill="none" stroke-dasharray="5 6"/>
+    <path d="M260 236 C340 236 356 160 356 116" stroke="#FFE08A" stroke-width="4" fill="none" stroke-dasharray="5 6"/>
+    ${L(200,40,"Dead log + clean-up crew",17,"#15291A")}${L(200,253,"nutrients go back into the soil",14,"#FFE08A")}
+  </svg>`,
+  // 5 food chain
+  `<svg viewBox="0 0 400 260">${ARR}${sunG(40,60,22)}${ground}
+    ${T(60,160,40,"🌾")}${T(145,160,40,"🐭")}${T(230,160,40,"🐍")}${T(320,160,44,"🦅")}
+    ${A(54,90,60,128,"#E0A400")}${A(88,160,118,160)}${A(172,160,202,160)}${A(258,160,290,160)}
+    ${L(60,200,"producer",12)}${L(145,200,"1st level",12)}${L(230,200,"2nd level",12)}${L(320,200,"3rd level",12)}
+    ${L(145,215,"consumer",12,"#15291A",600)}${L(230,215,"consumer",12,"#15291A",600)}${L(320,215,"consumer",12,"#15291A",600)}
+    ${L(210,40,"Arrow = energy moves TO the eater",15,"#B43A1E")}
+  </svg>`,
+  // 6 food web
+  `<svg viewBox="0 0 400 260">${ARR}
+    ${T(200,225,36,"🌾")}${T(80,150,34,"🐭")}${T(200,150,34,"🐇")}${T(320,150,34,"🦗")}${T(110,62,34,"🐦")}${T(270,70,34,"🐍")}${T(200,22,30,"🦅")}
+    ${A(182,212,96,166)}${A(200,205,200,172)}${A(218,212,304,166)}
+    ${A(80,130,100,84)}${A(98,140,248,80)}${A(212,130,258,90)}${A(304,134,124,72)}${A(316,128,282,92)}
+    ${A(256,52,216,30)}${A(130,48,182,28)}
+  </svg>`,
+  // 7 pyramid
+  `<svg viewBox="0 0 400 260">${sunG(352,48,22)}
+    <path d="M200 20 L250 80 H150Z" fill="#D9502F"/><path d="M150 84 H250 L300 140 H100Z" fill="#F08A4B"/><path d="M100 144 H300 L350 200 H50Z" fill="#9CCB6A"/><path d="M50 204 H350 L392 252 H8Z" fill="#3FA55B"/>
+    ${T(200,58,22,"🦅")}${T(200,114,26,"🐍")}${T(200,172,28,"🐭")}${T(200,230,30,"🌾")}
+    ${L(305,62,"10",15,"#B43A1E")}${L(70,120,"100",15,"#B4561E")}${L(30,180,"1,000",15,"#3F6A1E")}${L(80,236,"10,000",14,"#fff")}
+    ${L(330,236,"energy units",12,"#fff")}
+  </svg>`
+];
+
+/* ---------- chapters ---------- */
+const CHAPS = [
+ {t:"Everything runs on sunshine", pic:0,
+  body:`<p>Every living thing needs <b>food</b> to survive. Why? Food gives you <b>energy</b>, and energy lets you <b>move, grow, heal and reproduce</b> (make babies).</p>
+   <p>Here's the big secret of this whole chapter: almost all of that energy starts in one place: <b>the sun</b>. Its energy flows from living thing to living thing, like a relay race.</p>
+   <div class="vocab"><b>Ecosystem</b>: all the living and nonliving things in one area working together (a forest, a pond, a desert).</div>`,
+  q:{a:"Where does almost all the energy in an ecosystem start?", o:["The soil","The sun","Water","Animals"], c:1, why:"The sun! Plants catch its energy, and then it gets passed along."}},
+ {t:"Producers: the food makers", pic:1,
+  body:`<p>A <b>producer</b> is an organism that <b>makes its own food</b>. Trees, grass, wheat, flowers and even tiny <b>algae</b> in the water are producers.</p>
+   <p>How? <b>Photosynthesis</b>! A plant takes in <b>sunlight</b>, <b>water</b> (through its roots) and <b>carbon dioxide</b> (from the air), and turns them into <b>sugar</b> (its food). It gives off <b>oxygen</b>, the gas we breathe. Thanks, plants!</p>
+   <div class="vocab"><b>Photo</b> means light and <b>synthesis</b> means putting together. Photosynthesis = putting food together with light.</div>`,
+  q:{a:"Which one is a producer?", o:["A mushroom","A rabbit","Algae","A worm"], c:2, why:"Algae make their own food with sunlight, so they are producers. (Mushrooms can't. They're decomposers!)"}},
+ {t:"Consumers: the food eaters", pic:2,
+  body:`<p>A <b>consumer</b> <b>cannot make its own food</b>, so it must <b>eat other organisms</b> to get energy. All animals are consumers, including you! There are 4 kinds:</p>
+   <p>🦌 <b>Herbivore</b>: eats only plants (deer, horses, rabbits, caterpillars).<br>
+   🦁 <b>Carnivore</b>: eats other animals (lions, tigers, sharks, hawks).<br>
+   🐻 <b>Omnivore</b>: eats plants AND animals (humans, bears, crows, raccoons).<br>
+   🦅 <b>Scavenger</b>: eats animals that are already <b>dead</b> (vultures, condors).</p>
+   <p class="fun">Memory trick: <b>herb</b>s are plants, <b>carn</b>e means meat, <b>omni</b> means all.</p>`,
+  q:{a:"A bear eats berries, fish and honey. What is it?", o:["Herbivore","Carnivore","Omnivore","Producer"], c:2, why:"Plants (berries) + animals (fish) = omnivore."}},
+ {t:"Decomposers: the clean-up crew", pic:3,
+  body:`<p>When plants and animals die, who cleans up? <b>Decomposers</b>! They <b>break down dead organisms and waste</b> into tiny pieces.</p>
+   <p>Then they <b>return nutrients (materials) to the soil</b>, and plants use those nutrients to grow. That's how nothing in nature goes to waste.</p>
+   <p>The real decomposers are <b>fungi</b> (mushrooms, mold) and <b>bacteria</b>. Earthworms, pillbugs, millipedes and snails are the helpers that chew things into smaller bits.</p>
+   <div class="vocab"><b>Scavenger or decomposer?</b> A vulture <i>eats</i> a dead animal (scavenger). Mold <i>breaks it down</i> into soil (decomposer).</div>`,
+  q:{a:"What do decomposers give back to the soil?", o:["Sunlight","Nutrients that plants need","Oxygen","Carbon dioxide only"], c:1, why:"They return nutrients to the soil, so new plants can grow."}},
+ {t:"Food chains: follow the arrows", pic:4,
+  body:`<p>A <b>food chain</b> shows how energy passes from one organism to the next when one eats another.</p>
+   <p>The <b>first</b> organism is always a <b>producer</b>. The <b>second</b> is the <b>first level</b> (primary) consumer. The <b>third</b> is the <b>second level</b> (secondary) consumer, and so on.</p>
+   <p>The super important part: the <b>arrow</b> means <b>"energy goes to"</b>. It points <b>toward the eater</b>. So 🌾 → 🐭 means energy goes from the grass to the mouse (the mouse eats the grass).</p>`,
+  q:{a:"In grass → rabbit → fox, what does the arrow from rabbit to fox mean?", o:["The rabbit eats the fox","Energy moves from the rabbit to the fox","The fox is a producer","They live together"], c:1, why:"Arrows point to the eater. Energy flows from the rabbit into the fox."}},
+ {t:"Food webs: chains that cross", pic:5,
+  body:`<p>In real life, animals eat more than one thing. A <b>food web</b> is many <b>overlapping food chains</b> in one community.</p>
+   <p>In this web, the snake eats mice, rabbits AND grasshoppers. The eagle eats snakes, rabbits and kookaburras. The animal nobody eats is the <b>top predator</b> (here, the eagle).</p>
+   <p>Webs show how everything is connected. If the mice disappeared, the snakes and kookaburras would have less food, and the grass might grow wild!</p>`,
+  q:{a:"In a food web, what is the top predator?", o:["The animal that eats only plants","The animal that nothing else eats","The biggest plant","The decomposer"], c:1, why:"The top predator is at the top: nothing in the web eats it."}},
+ {t:"The energy pyramid", pic:6,
+  body:`<p>An <b>energy pyramid</b> shows <b>how much energy</b> is at each feeding level. Producers are on the wide bottom, top predators on the tiny top.</p>
+   <p>Each level only passes about <b>10%</b> of its energy up. Where does the other 90% go? The organism <b>uses it to live</b>: moving, growing, breathing and staying warm (a lot escapes as <b>heat</b>). Also, not every part gets eaten, like bones and roots.</p>
+   <p>That's why there is lots of grass, fewer mice and only a few hawks. There just isn't enough energy at the top for many!</p>
+   <div class="vocab"><b>10% rule</b>: 10,000 → 1,000 → 100 → 10. Just cross off a zero each step up.</div>`,
+  q:{a:"Why are there fewer hawks than mice?", o:["Hawks are lazy","Energy is lost at each level, so less is left at the top","Hawks make their own food","Mice eat hawks"], c:1, why:"About 90% of energy is used up or lost as heat at each level, so only a little reaches the top."}}
+];
+
+/* ---------- missions ---------- */
+const MISSIONS = [
+ {id:"learn", n:1, short:"Learn", name:"The Energy Story"},
+ {id:"sort", n:2, short:"Sort", name:"Who Eats What?"},
+ {id:"chain", n:3, short:"Chains", name:"Chain Builder"},
+ {id:"web", n:4, short:"Web", name:"Food Web Detective"},
+ {id:"pyr", n:5, short:"Pyramid", name:"Energy Pyramid"},
+ {id:"write", n:6, short:"Sentences", name:"Sentence Lab"},
+ {id:"quiz", n:7, short:"Quiz", name:"Final Quiz"}
+];
+let cur = "learn";
+function nav(){
+  $("#nav").innerHTML = MISSIONS.map(m => `<button class="${m.id===cur?"on":""} ${S.done[m.id]?"done":""}" data-m="${m.id}"><span class="n">${S.done[m.id]?"★":m.n}</span>${m.short}</button>`).join("");
+}
+$("#nav").addEventListener("click", e => { const b=e.target.closest("button"); if(b){ go(b.dataset.m); } });
+function go(id){ cur=id; nav(); RENDER[id](); window.scrollTo({top:0,behavior:"smooth"}); const on=$("#nav .on"); on && on.scrollIntoView({inline:"center",block:"nearest"}); }
+function finish(id, pts, msg){ if(!S.done[id]){ S.done[id]=true; award(pts, msg); } nav(); }
+function nextBtn(id){ const i=MISSIONS.findIndex(m=>m.id===id); const nx=MISSIONS[i+1]; return nx?`<button class="btn sun" data-go="${nx.id}">Next mission: ${nx.name} →</button>`:""; }
+document.addEventListener("click", e => { const g=e.target.closest("[data-go]"); if(g) go(g.dataset.go); });
+const head = (m, p) => `<div class="mhead"><span class="k">Mission ${m.n}</span><h2>${m.name}</h2><p>${p}</p></div>`;
+
+/* generic MC question */
+function mcq(box, q, onRight){
+  const order = shuffle(q.o.map((t,i)=>i));
+  box.innerHTML = `<div class="ask">${q.a}</div><div class="opts">${order.map(i=>`<button class="opt" data-i="${i}">${esc(q.o[i])}</button>`).join("")}</div><div class="fb" hidden></div>`;
+  let tries=0;
+  box.querySelector(".opts").addEventListener("click", e => {
+    const b=e.target.closest(".opt"); if(!b||b.disabled) return; tries++;
+    const i=+b.dataset.i, fb=box.querySelector(".fb"); fb.hidden=false;
+    if(i===q.c){ b.classList.add("right"); box.querySelectorAll(".opt").forEach(x=>x.disabled=true); fb.className="fb good"; fb.textContent="Yes! "+q.why; onRight && onRight(tries===1); }
+    else { b.classList.add("wrong"); b.disabled=true; fb.className="fb bad"; fb.textContent="Not quite. Try another one!"; }
+  });
+}
+
+const M = $("#main");
+const RENDER = {};
+
+/* 1 LEARN */
+let ci = 0;
+RENDER.learn = () => {
+  const c = CHAPS[ci];
+  M.innerHTML = head(MISSIONS[0], "Read each chapter, then answer its check question to earn energy. 7 chapters in all.") +
+   `<div class="card"><div class="row spread"><div class="dots">${CHAPS.map((x,i)=>`<button class="${i===ci?"on":""} ${S.chap[i]?"ok":""}" data-c="${i}" aria-label="Chapter ${i+1}">${S.chap[i]?"⚡":i+1}</button>`).join("")}</div><span class="hint">Chapter ${ci+1} of ${CHAPS.length}</span></div>
+   <div class="chap"><div class="pic">${PICS[c.pic]}</div><div class="words"><h3>${c.t}</h3>${c.body}</div></div>
+   <div class="q" id="cq"></div>
+   <div class="row spread"><button class="btn alt" id="prev" ${ci===0?"disabled":""}>← Back</button>
+   ${ci<CHAPS.length-1?`<button class="btn" id="next">Next chapter →</button>`:(Object.keys(S.chap).length>=CHAPS.length?nextBtn("learn"):`<span class="hint">Answer every chapter's question to finish</span>`)}</div></div>`;
+  mcq($("#cq"), c.q, first => { if(!S.chap[ci]){ S.chap[ci]=true; award(first?10:5, "chapter done"); } if(Object.keys(S.chap).length>=CHAPS.length) finish("learn", 20, "Story complete!"); RENDER.learn(); });
+  if(S.chap[ci]){ const q=$("#cq"); const b=[...q.querySelectorAll(".opt")].find(x=>+x.dataset.i===c.q.c); b.classList.add("right"); q.querySelectorAll(".opt").forEach(x=>x.disabled=true); const fb=q.querySelector(".fb"); fb.hidden=false; fb.className="fb good"; fb.textContent="Done! "+c.q.why; }
+  M.querySelector(".dots").onclick = e => { const b=e.target.closest("[data-c]"); if(b){ ci=+b.dataset.c; RENDER.learn(); } };
+  $("#prev").onclick = () => { ci--; RENDER.learn(); };
+  const nx=$("#next"); if(nx) nx.onclick = () => { ci++; RENDER.learn(); window.scrollTo({top:0,behavior:"smooth"}); };
+};
+
+/* 2 SORT */
+const BINS = [["P","Producer","makes its own food"],["H","Herbivore","eats only plants"],["C","Carnivore","eats animals"],["O","Omnivore","eats plants + animals"],["S","Scavenger","eats dead animals"],["D","Decomposer","breaks down dead stuff"]];
+const SORT = [["oak tree","tree","P","It makes food with sunlight."],["algae","algae","P","Algae do photosynthesis in the water."],["sunflower","sunflower","P","Plants are producers."],["wheat","wheat","P","Grains are plants, so they're producers."],
+ ["deer","deer","H","Deer munch leaves and grass."],["caterpillar","caterpillar","H","Caterpillars eat leaves."],["cow","cow","H","Cows eat grass."],["rabbit","rabbit","H","Rabbits eat plants."],
+ ["lion","lion","C","Lions hunt other animals."],["shark","shark","C","Sharks eat fish and seals."],["hawk","hawk","C","Hawks hunt mice and snakes."],["tiger","tiger","C","Tigers hunt."],
+ ["bear","bear","O","Berries + fish = omnivore."],["human","human","O","You eat plants and animals!"],["raccoon","raccoon","O","Raccoons eat almost anything."],["crow","crow","O","Crows eat seeds, bugs and more."],
+ ["vulture","vulture","S","Vultures eat dead animals."],["condor","condor","S","Condors eat animals that are already dead."],
+ ["mushroom","mushroom","D","Fungi break down dead stuff."],["bacteria","bacteria","D","Tiny bacteria are decomposers."],["mold","mold","D","Mold breaks down old food."],["earthworm","earthworm","D","Worms help turn dead leaves into soil."]];
+let sortLeft, sortPick, sortMiss;
+RENDER.sort = (reset) => {
+  if(!sortLeft || reset){ sortLeft = shuffle(SORT); sortPick=null; sortMiss=0; RENDER._sorted = {}; }
+  const sorted = RENDER._sorted;
+  M.innerHTML = head(MISSIONS[1], "Tap a living thing, then tap the group it belongs in.") +
+   `<div class="card"><div class="tray" id="tray">${sortLeft.map((s,i)=>`<button class="tok ${sortPick===i?"sel":""}" data-i="${i}"><span class="e">${E[s[1]]}</span>${s[0]}</button>`).join("") || `<b>All sorted! Mistakes: ${sortMiss}</b>`}</div>
+   <div class="fb" id="sfb" hidden></div>
+   <div class="bins">${BINS.map(b=>`<button class="bin ${sortPick!=null?"ready":""}" data-b="${b[0]}"><h4>${b[1]}</h4><small>${b[2]}</small><div class="got">${(sorted[b[0]]||[]).map(k=>`<span title="${k}">${E[SORT.find(s=>s[0]===k)[1]]}</span>`).join("")}</div></button>`).join("")}</div>
+   <div class="row spread"><button class="btn alt" id="sreset">Start over</button>${sortLeft.length?"":nextBtn("sort")}</div></div>`;
+  $("#tray").onclick = e => { const b=e.target.closest(".tok"); if(b){ sortPick=+b.dataset.i; RENDER.sort(); } };
+  M.querySelector(".bins").onclick = e => {
+    const b=e.target.closest(".bin"); if(!b) return;
+    if(sortPick==null){ toast("Tap a living thing first"); return; }
+    const s=sortLeft[sortPick], fb=$("#sfb");
+    if(s[2]===b.dataset.b){ (sorted[s[2]] ||= []).push(s[0]); sortLeft.splice(sortPick,1); sortPick=null; RENDER.sort(); const f=$("#sfb"); f.hidden=false; f.className="fb good"; f.textContent="✓ "+s[3];
+      if(!sortLeft.length) finish("sort", sortMiss<=3?40:25, "Sorting champ!"); }
+    else { sortMiss++; b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash"); fb.hidden=false; fb.className="fb bad"; fb.textContent=`Hmm, a ${s[0]} isn't a ${BINS.find(x=>x[0]===b.dataset.b)[1].toLowerCase()}. Think: does it make food, eat plants, eat animals, or clean up?`; }
+  };
+  $("#sreset").onclick = () => RENDER.sort(true);
+};
+
+/* 3 CHAIN */
+const CHAINS = [["grass","grasshopper","frog","snake","hawk"],["acorn","squirrel","fox"],["algae","shrimp","fish","seal","orca"],["berries","mouse","owl"],["leaves","caterpillar","robin","hawk"]];
+const LV = ["producer","1st level consumer","2nd level consumer","3rd level consumer","4th level consumer"];
+let chI=0, chBuilt=[], chMiss=0, chStage="build";
+RENDER.chain = () => {
+  const allDone = chI>=CHAINS.length;
+  if(allDone){ M.innerHTML = head(MISSIONS[2], "") + `<div class="card"><h3>You built all ${CHAINS.length} food chains! 🎉</h3><p>Remember: chains always start with a producer, and arrows point to the eater.</p><div class="row"><button class="btn alt" id="again">Play again</button>${nextBtn("chain")}</div></div>`;
+    $("#again").onclick=()=>{chI=0;chBuilt=[];RENDER._pool=null;RENDER.chain();}; return; }
+  const ch = CHAINS[chI], pool = RENDER._pool || (RENDER._pool = shuffle(ch));
+  M.innerHTML = head(MISSIONS[2], "Start with the sun. Tap the living things in the order the energy flows: who gets eaten first?") +
+   `<div class="card"><div class="row spread"><b>Chain ${chI+1} of ${CHAINS.length}</b><span class="hint">Tap a wrong one? No problem, try again.</span></div>
+   <div class="chainline"><div class="slot"><span class="e">☀️</span>sun</div>${chBuilt.map((k,i)=>`<span class="arr">→</span><div class="slot"><span class="e">${E[k]}</span>${k}<span class="lvl">${LV[i]}</span></div>`).join("")}${chBuilt.length<ch.length?`<span class="arr">→</span><div class="slot" style="opacity:.5"><span class="e">❔</span>next</div>`:""}</div>
+   <div class="tray" id="cpool">${pool.filter(k=>!chBuilt.includes(k)).map(k=>`<button class="tok" data-k="${k}"><span class="e">${E[k]}</span>${k}</button>`).join("")}</div>
+   <div class="fb" id="cfb" hidden></div>
+   ${chBuilt.length===ch.length?`<div class="q" id="cq2"></div>`:""}</div>`;
+  $("#cpool").onclick = e => { const b=e.target.closest(".tok"); if(!b) return; const k=b.dataset.k, fb=$("#cfb");
+    if(k===ch[chBuilt.length]){ chBuilt.push(k); RENDER.chain(); }
+    else { chMiss++; fb.hidden=false; fb.className="fb bad"; fb.textContent = chBuilt.length===0 ? "Every food chain starts with a producer, the one that makes its own food." : `Does a ${k} eat a ${chBuilt[chBuilt.length-1]}? Look for who eats the ${chBuilt[chBuilt.length-1]}.`; } };
+  if(chBuilt.length===ch.length){
+    const top = ch[ch.length-1], mid = ch[1];
+    const qs = [{a:`What level is the ${mid}?`, o:["Producer","1st level consumer","2nd level consumer","Decomposer"], c:1, why:`The ${mid} eats the producer, so it's the 1st level consumer.`},
+                {a:`Which way does the energy go?`, o:[`From the ${top} down to the ${ch[0]}`,`From the ${ch[0]} up to the ${top}`,`It stays in the ${ch[0]}`], c:1, why:"Energy flows from the producer up the chain, following the arrows."}];
+    mcq($("#cq2"), qs[chI%2], first => { award(first?10:5, "chain built"); const b=document.createElement("div"); b.className="row"; b.innerHTML=`<button class="btn" id="nextch">${chI<CHAINS.length-1?"Next chain →":"Finish"}</button>`; $("#cq2").append(b);
+      $("#nextch").onclick=()=>{ chI++; chBuilt=[]; RENDER._pool=null; if(chI>=CHAINS.length) finish("chain",20,"Chain master!"); RENDER.chain(); }; });
+  }
+};
+
+/* 4 WEB */
+const WN = {grass:[200,330],grasshopper:[340,235],mouse:[60,235],rabbit:[200,225],snake:[300,130],kookaburra:[90,110],eagle:[200,40]};
+const WE = [["grass","grasshopper"],["grass","mouse"],["grass","rabbit"],["grasshopper","kookaburra"],["grasshopper","snake"],["mouse","kookaburra"],["mouse","snake"],["rabbit","snake"],["rabbit","eagle"],["snake","eagle"],["kookaburra","eagle"]];
+const eats = k => WE.filter(e=>e[1]===k).map(e=>e[0]), eatenBy = k => WE.filter(e=>e[0]===k).map(e=>e[1]);
+const WQ = [
+ {a:"Tap the PRODUCER.", ans:["grass"], why:"Grass makes its own food with sunlight."},
+ {a:"Tap ALL the first-level consumers (they eat the producer).", ans:["grasshopper","mouse","rabbit"], why:"Grasshopper, mouse AND rabbit all eat grass. The rabbit is easy to miss!"},
+ {a:"What does the rabbit eat? Tap it.", ans:["grass"], why:"Follow the arrow INTO the rabbit: it comes from the grass."},
+ {a:"Tap everything the snake eats.", ans:["grasshopper","mouse","rabbit"], why:"Three arrows point into the snake: grasshopper, mouse and rabbit."},
+ {a:"Tap everything the eagle eats.", ans:["rabbit","snake","kookaburra"], why:"Rabbit, snake and kookaburra all send energy to the eagle."},
+ {a:"Tap the animals that eat mice.", ans:["kookaburra","snake"], why:"Arrows go from the mouse to the kookaburra and the snake."},
+ {a:"Tap the TOP PREDATOR.", ans:["eagle"], why:"Nothing eats the eagle, so it's the top predator."}
+];
+let wqI=0, wSel=new Set(), wPath=[], wMode="explore", wInfo="";
+function webSVG(){
+  const r=30;
+  const edges = WE.map(([a,b])=>{ const [x1,y1]=WN[a],[x2,y2]=WN[b]; const d=Math.hypot(x2-x1,y2-y1), ux=(x2-x1)/d, uy=(y2-y1)/d;
+    const cls = wMode==="explore"&&wInfo ? (b===wInfo?"in":a===wInfo?"out":"") : (wMode==="path"&&wPath.includes(a)&&wPath[wPath.indexOf(a)+1]===b?"in":"");
+    return `<path class="edge ${cls}" d="M${x1+ux*r} ${y1+uy*r}L${x2-ux*(r+6)} ${y2-uy*(r+6)}" marker-end="url(#wa${cls||"n"})"/>`; }).join("");
+  const nodes = Object.entries(WN).map(([k,[x,y]])=>{ let c="";
+    if(wMode==="explore"&&wInfo===k) c="pick"; if(wMode==="quiz"&&wSel.has(k)) c="pick"; if(wMode==="path"&&wPath.includes(k)) c="hl";
+    return `<g class="node ${c}" data-k="${k}" tabindex="0" role="button" aria-label="${k}"><circle cx="${x}" cy="${y}" r="${r}"/>${T(x,y+1,30,E[k])}<text class="lab" x="${x}" y="${y+r+16}" text-anchor="middle">${k}</text></g>`; }).join("");
+  const mk = (id,c) => `<marker id="${id}" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`;
+  return `<svg viewBox="0 0 400 390"><defs>${mk("wan","#6F8F77")}${mk("wain","#D9502F")}${mk("waout","#2D7D46")}</defs>${sunG(360,40,18)}${edges}${nodes}</svg>`;
+}
+RENDER.web = () => {
+  const tabs = `<div class="row"><button class="btn ${wMode==="explore"?"":"alt"}" data-wm="explore">1. Explore</button><button class="btn ${wMode==="quiz"?"":"alt"}" data-wm="quiz">2. Detective questions</button><button class="btn ${wMode==="path"?"":"alt"}" data-wm="path">3. Trace a chain</button></div>`;
+  let side="";
+  if(wMode==="explore"){
+    side = wInfo ? `<div class="info"><div style="font-size:2rem">${E[wInfo]} ${wInfo}</div><p><span style="color:var(--coral)">Eats:</span> ${eats(wInfo).join(", ")||"nothing, it makes its own food (producer)"}</p><p><span style="color:var(--good)">Eaten by:</span> ${eatenBy(wInfo).join(", ")||"nobody, it's the top predator!"}</p></div>`
+      : `<div class="info">Tap any living thing in the web. <span style="color:var(--coral)">Red arrows</span> show what it eats. <span style="color:var(--good)">Green arrows</span> show who eats it.</div>`;
+    side += `<p class="hint">This is the kookaburra food web from your worksheet. A kookaburra is an Australian bird famous for its laughing call.</p>`;
+  } else if(wMode==="quiz"){
+    if(wqI>=WQ.length) side = `<div class="info">Case closed! You answered every detective question. 🕵️</div><button class="btn" id="wagain">Do them again</button>`;
+    else { const q=WQ[wqI]; side = `<b>Question ${wqI+1} of ${WQ.length}</b><div class="info">${q.a}</div><p class="hint">Tap in the web to choose (tap again to unchoose).</p><div class="row"><button class="btn" id="wcheck" ${wSel.size?"":"disabled"}>Check</button></div><div class="fb" id="wfb" hidden></div>`; }
+  } else {
+    const ok = wPath.length>1 && wPath.every((k,i)=>i===0||WE.some(e=>e[0]===wPath[i-1]&&e[1]===k));
+    side = `<div class="info">Build a food chain from the web: start at the grass and tap each eater until you reach the eagle.</div>
+      <div class="chainline">${wPath.map((k,i)=>`${i?'<span class="arr">→</span>':""}<div class="slot"><span class="e">${E[k]}</span>${k}</div>`).join("")||'<span class="hint">tap grass to start</span>'}</div>
+      <div class="fb" id="wfb" hidden></div><div class="row"><button class="btn alt" id="wclear">Clear</button></div>`;
+  }
+  M.innerHTML = head(MISSIONS[3], "Food webs are lots of food chains tangled together. Investigate this one!") +
+   `<div class="card">${tabs}<div class="webwrap"><div class="webbox" id="wbox">${webSVG()}</div><div style="display:grid;gap:10px;align-content:start">${side}</div></div>
+   ${S.done.web?`<div class="row">${nextBtn("web")}</div>`:""}</div>`;
+  M.querySelectorAll("[data-wm]").forEach(b=>b.onclick=()=>{ wMode=b.dataset.wm; wSel.clear(); wPath=[]; wInfo=""; RENDER.web(); });
+  const tapNode = k => {
+    if(wMode==="explore"){ wInfo = wInfo===k?"":k; RENDER.web(); }
+    else if(wMode==="quiz" && wqI<WQ.length){ wSel.has(k)?wSel.delete(k):wSel.add(k); RENDER.web(); }
+    else if(wMode==="path"){
+      if(!wPath.length && k!=="grass"){ toast("Start with the producer: grass"); return; }
+      if(wPath.length && !WE.some(e=>e[0]===wPath[wPath.length-1]&&e[1]===k)){ const fb=$("#wfb"); fb.hidden=false; fb.className="fb bad"; fb.textContent=`No arrow goes from ${wPath[wPath.length-1]} to ${k}. Who eats the ${wPath[wPath.length-1]}?`; return; }
+      wPath.push(k); RENDER.web();
+      if(k==="eagle"){ const fb=$("#wfb"); fb.hidden=false; fb.className="fb good"; fb.textContent=`Great chain! ${wPath.length} links. Try finding a different path, there are several!`;
+        const key="path-"+wPath.join(">"); if(!S.chap[key]){ S.chap[key]=1; award(10,"new chain found"); } }
+    }
+  };
+  $("#wbox").addEventListener("click", e => { const g=e.target.closest(".node"); if(g) tapNode(g.dataset.k); });
+  $("#wbox").addEventListener("keydown", e => { const g=e.target.closest(".node"); if(g&&(e.key==="Enter"||e.key===" ")){ e.preventDefault(); tapNode(g.dataset.k); } });
+  const wc=$("#wcheck"); if(wc) wc.onclick = () => { const q=WQ[wqI], fb=$("#wfb"); const right = q.ans.length===wSel.size && q.ans.every(a=>wSel.has(a));
+    fb.hidden=false;
+    if(right){ fb.className="fb good"; fb.textContent="Correct! "+q.why; award(10); wc.textContent="Next question →"; wc.onclick=()=>{ wqI++; wSel.clear(); if(wqI>=WQ.length) finish("web",30,"Detective badge!"); RENDER.web(); }; }
+    else { const missing=q.ans.filter(a=>!wSel.has(a)).length, extra=[...wSel].filter(a=>!q.ans.includes(a)).length;
+      fb.className="fb bad"; fb.textContent = extra? "Some of those don't belong. Follow the arrows carefully!" : `Close! You're missing ${missing}. Hint: look for every arrow.`; } };
+  const wa=$("#wagain"); if(wa) wa.onclick=()=>{ wqI=0; RENDER.web(); };
+  const wcl=$("#wclear"); if(wcl) wcl.onclick=()=>{ wPath=[]; RENDER.web(); };
+};
+
+/* 5 PYRAMID */
+const PYRS = [["plantain","rabbit","fox"],["berries","greenfly","ladybird","robin"],["berries","butterfly","frog","snake"]];
+const EN = [10000,1000,100,10];
+let pStage=0, pyI=0, pyPlaced={}, pyPick=null;
+RENDER.pyr = () => {
+  let body="";
+  if(pStage===0){ // 10% rule calculator
+    const step = RENDER._pstep||0, names=["grass","grasshopper","frog","snake"];
+    body = `<h3>Part A: The 10% rule</h3><p>The grass soaked up <b>10,000</b> energy units from the sun. Only about 10% moves up each level.</p>
+     <div class="pyr">${[3,2,1,0].map(i=>`<div class="tier ${i<=step?"ok":""}" style="width:${34+(3-i)*18}%"><span class="e">${E[names[i]]}</span><span>${names[i]}<span class="t">${i<=step?EN[i].toLocaleString()+" units":"? units"}</span></span></div>`).join("")}</div>
+     ${step<3?`<div class="q" id="pq"></div>`:`<div class="fb good">You did it! The snake only gets 10 units out of the 10,000 the grass collected. Where did the rest go? Used for moving, growing, breathing and staying warm, and lost as heat.</div><div class="row"><button class="btn" id="pnext">Part B →</button></div>`}`;
+  } else if(pStage===1){ // build pyramids
+    const ch = PYRS[pyI];
+    if(pyI>=PYRS.length){ body = `<h3>All pyramids built!</h3><div class="row"><button class="btn" id="pnext">Part C →</button></div>`; }
+    else body = `<h3>Part B: Build the pyramid (${pyI+1} of ${PYRS.length})</h3><p>From your worksheet's food web: <b>${ch.map(k=>E[k]+" "+k).join(" → ")}</b>. Tap a living thing, then tap its level.</p>
+     <div class="tray" id="ptray">${(RENDER._pp && [...RENDER._pp].sort().join()===[...ch].sort().join() ? RENDER._pp : (RENDER._pp=shuffle(ch))).filter(k=>!Object.values(pyPlaced).includes(k)).map(k=>`<button class="tok ${pyPick===k?"sel":""}" data-k="${k}"><span class="e">${E[k]}</span>${k}</button>`).join("")}</div>
+     <div class="pyr" id="ptiers">${[3,2,1,0].map(i=> i>=ch.length&&ch.length===3&&i===3 ? `<div class="tier" style="width:34%;opacity:.5">(nobody at this level)</div>` : `<button class="tier ${pyPlaced[i]?"ok":pyPick?"ready":""}" data-t="${i}" style="width:${34+(3-i)*18}%">${pyPlaced[i]?`<span class="e">${E[pyPlaced[i]]}</span>`:""}<span>${pyPlaced[i]||"?"}<span class="t">${LV[i]}</span></span></button>`).join("")}</div>
+     <div class="fb" id="pfb" hidden></div>`;
+  } else {
+    body = `<h3>Part C: Where does the energy go?</h3><div class="q" id="pq"></div>`;
+  }
+  M.innerHTML = head(MISSIONS[4], "See why there's tons of grass but only a few foxes.") + `<div class="card">${body}${S.done.pyr?`<div class="row">${nextBtn("pyr")}</div>`:""}</div>`;
+  if(pStage===0 && (RENDER._pstep||0)<3){ const s=RENDER._pstep||0, nm=["grass","grasshopper","frog","snake"];
+    const v=EN[s+1];
+    mcq($("#pq"), {a:`The ${nm[s]} has ${EN[s].toLocaleString()} units. How many reach the ${nm[s+1]} that eats it?`, o:[v.toLocaleString(), (EN[s]/2).toLocaleString(), (EN[s]-10).toLocaleString()], c:0, why:`10% of ${EN[s].toLocaleString()} is ${v.toLocaleString()}. Cross off one zero!`},
+      first => { award(first?10:5); setTimeout(()=>{ RENDER._pstep=s+1; RENDER.pyr(); }, 900); }); }
+  if(pStage===2){
+    const qs=[{a:"Why is so much energy lost from level to level?", o:["The animals use most of it to move, grow, breathe and stay warm, and it escapes as heat","The sun turns off at night","Energy goes back down the pyramid","The top predators eat too much"], c:0, why:"Only about 10% gets stored in the body to be passed on. The rest is used to live or lost as heat."},
+      {a:"Which level of the pyramid has the MOST energy?", o:["Top predators","Producers","2nd level consumers","They're all equal"], c:1, why:"Producers sit on the wide bottom with the most energy."}];
+    const k=RENDER._pc||0;
+    if(k<qs.length) mcq($("#pq"), qs[k], first=>{ award(first?10:5); setTimeout(()=>{ RENDER._pc=k+1; if(k+1>=qs.length) finish("pyr",30,"Pyramid power!"); RENDER.pyr(); },1100); });
+    else $("#pq").innerHTML = `<div class="fb good">Pyramid mission complete! ⚡</div><button class="btn alt" id="preplay">Replay this mission</button>`;
+    const rp=$("#preplay"); if(rp) rp.onclick=()=>{ pStage=0; RENDER._pstep=0; RENDER._pc=0; pyI=0; pyPlaced={}; RENDER.pyr(); };
+  }
+  const pn=$("#pnext"); if(pn) pn.onclick=()=>{ pStage++; RENDER.pyr(); };
+  const tr=$("#ptray"); if(tr) tr.onclick=e=>{ const b=e.target.closest(".tok"); if(b){ pyPick=b.dataset.k; RENDER.pyr(); } };
+  const ti=$("#ptiers"); if(ti) ti.onclick=e=>{ const b=e.target.closest("[data-t]"); if(!b) return; if(!pyPick){ toast("Tap a living thing first"); return; }
+    const t=+b.dataset.t, ch=PYRS[pyI], fb=$("#pfb");
+    if(ch[t]===pyPick){ pyPlaced[t]=pyPick; pyPick=null;
+      if(Object.keys(pyPlaced).length===ch.length){ award(10,"pyramid built"); pyI++; pyPlaced={}; setTimeout(()=>RENDER.pyr(),700); }
+      RENDER.pyr(); }
+    else { fb.hidden=false; fb.className="fb bad"; fb.textContent = t===0 ? "The bottom level is always the producer." : `Count the arrows: the ${pyPick} is the ${LV[ch.indexOf(pyPick)]}.`; } };
+};
+
+/* 6 WRITE */
+const BUILDS = [
+ {kernel:"It makes its own food.", parts:[["What?",["Producers, like trees, grass and algae,","Consumers, like lions and bears,","Decomposers, like mushrooms,"],0],["How?",["make their own food by using sunlight, water and carbon dioxide","make their own food by hunting other animals","make their own food by eating dirt"],0],["What's it called?",["in a process called photosynthesis.","in a process called decomposing.","in a process called hibernation."],0]]},
+ {kernel:"It cannot make its own food.", parts:[["What?",["Consumers, like deer, lions and people,","Producers, like oak trees,","Algae in the pond"],0],["How do they eat?",["must eat other organisms","make sugar from sunlight","drink only water"],0],["Why?",["to get energy to move, grow, heal and reproduce.","to make oxygen for plants.","because they are bored."],0]]},
+ {kernel:"They break things down.", parts:[["What?",["Decomposers, like fungi and bacteria,","Herbivores, like rabbits,","Top predators, like eagles,"],0],["What do they break down?",["break down dead organisms and waste","break down rocks into sand","break down sunlight"],0],["Why does it matter?",["and return nutrients to the soil so plants can grow.","so the sun can shine brighter.","so animals have more water."],0]]}
+];
+const COMBINE = [
+ {s:["Energy is lost at each level of the pyramid.","Animals use energy to move, grow and stay warm."], o:["Energy is lost at each level of the pyramid because animals use it to move, grow and stay warm.","Energy is lost at each level of the pyramid, animals use energy, to move.","Because energy is lost. Animals move."], c:0, why:"\"Because\" joins the two ideas and shows WHY."},
+ {s:["Decomposers break down dead organisms.","Decomposers return nutrients to the soil."], o:["Decomposers break down dead organisms. And nutrients.","When decomposers break down dead organisms, they return nutrients to the soil.","Decomposers return dead organisms to the soil break down."], c:1, why:"Starting with \"When\" links the two steps into one smooth complex sentence."}
+];
+let wbI=0, wbPick=[];
+RENDER.write = () => {
+  let body="";
+  if(wbI<BUILDS.length){ const b=BUILDS[wbI];
+    body = `<h3>Kernel → Expanded (${wbI+1} of ${BUILDS.length})</h3><p>Kernel sentence: <b>"${b.kernel}"</b> Pick the true, science-y chunk for each question to grow it into an expanded sentence.</p>
+     <div class="built">${b.parts.map((p,i)=>wbPick[i]!=null?`<span class="w">${esc(p[1][wbPick[i]])}</span> `:`<span class="ph">[${p[0]}]</span> `).join("")}</div>`;
+    const i=wbPick.length;
+    if(i<b.parts.length){ const p=b.parts[i]; body += `<div class="q"><div class="ask">${p[0]}</div><div class="opts" id="wopts">${shuffle(p[1].map((t,k)=>k)).map(k=>`<button class="opt" data-k="${k}">${esc(p[1][k])}</button>`).join("")}</div><div class="fb" id="wbfb" hidden></div></div>`; }
+    else body += `<div class="fb good">That's a great expanded sentence! It says what, how and why.</div><div class="row"><button class="btn" id="wbnext">Next →</button></div>`;
+  } else if(wbI<BUILDS.length+COMBINE.length){ const c=COMBINE[wbI-BUILDS.length];
+    body = `<h3>Simple → Complex</h3><p>Combine these two simple sentences into one complex sentence:</p><div class="built">1. ${c.s[0]}<br>2. ${c.s[1]}</div><div class="q" id="cq3"></div>`;
+  } else {
+    body = `<h3>Your turn!</h3><p>Write your own expanded sentence about the <b>energy pyramid</b> or a <b>food web</b>. Then check your work.</p>
+     <textarea id="mine" placeholder="Example start: An energy pyramid shows...">${esc(S.writing)}</textarea>
+     <div class="checks"><label><input type="checkbox">It says WHAT I'm talking about</label><label><input type="checkbox">It says HOW or WHY</label><label><input type="checkbox">It uses a science word (producer, consumer, energy...)</label><label><input type="checkbox">Capital letter at the start, period at the end</label></div>
+     <div class="row"><button class="btn" id="wsave">Save my sentence</button><button class="btn alt" id="wredo">Do the lab again</button></div>`;
+  }
+  M.innerHTML = head(MISSIONS[5], "Scientists write clearly! Grow kernel sentences into expanded ones, just like in class.") + `<div class="card">${body}${S.done.write?`<div class="row">${nextBtn("write")}</div>`:""}</div>`;
+  const wo=$("#wopts"); if(wo) wo.onclick=e=>{ const o=e.target.closest(".opt"); if(!o) return; const p=BUILDS[wbI].parts[wbPick.length];
+    if(+o.dataset.k===p[2]){ wbPick.push(p[2]); RENDER.write(); } else { o.classList.add("wrong"); o.disabled=true; const f=$("#wbfb"); f.hidden=false; f.className="fb bad"; f.textContent="That chunk isn't scientifically true. Try another!"; } };
+  const wn=$("#wbnext"); if(wn) wn.onclick=()=>{ award(10,"sentence built"); wbI++; wbPick=[]; RENDER.write(); };
+  if($("#cq3")) mcq($("#cq3"), {a:"Which is the best complex sentence?", o:COMBINE[wbI-BUILDS.length].o, c:COMBINE[wbI-BUILDS.length].c, why:COMBINE[wbI-BUILDS.length].why}, first=>{ award(first?10:5); const r=document.createElement("div"); r.className="row"; r.innerHTML='<button class="btn" id="cnext">Next →</button>'; $("#cq3").append(r); $("#cnext").onclick=()=>{ wbI++; RENDER.write(); }; });
+  const ws=$("#wsave"); if(ws) ws.onclick=()=>{ const t=$("#mine").value.trim(); if(t.split(/\s+/).length<6){ toast("Write a little more!"); return; } S.writing=t; save(); finish("write",30,"Writer!"); toast("Saved! ⚡"); RENDER.write(); };
+  const wr=$("#wredo"); if(wr) wr.onclick=()=>{ wbI=0; wbPick=[]; RENDER.write(); };
+};
+
+/* 7 QUIZ */
+const QUIZ = [
+ {a:"What is a producer?", o:["An organism that makes its own food","An organism that eats only meat","An organism that breaks down dead things","An animal that hunts"], c:0, why:"Producers make their own food."},
+ {a:"Producers make food through a process called…", o:["Decomposition","Photosynthesis","Hibernation","Digestion"], c:1, why:"Photosynthesis uses sunlight to make food."},
+ {a:"Which 3 things does a plant need for photosynthesis?", o:["Sunlight, water, carbon dioxide","Soil, oxygen, sugar","Meat, water, sunlight","Moonlight, rocks, air"], c:0, why:"Sunlight + water + carbon dioxide → sugar + oxygen."},
+ {a:"Why do consumers need to eat?", o:["To make oxygen","To get energy to move, grow, heal and reproduce","To make sunlight","They don't need to"], c:1, why:"Food = energy for living."},
+ {a:"A deer eats only grass and leaves. It is a…", o:["Carnivore","Omnivore","Herbivore","Decomposer"], c:2, why:"Only plants = herbivore."},
+ {a:"Which is an omnivore?", o:["Lion","Human","Cow","Mushroom"], c:1, why:"People eat plants and animals."},
+ {a:"A vulture eats animals that are already dead. It is a…", o:["Scavenger","Producer","Herbivore","Decomposer"], c:0, why:"Scavengers eat dead animals."},
+ {a:"Which of these is a decomposer?", o:["Hawk","Bacteria","Grass","Rabbit"], c:1, why:"Bacteria and fungi break down dead matter."},
+ {a:"Decomposers return ______ to the soil.", o:["sunlight","nutrients","oxygen","predators"], c:1, why:"Nutrients go back to the soil for plants."},
+ {a:"The first organism in a food chain is always a…", o:["Producer","Carnivore","Decomposer","Top predator"], c:0, why:"Chains start with a producer."},
+ {a:"In a food chain, what do the arrows show?", o:["Who is bigger","The flow of energy from one organism to the next","Where animals live","Who is the fastest"], c:1, why:"Arrows = energy flow, pointing to the eater."},
+ {a:"grass → mouse → snake → hawk. The snake is the…", o:["Producer","1st level consumer","2nd level consumer","3rd level consumer"], c:2, why:"Grass (producer), mouse (1st), snake (2nd), hawk (3rd)."},
+ {a:"What is a food web?", o:["One single food chain","Many overlapping food chains in a community","A spider's home","A list of producers"], c:1, why:"Food webs are overlapping food chains."},
+ {a:"In the kookaburra web, what does the rabbit eat?", o:["Snake","Grass","Mouse","Eagle"], c:1, why:"The arrow into the rabbit comes from the grass."},
+ {a:"About how much energy passes up to the next level of an energy pyramid?", o:["100%","50%","10%","0%"], c:2, why:"The 10% rule!"},
+ {a:"If grass has 10,000 units of energy, about how many reach a mouse that eats it?", o:["10,000","5,000","1,000","10"], c:2, why:"10% of 10,000 = 1,000."},
+ {a:"Why is energy lost at each level?", o:["Organisms use it to live (move, grow, stay warm) and lose it as heat","It goes back to the sun","Decomposers steal it","Plants hide it"], c:0, why:"Most energy is used up living or escapes as heat."},
+ {a:"Almost all energy in an ecosystem comes from…", o:["The soil","The sun","Water","Carnivores"], c:1, why:"The sun powers it all!"}
+];
+let qz=null;
+RENDER.quiz = () => {
+  if(!qz){ M.innerHTML = head(MISSIONS[6], `${QUIZ.length} questions on everything in Chapter 2, Section 1.`) + `<div class="card"><p>Get 80% or more for 3 stars. Your best: <b>${S.best}/${QUIZ.length}</b></p><div class="row"><button class="btn sun" id="qstart">Start the quiz</button></div></div>`;
+    $("#qstart").onclick=()=>{ qz={list:shuffle(QUIZ).map(q=>{const ord=shuffle(q.o.map((_,i)=>i)); return {a:q.a,o:ord.map(i=>q.o[i]),c:ord.indexOf(q.c),why:q.why};}), i:0, score:0, miss:[]}; RENDER.quiz(); }; return; }
+  if(qz.i>=qz.list.length){ const n=qz.score, tot=qz.list.length, pct=n/tot, st=pct>=.8?3:pct>=.6?2:1;
+    if(n>S.best){ S.best=n; save(); }
+    if(pct>=.8) finish("quiz",50,"Quiz master!");
+    M.innerHTML = head(MISSIONS[6], "Results") + `<div class="card"><div class="big">${n} / ${tot}</div><div class="stars">${"⭐".repeat(st)}${"☆".repeat(3-st)}</div>
+     <p style="text-align:center">${pct>=.8?"Amazing! You're ready for the test! 🌞":"Good work! Review the ones you missed and try again for 3 stars."}</p>
+     ${qz.miss.length?`<h3>Review these</h3>${qz.miss.map(q=>`<div class="vocab"><b>${esc(q.a)}</b><br>✓ ${esc(q.o[q.c])}. ${esc(q.why)}</div>`).join("")}`:""}
+     <div class="row"><button class="btn sun" id="qagain">Try again</button><button class="btn alt" data-go="learn">Back to the story</button></div></div>`;
+    $("#qagain").onclick=()=>{ qz=null; RENDER.quiz(); $("#qstart").click(); }; return; }
+  const q=qz.list[qz.i];
+  M.innerHTML = head(MISSIONS[6], `Question ${qz.i+1} of ${qz.list.length}`) + `<div class="card"><div class="bar"><i style="width:${qz.i/qz.list.length*100}%"></i></div>
+   <div class="ask" style="font-size:1.2rem;font-weight:800">${esc(q.a)}</div><div class="opts" id="qo">${q.o.map((t,i)=>`<button class="opt" data-i="${i}">${esc(t)}</button>`).join("")}</div><div class="fb" id="qfb" hidden></div><div class="row" id="qn"></div></div>`;
+  $("#qo").onclick=e=>{ const b=e.target.closest(".opt"); if(!b||b.disabled) return; const i=+b.dataset.i, fb=$("#qfb");
+    M.querySelectorAll(".opt").forEach(x=>{x.disabled=true; if(+x.dataset.i===q.c) x.classList.add("right");});
+    fb.hidden=false;
+    if(i===q.c){ qz.score++; fb.className="fb good"; fb.textContent="Correct! "+q.why; S.pts+=5; save(); paintPurse(); }
+    else { b.classList.add("wrong"); qz.miss.push(q); fb.className="fb bad"; fb.textContent="Not this time. "+q.why; }
+    $("#qn").innerHTML=`<button class="btn" id="qnext">${qz.i<qz.list.length-1?"Next →":"See my score"}</button>`; $("#qnext").onclick=()=>{ qz.i++; RENDER.quiz(); }; $("#qnext").focus(); };
+};
+
+paintPurse(); nav(); RENDER.learn();
+})();
+</script>
+</body>
+</html>
