@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rocket Math: Long Multiplication</title>
+<meta name="description" content="A game-style 5th grade lesson on long multiplication: the tens row, fresh carries, adding the rows, and using an estimate as a mistake alarm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#F5F6FC,#0C1024);--paper:light-dark(#FFFFFF,#161C3A);--ink:light-dark(#141A38,#ECEFFF);--muted:light-dark(#545C80,#A8B0D6);
+  --line:light-dark(#D5DAF0,#2A3360);--space:#1B2154;--space2:light-dark(#DDE1FA,#232B5C);--flame:#FF8A1F;--flame-ink:#3A1E00;--gold:#FFC93C;
+  --sky:light-dark(#3D5AFE,#8C9EFF);--good:light-dark(#178A5B,#3CC79D);--bad:light-dark(#C8283F,#FF6B81);--chip:light-dark(#E8EBFA,#222A55);
+  --c1:light-dark(#8A93B8,#7D86AE);--c2:light-dark(#D4570A,#FF9E4F);--cs:light-dark(#178A5B,#3CC79D);
+  --f-d:"Fredoka","Trebuchet MS",system-ui,sans-serif;--f-b:"Nunito","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-b);overflow-x:clip}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--space);color:#fff;padding:20px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 12% 20%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 30% 70%,#fff6 50%,transparent 51%),radial-gradient(2px 2px at 55% 30%,#fff9 50%,transparent 51%),radial-gradient(1.5px 1.5px at 75% 80%,#fff7 50%,transparent 51%),radial-gradient(2px 2px at 88% 15%,#fff8 50%,transparent 51%),radial-gradient(1.5px 1.5px at 45% 90%,#fff5 50%,transparent 51%);pointer-events:none}
+.hero .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:end;position:relative}
+.hero h1{font-size:clamp(2rem,5.5vw,3.2rem);line-height:1.05}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#CDD3F5;margin-top:8px;max-width:48ch}
+.hero .txt{padding-bottom:22px;display:grid;gap:12px}
+.purse{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.coin{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#3A2A00;border-radius:999px;padding:4px 14px 4px 6px;font-weight:800;font-family:var(--f-d);font-size:1.1rem}
+.coin i{width:24px;height:24px;border-radius:50%;background:#F2A900;box-shadow:inset 0 0 0 3px #FFE08A;display:block}
+.rank{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;font-weight:700}
+.rocket{display:flex;justify-content:center}
+.rocket svg{width:100%;max-width:240px;height:auto;display:block}
+.flight{max-width:1100px;margin:0 auto;padding:10px 0 16px;display:flex;align-items:center;gap:6px;overflow-x:auto;position:relative}
+.flight .leg{flex:1;min-width:14px;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
+.flight .leg.on{background:var(--flame)}
+.flight button{flex:none;border:0;border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:.92rem;display:flex;gap:6px;align-items:center;min-height:44px}
+.flight button .n{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-family:var(--f-d)}
+.flight button.done .n{background:var(--flame);color:var(--flame-ink)}
+.flight button[aria-selected=true]{background:#fff;color:var(--space)}
+@media(max-width:720px){.hero .in{grid-template-columns:1fr}.rocket{order:-1}.rocket svg{max-width:150px}.hero .txt{padding-bottom:0}}
+
+main{max-width:1100px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left));display:grid;gap:18px}
+.lead{display:grid;gap:6px}
+.lead h2{font-size:clamp(1.6rem,4vw,2.1rem)}
+.lead p{color:var(--muted);max-width:70ch}
+.box{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:8px 16px;font-weight:800;min-height:44px}
+.btn.pri{background:var(--sky);border-color:var(--sky);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.chip{background:var(--chip);border-radius:8px;padding:2px 10px;font-weight:700}
+.msg{font-weight:700;min-height:1.6em}
+.msg.good{color:var(--good)}.msg.bad{color:var(--bad)}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pop{position:fixed;z-index:9;pointer-events:none;font-family:var(--f-d);font-weight:700;color:#3A2A00;background:var(--gold);border-radius:999px;padding:2px 10px;animation:up 1s ease-out forwards}
+@keyframes up{to{transform:translateY(-50px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* learn */
+.lesson{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}
+#chaps{display:grid;gap:6px}
+#chaps button{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 10px;text-align:left;font-weight:800;display:flex;gap:8px;align-items:center;min-height:44px;line-height:1.2}
+#chaps button .n{width:26px;height:26px;flex:none;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-family:var(--f-d)}
+#chaps button.done .n{background:var(--good);color:#fff}
+#chaps button[aria-current=true]{border-color:var(--sky);background:var(--sky);color:#fff}
+#lstage{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px;scroll-margin-top:12px}
+#lstage h2{font-size:clamp(1.4rem,4vw,1.9rem)}
+#lstage .say{display:grid;gap:10px;max-width:68ch}
+.big{font-family:var(--f-d);font-weight:600}
+.key{background:light-dark(#FFF3D6,#3A2E10);border-left:5px solid var(--gold);border-radius:10px;padding:10px 14px;font-weight:700}
+.ck{display:grid;gap:8px;border-top:2px dashed var(--line);padding-top:14px}
+.ck h3{font-size:1.15rem}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;text-align:left;font-weight:700;min-height:52px}
+.opts button.right{background:var(--good);border-color:var(--good);color:#fff}
+.opts button.wrongc{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+@media(max-width:760px){.lesson{grid-template-columns:1fr}#chaps{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;padding-bottom:4px}#chaps button .t{display:none}}
+
+/* visuals */
+.vis{background:var(--chip);border-radius:14px;padding:14px;display:grid;gap:10px;justify-items:center}
+.vis svg{width:100%;max-width:520px;height:auto;display:block}
+.slide{display:flex;gap:18px;align-items:center;flex-wrap:wrap;justify-content:center;font-family:var(--f-d);font-size:clamp(1.3rem,4vw,1.8rem);font-weight:600}
+.slide b{color:var(--flame)}
+.meter{width:100%;max-width:560px;display:grid;gap:6px}
+.meter .bar{position:relative;height:56px;border-radius:12px;background:linear-gradient(90deg,light-dark(#CBEFDD,#1D4A3A) 0 18%,light-dark(#FFE1E1,#4A1D27) 18%)}
+.meter .mk{position:absolute;top:0;bottom:0;width:4px;border-radius:2px;transform:translateX(-2px)}
+.meter .lab{position:absolute;top:60px;transform:translateX(-50%);font-weight:800;font-size:.85rem;white-space:nowrap}
+.meter .labs{position:relative;height:44px}
+
+/* the long-multiplication board */
+.work{display:grid;gap:12px}
+.board{--cw:clamp(30px,8.5vw,46px);justify-self:center;display:grid;gap:0;font-family:var(--f-d);font-weight:600;padding:12px 16px;background:var(--paper);border:2px solid var(--line);border-radius:14px}
+.vis .board{background:var(--paper)}
+.wr{display:grid;grid-template-columns:repeat(var(--w),var(--cw));justify-content:end}
+.wr .c{height:calc(var(--cw)*1.12);display:grid;place-items:center;font-size:calc(var(--cw)*.78);border-radius:8px;position:relative}
+.wr.small .c{height:calc(var(--cw)*.62);font-size:calc(var(--cw)*.46)}
+.wr.c1 .c{color:var(--c1)}.wr.c2 .c{color:var(--c2)}.wr.cs .c{color:var(--cs)}
+.wr.c1 .c.old::after{content:"";position:absolute;left:22%;right:22%;top:50%;height:3px;background:var(--bad);transform:rotate(-30deg);border-radius:2px}
+.wr.c1 .c.old{opacity:.55}
+.wr.rule{border-bottom:3px solid var(--ink)}
+.wr .c.hl{background:light-dark(#FFE9C7,#4A3510)}
+.wr .c.hlc{background:light-dark(#FFE9C7,#4A3510);outline:2px solid var(--flame)}
+.wr .c.act{outline:3px dashed var(--sky);outline-offset:-3px;background:light-dark(#E3E8FF,#28316A)}
+.wr .c.fresh{animation:fresh .45s}
+@keyframes fresh{from{transform:scale(1.6);color:var(--good)}}
+.wr .c.bad{background:light-dark(#FFE1E1,#4A1D27)}
+.wr .c.sign{color:var(--muted)}
+.wr.tag-r .c:first-child::before{content:attr(data-tag)}
+.rowtag{position:absolute;left:calc(var(--cw)*-.1)}
+.ask{display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:center;text-align:center}
+.ask .q{font-family:var(--f-d);font-size:clamp(1.2rem,4vw,1.6rem);font-weight:600}
+.bubble{min-width:84px;min-height:52px;border:3px solid var(--sky);border-radius:14px;display:grid;place-items:center;font-family:var(--f-d);font-size:1.6rem;font-weight:700;background:var(--paper);padding:0 10px}
+.say2{text-align:center;font-weight:700;min-height:1.6em;max-width:60ch;justify-self:center}
+.say2.good{color:var(--good)}.say2.bad{color:var(--bad)}
+.pad{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;max-width:420px;width:100%;justify-self:center}
+.pad button{min-height:52px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-family:var(--f-d);font-size:1.4rem;font-weight:700}
+.pad button.ok{grid-column:span 2;background:var(--sky);border-color:var(--sky);color:#fff;font-size:1.1rem}
+.pad button.del{font-size:1.1rem}
+@media(max-width:420px){.pad{grid-template-columns:repeat(5,minmax(0,1fr))}.pad button.ok{grid-column:span 3}.pad button.del{grid-column:span 2}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:.85rem;font-weight:700;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+
+/* static board labels */
+.wr.pickable{cursor:default}
+.wr.flag .c{background:light-dark(#FFE1E1,#4A1D27)}
+.wr.okrow .c{background:light-dark(#CBEFDD,#1D4A3A)}
+.fix{font-weight:700}
+
+/* fact fuel */
+.fuel{display:grid;gap:12px;justify-items:center;text-align:center}
+.fq{font-family:var(--f-d);font-size:clamp(2.2rem,9vw,3.6rem);font-weight:700}
+.fin{width:160px;text-align:center;font-family:var(--f-d);font-size:2rem;font-weight:700;border:3px solid var(--sky);border-radius:14px;padding:4px;background:var(--paper)}
+.gauge{width:100%;max-width:480px;height:18px;border-radius:9px;background:var(--chip);overflow:hidden}
+.gauge i{display:block;height:100%;background:linear-gradient(90deg,var(--flame),var(--gold));width:0;transition:width .3s}
+.stat{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;font-weight:800;color:var(--muted)}
+
+/* estimate inputs */
+.est{display:grid;gap:10px}
+.est label{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-weight:700}
+.est input{width:130px;font-family:var(--f-d);font-size:1.3rem;font-weight:700;border:2px solid var(--line);border-radius:10px;padding:4px 10px;background:var(--paper)}
+.est input.ok{border-color:var(--good);background:light-dark(#E2F6EC,#173A2E)}
+.est input.no{border-color:var(--bad)}
+.stars{font-size:1.8rem;letter-spacing:4px;color:var(--gold)}
+.done-card{text-align:center;justify-items:center}
+</style>
+</head>
+<body>
+<nav style="background:#1d2b4f;padding:8px 14px"><a id="trail-home" href="../index.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 2px;color:#fff;font:700 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Liv Level Up</a></nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="txt">
+      <h1>Rocket Math: <span>Long Multiplication</span></h1>
+      <p>Build big answers one row at a time, keep your carries straight, and use an estimate as your mistake alarm. Fill the fuel tank to launch!</p>
+      <div class="purse"><span class="coin"><i></i><span id="coins">0</span></span><span class="rank" id="rank">Cadet</span></div>
+    </div>
+    <div class="rocket" aria-hidden="true"><svg id="rocketSvg" viewBox="0 0 200 200"></svg></div>
+  </div>
+  <div class="flight" id="flight" role="tablist" aria-label="Lesson parts"></div>
+</header>
+
+<main id="main"></main>
+
+<script>
+"use strict";
+/* ---------- storage ---------- */
+const KEY = "liv-rocket-math";
+let S = {coins: 0, ch: {}, done: {}, best: null};
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const fmt = n => Number(n).toLocaleString("en-US");
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const $ = (s, r = document) => r.querySelector(s);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function addCoins(n, el) {
+  S.coins += n; save(); $("#coins").textContent = S.coins;
+  if (el) {
+    const r = el.getBoundingClientRect(), p = document.createElement("div");
+    p.className = "pop"; p.textContent = "+" + n;
+    p.style.left = (r.left + r.width / 2 - 16) + "px"; p.style.top = (r.top - 4) + "px";
+    document.body.appendChild(p); setTimeout(() => p.remove(), 1000);
+  }
+}
+
+/* ---------- parts ---------- */
+const MISSIONS = [
+  {id: "m1", name: "Fact Fuel", short: "Facts"},
+  {id: "m2", name: "Row Builder", short: "Rows"},
+  {id: "m3", name: "Mistake Detective", short: "Detective"},
+  {id: "m4", name: "Mistake Alarm", short: "Alarm"},
+  {id: "m5", name: "Launch Test", short: "Launch"}
+];
+const TOTAL = 6 + MISSIONS.length;
+function progress() { return Object.keys(S.ch).length + Object.keys(S.done).length; }
+function rankName() {
+  const p = progress();
+  return p >= TOTAL ? "Rocket Commander" : p >= 8 ? "Pilot" : p >= 4 ? "Engineer" : "Cadet";
+}
+function drawRocket() {
+  const f = Math.min(1, progress() / TOTAL), h = 70 * f;
+  $("#rocketSvg").innerHTML = `
+    <circle cx="40" cy="40" r="14" fill="#FFC93C" opacity=".9"/><circle cx="34" cy="36" r="3" fill="#F2A900"/>
+    <path d="M100 18c26 18 34 52 24 102H76C66 70 74 36 100 18z" fill="#fff" stroke="#9FA8DA" stroke-width="3"/>
+    <clipPath id="tank"><rect x="86" y="72" width="28" height="70" rx="6"/></clipPath>
+    <rect x="86" y="72" width="28" height="70" rx="6" fill="#2A3270"/>
+    <rect x="86" y="${142 - h}" width="28" height="${h}" fill="#FF8A1F" clip-path="url(#tank)"/>
+    <rect x="86" y="72" width="28" height="70" rx="6" fill="none" stroke="#9FA8DA" stroke-width="3"/>
+    <circle cx="100" cy="52" r="11" fill="#8C9EFF" stroke="#fff" stroke-width="4"/>
+    <path d="M76 120l-20 26h26zM124 120l20 26h-26z" fill="#FF5A5F"/>
+    <path d="M86 146h28l-4 10H90z" fill="#9FA8DA"/>
+    ${f >= 1 ? '<path d="M90 158q10 34 20 0" fill="#FFC93C"/><path d="M94 158q6 20 12 0" fill="#FF8A1F"/>' : ""}
+    <text x="100" y="186" text-anchor="middle" fill="#CDD3F5" font-family="Fredoka,sans-serif" font-size="14" font-weight="700">Fuel ${Math.round(f * 100)}%</text>`;
+  $("#coins").textContent = S.coins;
+  $("#rank").textContent = rankName();
+}
+
+let view = "learn";
+function drawFlight() {
+  const parts = [{id: "learn", label: "Learn", n: "★"}].concat(MISSIONS.map((m, i) => ({id: m.id, label: m.short, n: i + 1})));
+  $("#flight").innerHTML = parts.map((p, i) => {
+    const done = p.id === "learn" ? Object.keys(S.ch).length >= 6 : S.done[p.id];
+    return (i ? `<span class="leg ${done ? "on" : ""}"></span>` : "") +
+      `<button role="tab" data-v="${p.id}" class="${done ? "done" : ""}" aria-selected="${view === p.id}"><span class="n">${p.n}</span>${p.label}</button>`;
+  }).join("");
+  $("#flight").querySelectorAll("button").forEach(b => b.onclick = () => go(b.dataset.v));
+}
+function refresh() { drawRocket(); drawFlight(); }
+function go(v) {
+  view = v; active = null; refresh();
+  const m = $("#main");
+  if (v === "learn") learn();
+  else ({m1: factFuel, m2: rowBuilder, m3: detective, m4: alarm, m5: launch})[v]();
+  window.scrollTo({top: Math.min(window.scrollY, $(".hero").offsetHeight), behavior: "smooth"});
+}
+function finishMission(id) {
+  const first = !S.done[id];
+  S.done[id] = true; save(); refresh();
+  return first;
+}
+function nextBtn(id) {
+  const i = MISSIONS.findIndex(m => m.id === id), nx = MISSIONS[i + 1];
+  return nx ? `<button class="btn pri" onclick="go('${nx.id}')">Next: ${nx.name}</button>` : `<button class="btn pri" onclick="location.href='../index.html'">Back to Liv Level Up</button>`;
+}
+
+/* ---------- long multiplication engine ---------- */
+const dig = n => String(n).split("").reverse().map(Number); // index 0 = ones
+
+function plan(a, b) {
+  const A = dig(a), B = dig(b), P = a * b, steps = [];
+  const two = B.length === 2;
+  function rowSteps(row, crow, m, mcol, shift) {
+    let carry = 0;
+    for (let i = 0; i < A.length; i++) {
+      const d = A[i], p = d * m + carry, last = i === A.length - 1;
+      steps.push({t: "mul", row, crow, i, m, mcol, d, cin: carry, p, col: i + shift, last});
+      carry = last ? 0 : Math.floor(p / 10);
+    }
+  }
+  rowSteps("r1", "c1", B[0], 0, 0);
+  if (two) {
+    steps.push({t: "zero", row: "r2", col: 0, m: B[1]});
+    rowSteps("r2", "c2", B[1], 1, 1);
+    const R1 = dig(a * B[0]), R2 = dig(a * B[1] * 10), L = String(P).length;
+    let c = 0;
+    for (let k = 0; k < L; k++) {
+      const x = R1[k], y = R2[k], s = (x || 0) + (y || 0) + c, last = k === L - 1;
+      steps.push({t: "sum", col: k, x, y, cin: c, s, last});
+      c = Math.floor(s / 10);
+    }
+  }
+  return {a, b, A, B, P, two, steps, W: Math.max(String(P).length, A.length, B.length + 1) + 1};
+}
+function askText(st, pl) {
+  if (st.t === "mul") return `${st.m} × ${st.d}` + (st.cin ? ` + ${st.cin}` : "");
+  if (st.t === "zero") return "Placeholder for the ones place";
+  const parts = [];
+  if (st.x !== undefined) parts.push(st.x);
+  if (st.y !== undefined) parts.push(st.y);
+  if (st.cin) parts.push(st.cin);
+  return parts.length ? parts.join(" + ") : "0";
+}
+function answerOf(st) { return st.t === "mul" ? st.p : st.t === "zero" ? 0 : st.s; }
+function narrate(st, pl) {
+  if (st.t === "zero") return `Row 2 is really × ${st.m}0, so a 0 holds the ones place first.`;
+  const v = answerOf(st), q = askText(st, pl);
+  if (st.t === "sum" && st.x === undefined && st.y === undefined) return `Bring down the carried ${st.cin}.`;
+  if (st.t === "sum" && q.indexOf("+") < 0) return `Just bring down the ${v}.`;
+  let s = `${q} = ${v}. `;
+  if (v >= 10 && !st.last) s += `Write the ${v % 10} and carry the ${Math.floor(v / 10)}.`;
+  else if (v >= 10) s += `It's the last one, so write the whole ${v}.`;
+  else s += `Write the ${v}.`;
+  return s;
+}
+function phaseIntro(st, pl) {
+  if (st.t === "mul" && st.row === "r1" && st.i === 0) return `Row 1: multiply every top digit by the ${pl.B[0]} (the ones digit), going right to left.`;
+  if (st.t === "zero") return `Row 1 done! The old carries get crossed out. Row 2 multiplies by the ${pl.B[1]}, which is really ${pl.B[1]}0.`;
+  if (st.t === "sum" && st.col === 0) return `Both rows done. Now add them, right to left.`;
+  return "";
+}
+
+let active = null; // the board that listens to the keyboard
+
+/* opts: mode "demo" | "guided" | "solo", onDone(result), onFirstTry(el) */
+function Board(host, a, b, opts) {
+  const pl = plan(a, b), mode = opts.mode;
+  const st = {c1: {}, c2: {}, cs: {}, r1: {}, r2: {}, sum: {}};
+  let idx = 0, tries = 0, misses = 0, typed = "", fresh = null;
+  const rows = pl.two ? ["c2", "c1", "top", "bot", "cs", "r1", "r2", "sum"] : ["c1", "top", "bot", "r1"];
+  host.innerHTML = `<div class="work">
+      <div class="board" style="--w:${pl.W}"></div>
+      ${pl.two ? `<div class="legend"><span><i style="background:var(--c1)"></i>row 1 carries</span><span><i style="background:var(--c2)"></i>row 2 carries</span><span><i style="background:var(--cs)"></i>adding carries</span></div>` : ""}
+      <div class="say2" aria-live="polite"></div>
+      <div class="ask"></div>
+      <div class="pad"></div>
+    </div>`;
+  const boardEl = $(".board", host), sayEl = $(".say2", host), askEl = $(".ask", host), padEl = $(".pad", host);
+
+  function apply(s) {
+    if (s.t === "mul") {
+      st[s.row][s.col] = s.p % 10;
+      if (s.last) { if (s.p >= 10) st[s.row][s.col + 1] = Math.floor(s.p / 10); }
+      else if (s.p >= 10) st[s.crow][s.i + 1] = Math.floor(s.p / 10);
+      fresh = s;
+    } else if (s.t === "zero") { st.r2[0] = 0; fresh = s; }
+    else {
+      st.sum[s.col] = s.s % 10;
+      if (!s.last && s.s >= 10) st.cs[s.col + 1] = Math.floor(s.s / 10);
+      fresh = s;
+    }
+  }
+  function cell(row, col) {
+    const W = pl.W;
+    if (row === "top") return col < pl.A.length ? pl.A[col] : "";
+    if (row === "bot") return col < pl.B.length ? pl.B[col] : col === W - 1 ? "×" : "";
+    if (row === "r2" && col === W - 1) return "+";
+    const v = st[row][col];
+    return v === undefined ? "" : v;
+  }
+  function render() {
+    const cur = pl.steps[idx], W = pl.W;
+    const r2started = pl.steps.slice(0, idx + (mode === "demo" ? 0 : 1)).some(s => s.row === "r2" || s.t === "sum");
+    boardEl.innerHTML = rows.map(row => {
+      const small = row[0] === "c";
+      const rule = row === "bot" || (row === "r2");
+      let cells = "";
+      for (let k = W - 1; k >= 0; k--) {
+        const cls = ["c"];
+        const v = cell(row, k);
+        if ((row === "bot" && k === W - 1) || (row === "r2" && k === W - 1)) cls.push("sign");
+        if (row === "c1" && r2started && v !== "") cls.push("old");
+        if (cur) {
+          if (cur.t === "mul") {
+            if (row === "top" && k === cur.i) cls.push("hl");
+            if (row === "bot" && k === cur.mcol) cls.push("hl");
+            if (mode !== "solo" && cur.cin && row === cur.crow && k === cur.i) cls.push("hlc");
+            if (row === cur.row && k === cur.col) cls.push("act");
+          } else if (cur.t === "zero") {
+            if (row === "r2" && k === 0) cls.push("act");
+          } else {
+            if ((row === "r1" || row === "r2") && k === cur.col && v !== "") cls.push("hl");
+            if (row === "cs" && k === cur.col && cur.cin && mode !== "solo") cls.push("hlc");
+            if (row === "sum" && k === cur.col) cls.push("act");
+          }
+        }
+        if (fresh && ((row === fresh.row && (k === fresh.col || (fresh.last && fresh.t === "mul" && k === fresh.col + 1))) ||
+            (fresh.t === "mul" && row === fresh.crow && k === fresh.i + 1 && !fresh.last) ||
+            (fresh.t === "sum" && ((row === "sum" && k === fresh.col) || (row === "cs" && k === fresh.col + 1))))) cls.push("fresh");
+        cells += `<span class="${cls.join(" ")}">${v}</span>`;
+      }
+      return `<div class="wr ${small ? "small " + row : ""} ${rule ? "rule" : ""}">${cells}</div>`;
+    }).join("");
+    fresh = null;
+    if (!cur) { askEl.innerHTML = ""; padEl.innerHTML = ""; return; }
+    if (mode === "demo") {
+      askEl.innerHTML = `<button class="btn pri" type="button">${idx === 0 ? "Show me step 1" : "Next step"}</button><span class="chip">Step ${idx + 1} of ${pl.steps.length}</span>`;
+      $("button", askEl).onclick = () => {
+        const s = pl.steps[idx], intro = phaseIntro(s, pl);
+        apply(s); idx++;
+        sayEl.className = "say2"; sayEl.textContent = (intro ? intro + " " : "") + narrate(s, pl);
+        render();
+        if (idx >= pl.steps.length) { sayEl.textContent += ` Done: ${fmt(pl.a)} × ${fmt(pl.b)} = ${fmt(pl.P)}!`; opts.onDone && opts.onDone({misses: 0}); }
+      };
+      return;
+    }
+    const q = mode === "guided" || tries > 0 ? (cur.t === "zero" ? "Row 2 starts with a placeholder. What goes in the glowing box?" : `${askText(cur, pl)} = ?`) : (cur.t === "zero" ? "What goes in the glowing box?" : "What does the glowing spot give you?");
+    askEl.innerHTML = `<span class="q">${esc(q)}</span><span class="bubble" aria-live="polite">${typed || "&nbsp;"}</span>`;
+    if (!padEl.childElementCount) {
+      padEl.innerHTML = [1,2,3,4,5,6,7,8,9,0].map(n => `<button type="button" data-k="${n}">${n}</button>`).join("") +
+        `<button type="button" class="del" data-k="del" aria-label="Delete">⌫</button><button type="button" class="ok" data-k="ok">Check</button>`;
+      padEl.querySelectorAll("button").forEach(btn => btn.onclick = () => key(btn.dataset.k));
+    }
+  }
+  function key(k) {
+    if (idx >= pl.steps.length || mode === "demo") return;
+    if (k === "del") typed = typed.slice(0, -1);
+    else if (k === "ok") return check();
+    else if (typed.length < 3) typed += k;
+    const b = $(".bubble", askEl); if (b) b.innerHTML = typed || "&nbsp;";
+  }
+  function hint(cur, v) {
+    if (cur.t === "zero") return "Row 2 always starts with a 0 placeholder, because you're multiplying by tens.";
+    if (cur.t === "sum") {
+      if (cur.cin && v === cur.s - cur.cin) return `Don't forget the ${cur.cin} you carried while adding!`;
+      return `Add the column carefully: ${askText(cur, pl)}.`;
+    }
+    const old = cur.row === "r2" ? st.c1[cur.i] : 0;
+    if (old && v === cur.p + old) return `Careful! That little ${old} up top is an OLD carry from row 1. Row 2 only adds its own carries.`;
+    if (cur.cin && v === cur.d * cur.m) return `So close! Now add the ${cur.cin} you carried.`;
+    return `Check the fact: ${cur.m} × ${cur.d} = ?` + (cur.cin ? ` Then add the ${cur.cin} you carried.` : "");
+  }
+  function check() {
+    if (typed === "") return;
+    const cur = pl.steps[idx], v = Number(typed), want = answerOf(cur);
+    typed = "";
+    if (v === want) {
+      const intro = phaseIntro(pl.steps[idx + 1] || {}, pl);
+      if (tries === 0 && opts.onFirstTry) opts.onFirstTry($(".bubble", askEl));
+      apply(cur); idx++; tries = 0;
+      sayEl.className = "say2 good";
+      sayEl.textContent = (mode === "guided" ? narrate(cur, pl) : "Yes!") + (intro ? " " + intro : "");
+    } else {
+      tries++;
+      if (tries >= 3) {
+        misses++; apply(cur); idx++; tries = 0;
+        sayEl.className = "say2 bad";
+        sayEl.textContent = `It's ${want}. ${narrate(cur, pl)} Let's keep going!`;
+      } else {
+        sayEl.className = "say2 bad"; sayEl.textContent = hint(cur, v);
+        boardEl.classList.remove("shake"); void boardEl.offsetWidth; boardEl.classList.add("shake");
+      }
+    }
+    render();
+    if (idx >= pl.steps.length) {
+      sayEl.className = "say2 good";
+      sayEl.textContent = `${fmt(pl.a)} × ${fmt(pl.b)} = ${fmt(pl.P)}!`;
+      active = null;
+      opts.onDone && opts.onDone({misses, P: pl.P});
+    }
+  }
+  render();
+  if (mode !== "demo") {
+    active = {key};
+    sayEl.textContent = phaseIntro(pl.steps[0], pl);
+  } else sayEl.textContent = "Tap the button to watch each step.";
+  return {plan: pl};
+}
+document.addEventListener("keydown", e => {
+  if (!active || e.target.tagName === "INPUT") return;
+  if (/^[0-9]$/.test(e.key)) active.key(e.key);
+  else if (e.key === "Backspace") { e.preventDefault(); active.key("del"); }
+  else if (e.key === "Enter") { e.preventDefault(); active.key("ok"); }
+});
+
+/* static (already-worked) board for the detective */
+function staticBoard(a, b, r1, r2, sum, flag, okRow) {
+  const A = dig(a), B = dig(b);
+  const W = Math.max(String(sum).length, String(r1).length, String(r2).length, A.length, B.length + 1) + 1;
+  const line = (vals, extra, sign) => {
+    let s = "";
+    for (let k = W - 1; k >= 0; k--) s += `<span class="c ${k === W - 1 && sign ? "sign" : ""}">${k === W - 1 && sign ? sign : (vals[k] ?? "")}</span>`;
+    return `<div class="wr ${extra}">${s}</div>`;
+  };
+  const cls = r => (flag === r ? "flag " : "") + (okRow === r ? "okrow " : "");
+  return `<div class="board" style="--w:${W}">` + line(A, "") + line(B, "rule", "×") +
+    line(dig(r1), cls("r1")) + line(dig(r2), "rule " + cls("r2"), "+") + line(dig(sum), cls("sum")) + `</div>`;
+}
+
+/* rounding to the biggest place */
+function roundBig(n) { const p = Math.pow(10, String(n).length - 1); return Math.round(n / p) * p; }
+
+/* ---------- LEARN ---------- */
+const CHAPTERS = [
+  {
+    title: "Split it into easy pieces",
+    body: () => `<div class="say">
+        <p>58 × 32 looks scary. But 32 is really just <b>30 + 2</b>. So we can do two easier problems and add them up:</p>
+        <p class="big">58 × 2 &nbsp;and&nbsp; 58 × 30</p>
+        <p>That's all long multiplication is: one row for the ones digit, one row for the tens digit, then add.</p>
+      </div>
+      <div class="vis">
+        <svg viewBox="0 0 440 230" role="img" aria-label="A rectangle 58 tall split into a 30 wide part worth 1,740 and a 2 wide part worth 116">
+          <text x="200" y="22" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="20" fill="currentColor">30</text>
+          <text x="388" y="22" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="20" fill="currentColor">2</text>
+          <text x="22" y="105" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="20" fill="currentColor">58</text>
+          <rect x="45" y="34" width="310" height="140" rx="8" fill="#8C9EFF" opacity=".55"/>
+          <rect x="365" y="34" width="46" height="140" rx="8" fill="#FF8A1F" opacity=".7"/>
+          <text x="200" y="112" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="24" fill="currentColor">58 × 30 = 1,740</text>
+          <text x="388" y="100" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="15" fill="currentColor">116</text>
+          <text x="220" y="212" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="22" fill="currentColor">1,740 + 116 = 1,856</text>
+        </svg>
+      </div>`,
+    q: "Which two problems add up to 47 × 23?",
+    opts: ["47 × 20 and 47 × 3", "47 × 2 and 47 × 3", "40 × 23 and 7 × 3", "47 × 23 and 47 × 10"], right: 0,
+    why: "23 is 20 + 3, so you do 47 × 3 (row 1) and 47 × 20 (row 2)."
+  },
+  {
+    title: "Row 1: the ones digit",
+    body: () => `<div class="say">
+        <p>Start with the <b>ones digit</b> of the bottom number. Multiply it by every top digit, going <b>right to left</b>.</p>
+        <p>When you get a 2-digit answer, write the ones and carry the tens up top. Then <b>add the carry</b> right after your next multiplication.</p>
+        <p class="key">Multiply first, then add the carry. Never the other way around.</p>
+      </div>
+      <div class="vis" id="demo"></div>`,
+    demo: [47, 6],
+    q: "You're doing 47 × 6. First, 6 × 7 = 42. What do you do?",
+    opts: ["Write 2, carry 4", "Write 4, carry 2", "Write 42", "Write 2, carry nothing"], right: 0,
+    why: "Write the ones digit (2) and carry the tens (4). Then 6 × 4 = 24, plus 4 = 28. Answer: 282."
+  },
+  {
+    title: "Row 2: zero goes first",
+    body: () => `<div class="say">
+        <p>In 58 × 32, the 3 isn't really 3. It's in the tens place, so it's <b>30</b>.</p>
+        <p>You're already a pro at zeros: 58 × 30 is just 58 × 3 with a zero on the end. That zero is the <b>placeholder</b>. It goes in row 2 <b>before</b> you multiply anything.</p>
+      </div>
+      <div class="vis"><div class="slide"><span>58 × 3 = 174</span><span aria-hidden="true">➜</span><span>58 × 3<b>0</b> = 1,74<b>0</b></span></div></div>`,
+    q: "Abraham did 23 × 14 and wrote 92 for row 1 and 23 for row 2. What did he forget?",
+    opts: ["The placeholder zero in row 2", "To carry the 1", "To add the rows", "Nothing, he's right"], right: 0,
+    why: "Row 2 should be 230, not 23, because the 1 in 14 means 10. That's why his answer (115) was too small."
+  },
+  {
+    title: "Fresh carries for row 2",
+    body: () => `<div class="say">
+        <p>Here's the sneakiest trap in long multiplication. When row 1 is done, its little carry numbers are still sitting up top.</p>
+        <p class="key">Those carries belonged to row 1. Cross them out! Row 2 makes its own brand-new carries.</p>
+        <p>Watch the gray carries get crossed out when row 2 starts. The orange ones are row 2's own.</p>
+      </div>
+      <div class="vis" id="demo"></div>`,
+    demo: [58, 32],
+    q: "In 259 × 63, row 1 left an old 2 above the 5. In row 2, 6 × 9 = 54, so you carry a new 5. Now you do 6 × 5. What do you add?",
+    opts: ["30 + 5 = 35 (only the new carry)", "30 + 5 + 2 = 37 (both carries)", "30 + 2 = 32 (the old carry)", "Just 30"], right: 0,
+    why: "Only the new carry (5) counts. The old 2 was crossed out when row 1 finished."
+  },
+  {
+    title: "Add the rows",
+    body: () => `<div class="say">
+        <p>Last step: add row 1 and row 2. Keep the columns lined up and add <b>right to left</b>. When a column makes 10 or more, carry the 1 to the next column.</p>
+        <p>Here's 526 × 12. Watch the tens column: 5 + 6 = 11, so you write 1 and carry 1.</p>
+      </div>
+      <div class="vis">${staticBoard(526, 12, 1052, 5260, 6312)}
+        <p class="fix">Ones: 2 + 0 = 2 · Tens: 5 + 6 = 11 (write 1, carry 1) · Hundreds: 0 + 2 + 1 = 3 · Thousands: 1 + 5 = 6</p></div>`,
+    q: "What is 1,052 + 5,260?",
+    opts: ["6,312", "6,502", "6,212", "5,312"], right: 0,
+    why: "2, then 5 + 6 = 11 (write 1, carry 1), then 0 + 2 + 1 = 3, then 1 + 5 = 6. So 6,312."
+  },
+  {
+    title: "Your mistake alarm: estimate",
+    body: () => `<div class="say">
+        <p>Before you solve, make a quick <b>estimate</b>. Round each number to its biggest place, then multiply with your zero tricks.</p>
+        <p class="big">58 ➜ 60 &nbsp;&nbsp; 32 ➜ 30 &nbsp;&nbsp; 60 × 30 = 1,800</p>
+        <p>Rounding rule: look at the digit right after the first one. 5 or more rounds up, 4 or less stays. So 526 ➜ <b>500</b> (the 2 says stay), and 12 ➜ <b>10</b>.</p>
+        <p class="key">When you finish, compare. If your answer is way bigger or way smaller than your estimate, the alarm goes off: go back and check!</p>
+      </div>
+      <div class="vis"><div class="meter">
+        <div class="bar"><span class="mk" style="left:11.25%;background:var(--sky)"></span><span class="mk" style="left:11.6%;background:var(--good)"></span><span class="mk" style="left:95.2%;background:var(--bad)"></span></div>
+        <div class="labs"><span class="lab" style="left:8%;top:0;color:var(--sky)">estimate 1,800</span><span class="lab" style="left:15%;top:20px;color:var(--good)">1,856 ✓</span><span class="lab" style="left:88%;top:0;color:var(--bad)">15,236 ✗</span></div>
+        <p style="text-align:center;font-weight:700">58 × 32: 1,856 lands right by the estimate. 15,236 is way off, so the alarm rings!</p>
+      </div></div>`,
+    q: "What's the best estimate for 526 × 12?",
+    opts: ["500 × 10 = 5,000", "600 × 20 = 12,000", "500 × 12 = 600", "526 × 10 = 526"], right: 0,
+    why: "526 rounds to 500 (the 2 says stay) and 12 rounds to 10. 500 × 10 = 5,000. The real answer, 6,312, is close."
+  }
+];
+let chap = 0;
+function learn() {
+  $("#main").innerHTML = `<section class="lead"><h2>Learn: how long multiplication really works</h2>
+      <p>Six short chapters. Read, watch the steps, then answer the check question to earn coins and fuel.</p></section>
+    <div class="lesson"><nav id="chaps" aria-label="Chapters"></nav><article id="lstage"></article></div>`;
+  showChap(chap);
+}
+function showChap(i) {
+  chap = i;
+  $("#chaps").innerHTML = CHAPTERS.map((c, k) => `<button type="button" data-k="${k}" class="${S.ch[k] ? "done" : ""}" aria-current="${k === i}"><span class="n">${S.ch[k] ? "✓" : k + 1}</span><span class="t">${esc(c.title)}</span></button>`).join("");
+  $("#chaps").querySelectorAll("button").forEach(b => b.onclick = () => { showChap(+b.dataset.k); $("#lstage").scrollIntoView({behavior: "smooth"}); });
+  const c = CHAPTERS[i], order = shuffle(c.opts.map((o, k) => k));
+  $("#lstage").innerHTML = `<span class="chip" style="justify-self:start">Chapter ${i + 1} of ${CHAPTERS.length}</span><h2>${esc(c.title)}</h2>${c.body()}
+    <div class="ck"><h3>Check: ${esc(c.q)}</h3><div class="opts">${order.map(k => `<button type="button" data-k="${k}">${esc(c.opts[k])}</button>`).join("")}</div>
+    <p class="msg" aria-live="polite"></p><div class="row" id="chnext"></div></div>`;
+  if (c.demo) Board($("#demo"), c.demo[0], c.demo[1], {mode: "demo"});
+  const msg = $("#lstage .msg");
+  $("#lstage .opts").querySelectorAll("button").forEach(b => b.onclick = () => {
+    if ($("#lstage .opts .right")) return;
+    if (+b.dataset.k === c.right) {
+      b.classList.add("right"); msg.className = "msg good"; msg.textContent = "Yes! " + c.why;
+      if (!S.ch[i]) { S.ch[i] = true; save(); addCoins(3, b); refresh(); }
+      $("#chnext").innerHTML = i < CHAPTERS.length - 1 ? `<button class="btn pri" type="button">Next chapter</button>` : `<button class="btn pri" type="button">Start Mission 1: Fact Fuel</button>`;
+      $("#chnext button").onclick = () => { if (i < CHAPTERS.length - 1) { showChap(i + 1); $("#lstage").scrollIntoView({behavior: "smooth"}); } else go("m1"); };
+      $("#chaps button[data-k='" + i + "'] .n").textContent = "✓";
+    } else { b.classList.add("wrongc"); msg.className = "msg bad"; msg.textContent = "Not quite. Try another one!"; }
+  });
+}
+
+/* ---------- MISSION 1: Fact Fuel ---------- */
+const FACTS = [[3,6],[3,7],[3,8],[3,9],[12,3],[6,6],[6,7],[6,8],[6,9],[9,7],[9,8],[9,9],[9,4],[6,4],[3,4]];
+const DIVS = [[18,3],[27,3],[24,3],[54,6],[42,6],[36,6],[63,9],[72,9],[81,9],[48,6]];
+function factFuel() {
+  let qs = shuffle(FACTS).slice(0, 9).map(([x, y]) => Math.random() < .5 ? {q: `${x} × ${y}`, a: x * y} : {q: `${y} × ${x}`, a: x * y})
+    .concat(shuffle(DIVS).slice(0, 4).map(([x, y]) => ({q: `${x} ÷ ${y}`, a: x / y})));
+  qs = shuffle(qs);
+  const total = qs.length, missed = [];
+  let got = 0, t0 = null;
+  $("#main").innerHTML = `<section class="lead"><h2>Mission 1: Fact Fuel</h2>
+    <p>Every row of long multiplication runs on facts. These are the 3s, 6s and 9s, the ones that sneak into big problems. Miss one and it comes back at the end.</p></section>
+    <div class="box fuel">
+      <div class="gauge"><i id="fg"></i></div>
+      <div class="stat"><span id="fcount">0 of ${total}</span><span id="ftime">0 s</span>${S.best ? `<span>Best: ${S.best} s</span>` : ""}</div>
+      <div class="fq" id="fq"></div>
+      <form id="ff" class="row" style="justify-content:center" autocomplete="off"><input class="fin" id="fin" inputmode="numeric" pattern="[0-9]*" aria-label="Your answer"><button class="btn pri">Go</button></form>
+      <p class="msg" id="fmsg" aria-live="polite"></p>
+    </div>`;
+  const timer = setInterval(() => { if (t0 && view === "m1") $("#ftime").textContent = Math.round((Date.now() - t0) / 1000) + " s"; else if (view !== "m1") clearInterval(timer); }, 500);
+  function show() { if (!t0) t0 = Date.now(); $("#fq").textContent = qs[0].q + " = ?"; $("#fin").value = ""; $("#fin").focus(); }
+  $("#ff").onsubmit = e => {
+    e.preventDefault();
+    const v = $("#fin").value.trim(); if (!v) return;
+    const q = qs.shift(), msg = $("#fmsg");
+    if (+v === q.a) {
+      got++; msg.className = "msg good"; msg.textContent = "Yes!";
+      if (!q.again) addCoins(1, $("#fin"));
+    } else {
+      msg.className = "msg bad"; msg.textContent = `${q.q} = ${q.a}. It'll come back!`;
+      if (!missed.includes(q.q)) missed.push(q.q);
+      qs.push(Object.assign({}, q, {again: true}));
+    }
+    $("#fg").style.width = (100 * got / total) + "%";
+    $("#fcount").textContent = `${got} of ${total}`;
+    if (!qs.length) {
+      clearInterval(timer);
+      const secs = Math.round((Date.now() - t0) / 1000);
+      const best = !S.best || secs < S.best; if (best) { S.best = secs; save(); }
+      const firstTime = finishMission("m1"); if (firstTime) addCoins(5);
+      $("#main .box").innerHTML = `<h2>Tank full!</h2><p class="stars">${missed.length === 0 ? "★★★" : missed.length <= 2 ? "★★☆" : "★☆☆"}</p>
+        <p>${secs} seconds${best ? " (new best!)" : ""}.</p>
+        ${missed.length ? `<p>Facts to practice: <b>${missed.map(esc).join(", ")}</b></p>` : "<p>Not a single miss. Those facts are rocket fuel!</p>"}
+        <div class="row" style="justify-content:center"><button class="btn" type="button" onclick="go('m1')">Play again</button>${nextBtn("m1")}</div>`;
+    } else show();
+  };
+  show();
+}
+
+/* ---------- MISSION 2: Row Builder (guided) ---------- */
+function runSet(id, title, intro, probs, mode, after) {
+  let n = 0, misses = 0;
+  $("#main").innerHTML = `<section class="lead"><h2>${title}</h2><p>${intro}</p></section><div class="box" id="setbox"></div>`;
+  function next() {
+    const [a, b] = probs[n];
+    $("#setbox").innerHTML = `<div class="row" style="justify-content:space-between"><span class="chip">Problem ${n + 1} of ${probs.length}</span><span class="big">${fmt(a)} × ${b}</span></div><div id="bhost"></div><div class="row" id="setnext" style="justify-content:center"></div>`;
+    Board($("#bhost"), a, b, {mode, onFirstTry: el => addCoins(1, el), onDone: r => {
+      misses += r.misses;
+      $("#setnext").innerHTML = `<button class="btn pri" type="button">${n < probs.length - 1 ? "Next problem" : "Finish"}</button>`;
+      $("#setnext button").onclick = () => { n++; if (n < probs.length) next(); else after(misses); };
+      $("#setnext button").focus();
+    }});
+  }
+  next();
+}
+function rowBuilder() {
+  runSet("m2", "Mission 2: Row Builder",
+    "Build each answer one step at a time. The glowing box shows where you're writing, and the highlighted digits show what to multiply. Type the full answer to each step (like 17) and the rocket writes the digit and the carry for you.",
+    [[43, 26], [58, 32], [526, 12], [259, 63]], "guided",
+    misses => {
+      const firstTime = finishMission("m2"); if (firstTime) addCoins(5);
+      $("#setbox").innerHTML = `<div class="done-card box" style="border:0"><h2>Rows built!</h2><p class="stars">${misses === 0 ? "★★★" : misses <= 2 ? "★★☆" : "★☆☆"}</p>
+        <p>${misses === 0 ? "Every step right. Your row 2 carries are spotless." : `${misses} step${misses > 1 ? "s" : ""} needed the answer. Try again and beat it!`}</p>
+        <div class="row" style="justify-content:center"><button class="btn" type="button" onclick="go('m2')">Play again</button>${nextBtn("m2")}</div></div>`;
+    });
+}
+
+/* ---------- MISSION 3: Mistake Detective ---------- */
+function rowWith(a, m, extraFn, factAt) {
+  // multiply a by single digit m, optionally adding extra carries or breaking one fact
+  const A = dig(a); let carry = 0, out = [];
+  for (let i = 0; i < A.length; i++) {
+    let prod = A[i] * m; if (factAt === i) prod -= 2;
+    const p = prod + carry + (extraFn ? extraFn(i) : 0);
+    if (i === A.length - 1) { out = out.concat(dig(p)); }
+    else { out.push(p % 10); carry = Math.floor(p / 10); }
+  }
+  return Number(out.slice().reverse().join(""));
+}
+function c1Of(a, m) { const A = dig(a), c = {}; let carry = 0; for (let i = 0; i < A.length; i++) { const p = A[i] * m + carry; if (i < A.length - 1) { carry = Math.floor(p / 10); if (carry) c[i + 1] = carry; } } return c; }
+function makeCase(a, b, kind, extra) {
+  const o = b % 10, t = Math.floor(b / 10);
+  let r1 = a * o, r2 = a * t * 10, sum, wrong = null, why = "";
+  if (kind === "nozero") { r2 = a * t; wrong = "r2"; why = `Row 2 is missing its placeholder zero. It should be ${fmt(a * t * 10)}, because the ${t} in ${b} means ${t}0.`; }
+  if (kind === "oldcarry") { const c = c1Of(a, o); r2 = rowWith(a, t, i => c[i] || 0) * 10; wrong = "r2"; why = `Row 2 used the OLD carries from row 1. With fresh carries, ${a} × ${t}0 = ${fmt(a * t * 10)}.`; }
+  if (kind === "fact") { const i = extra; r2 = rowWith(a, t, null, i) * 10; wrong = "r2"; const A = dig(a); why = `A fact slipped in row 2: ${t} × ${A[i]} = ${t * A[i]}, not ${t * A[i] - 2}. Row 2 should be ${fmt(a * t * 10)}.`; }
+  if (kind === "fact1") { const i = extra; r1 = rowWith(a, o, null, i); wrong = "r1"; const A = dig(a); why = `A fact slipped in row 1: ${o} × ${A[i]} = ${o * A[i]}, not ${o * A[i] - 2}. Row 1 should be ${fmt(a * o)}.`; }
+  sum = r1 + r2;
+  if (kind === "add") { sum = r1 + r2 - extra; wrong = "sum"; why = `The rows are right, but the adding forgot a carry. ${fmt(r1)} + ${fmt(r2)} = ${fmt(r1 + r2)}.`; }
+  if (kind === "none") why = `Everything checks out! ${fmt(a)} × ${b} = ${fmt(a * b)}. And it's close to the estimate of ${fmt(roundBig(a) * roundBig(b))}.`;
+  return {a, b, r1, r2, sum, wrong, why};
+}
+const CASES = [
+  () => makeCase(23, 14, "nozero"),
+  () => makeCase(58, 32, "oldcarry"),
+  () => makeCase(526, 12, "add", 100),
+  () => makeCase(47, 36, "none"),
+  () => makeCase(259, 63, "fact", 0),
+  () => makeCase(64, 37, "fact1", 0),
+  () => makeCase(814, 79, "oldcarry")
+];
+function detective() {
+  let n = 0, right = 0;
+  $("#main").innerHTML = `<section class="lead"><h2>Mission 3: Mistake Detective</h2>
+    <p>These problems were solved by a pretend student named Max. Some have a mistake hiding in them. Find the row with the problem, or say "No mistake!" if it's perfect.</p></section><div class="box" id="dbox"></div>`;
+  function show() {
+    const c = CASES[n]();
+    $("#dbox").innerHTML = `<div class="row" style="justify-content:space-between"><span class="chip">Case ${n + 1} of ${CASES.length}</span><span class="big">${fmt(c.a)} × ${c.b}</span></div>
+      <div id="dboard" style="display:grid">${staticBoard(c.a, c.b, c.r1, c.r2, c.sum)}</div>
+      <h3>Where's the mistake?</h3>
+      <div class="opts"><button data-k="r1">Row 1</button><button data-k="r2">Row 2</button><button data-k="sum">The total</button><button data-k="none">No mistake!</button></div>
+      <p class="msg" aria-live="polite"></p><div class="row" id="dnext"></div>`;
+    let tried = 0;
+    $("#dbox .opts").querySelectorAll("button").forEach(b => b.onclick = () => {
+      if ($("#dbox .opts .right")) return;
+      const k = b.dataset.k, ok = (c.wrong || "none") === k, msg = $("#dbox .msg");
+      if (ok) {
+        b.classList.add("right"); if (!tried) { right++; addCoins(2, b); }
+        msg.className = "msg good"; msg.textContent = (c.wrong ? "Caught it! " : "") + c.why;
+        $("#dboard").innerHTML = staticBoard(c.a, c.b, c.r1, c.r2, c.sum, c.wrong, c.wrong ? null : "sum");
+        $("#dnext").innerHTML = `<button class="btn pri" type="button">${n < CASES.length - 1 ? "Next case" : "Finish"}</button>`;
+        $("#dnext button").onclick = () => { n++; if (n < CASES.length) show(); else end(); };
+      } else {
+        tried++; b.classList.add("wrongc"); msg.className = "msg bad";
+        msg.textContent = k === "none" ? "Look closer! Try estimating first: does the total make sense?" : "That row checks out. Look somewhere else.";
+      }
+    });
+  }
+  function end() {
+    const firstTime = finishMission("m3"); if (firstTime) addCoins(5);
+    $("#dbox").innerHTML = `<div class="done-card box" style="border:0"><h2>Case closed!</h2><p class="stars">${right >= 6 ? "★★★" : right >= 4 ? "★★☆" : "★☆☆"}</p>
+      <p>You solved ${right} of ${CASES.length} cases on the first try. The two sneakiest bugs: forgetting the zero, and using old carries in row 2.</p>
+      <div class="row" style="justify-content:center"><button class="btn" type="button" onclick="go('m3')">Play again</button>${nextBtn("m3")}</div></div>`;
+  }
+  show();
+}
+
+/* ---------- MISSION 4: Mistake Alarm ---------- */
+const ALARMS = [
+  {a: 58, b: 32, claim: 15236},
+  {a: 47, b: 23, claim: 1081},
+  {a: 526, b: 12, claim: 1578},
+  {a: 814, b: 79, claim: 64306},
+  {a: 36, b: 42, claim: 15120},
+  {a: 73, b: 28, claim: 730},
+  {a: 259, b: 63, claim: 16317}
+];
+function alarm() {
+  let n = 0, right = 0;
+  $("#main").innerHTML = `<section class="lead"><h2>Mission 4: Mistake Alarm</h2>
+    <p>First pick the best estimate. Then decide: does the answer make sense, or should the alarm go off?</p></section><div class="box" id="abox"></div>`;
+  function show() {
+    const it = ALARMS[n], ra = roundBig(it.a), rb = roundBig(it.b), est = ra * rb;
+    const up = n => { const p = Math.pow(10, String(n).length - 1); return Math.ceil(n / p) * p + (n % p === 0 ? p : 0); };
+    const choices = shuffle([
+      {t: `${fmt(ra)} × ${rb} = ${fmt(est)}`, ok: true},
+      {t: `${fmt(up(it.a))} × ${up(it.b)} = ${fmt(up(it.a) * up(it.b))}`},
+      {t: `${fmt(ra)} × ${rb} = ${fmt(est / 10)}`}
+    ]);
+    $("#abox").innerHTML = `<div class="row" style="justify-content:space-between"><span class="chip">Alarm ${n + 1} of ${ALARMS.length}</span></div>
+      <p class="big" style="font-size:1.4rem">Someone says: ${fmt(it.a)} × ${it.b} = <span style="color:var(--flame)">${fmt(it.claim)}</span></p>
+      <h3>Step 1: Which estimate is best?</h3>
+      <div class="opts" id="e1">${choices.map((c, k) => `<button type="button" data-k="${k}">${c.t}</button>`).join("")}</div>
+      <p class="msg" id="m1" aria-live="polite"></p>
+      <div id="step2" hidden><h3>Step 2: Is ${fmt(it.claim)} close to ${fmt(est)}?</h3>
+        <div class="opts" id="e2"><button type="button" data-k="ok">✅ Makes sense</button><button type="button" data-k="no">🚨 Way off! Alarm!</button></div>
+        <p class="msg" id="m2" aria-live="polite"></p></div>
+      <div class="row" id="anext"></div>`;
+    let miss = 0;
+    $("#e1").querySelectorAll("button").forEach(b => b.onclick = () => {
+      if ($("#e1 .right")) return;
+      const c = choices[+b.dataset.k];
+      if (c.ok) { b.classList.add("right"); $("#m1").className = "msg good"; $("#m1").textContent = `Yes: ${fmt(it.a)} rounds to ${fmt(ra)} and ${it.b} rounds to ${rb}.`; $("#step2").hidden = false; }
+      else { miss++; b.classList.add("wrongc"); $("#m1").className = "msg bad"; $("#m1").textContent = "Check the rounding: look at the second digit. 5 or more rounds up, 4 or less stays. And count your zeros!"; }
+    });
+    const real = it.a * it.b, sense = it.claim === real;
+    $("#e2").querySelectorAll("button").forEach(b => b.onclick = () => {
+      if ($("#e2 .right")) return;
+      const ok = (b.dataset.k === "ok") === sense;
+      if (ok) {
+        b.classList.add("right"); if (!miss) { right++; addCoins(2, b); }
+        $("#m2").className = "msg good";
+        $("#m2").textContent = sense ? `Right! ${fmt(it.claim)} is close to ${fmt(est)}. It's correct.` : `Alarm! ${fmt(it.claim)} is nowhere near ${fmt(est)}. The real answer is ${fmt(real)}.`;
+        $("#anext").innerHTML = `<button class="btn pri" type="button">${n < ALARMS.length - 1 ? "Next" : "Finish"}</button>`;
+        $("#anext button").onclick = () => { n++; if (n < ALARMS.length) show(); else end(); };
+      } else { miss++; b.classList.add("wrongc"); $("#m2").className = "msg bad"; $("#m2").textContent = sense ? "Look again: is it really far from the estimate?" : `Compare: ${fmt(it.claim)} vs ${fmt(est)}. Is that close?`; }
+    });
+  }
+  function end() {
+    const firstTime = finishMission("m4"); if (firstTime) addCoins(5);
+    $("#abox").innerHTML = `<div class="done-card box" style="border:0"><h2>Alarm system online!</h2><p class="stars">${right >= 6 ? "★★★" : right >= 4 ? "★★☆" : "★☆☆"}</p>
+      <p>${right} of ${ALARMS.length} perfect. From now on: estimate first, compare at the end.</p>
+      <div class="row" style="justify-content:center"><button class="btn" type="button" onclick="go('m4')">Play again</button>${nextBtn("m4")}</div></div>`;
+  }
+  show();
+}
+
+/* ---------- MISSION 5: Launch Test ---------- */
+const LAUNCH = [[64, 27], [382, 46], [719, 58]];
+function launch() {
+  let n = 0, totalMiss = 0;
+  $("#main").innerHTML = `<section class="lead"><h2>Mission 5: Launch Test</h2>
+    <p>The real thing, just like on a quiz. Estimate first, then solve on your own. No helper hints unless you slip. Three problems to launch the rocket!</p></section><div class="box" id="lbox"></div>`;
+  function show() {
+    const [a, b] = LAUNCH[n], ra = roundBig(a), rb = roundBig(b);
+    $("#lbox").innerHTML = `<div class="row" style="justify-content:space-between"><span class="chip">Launch ${n + 1} of ${LAUNCH.length}</span><span class="big">${fmt(a)} × ${b}</span></div>
+      <h3>Step 1: Estimate</h3>
+      <form class="est" id="estf" autocomplete="off">
+        <label>Round ${fmt(a)} to its biggest place: <input id="ea" inputmode="numeric"></label>
+        <label>Round ${b} to its biggest place: <input id="eb" inputmode="numeric"></label>
+        <label>Multiply them: <input id="ep" inputmode="numeric"></label>
+        <div class="row"><button class="btn pri">Lock in estimate</button></div>
+        <p class="msg" id="emsg" aria-live="polite"></p>
+      </form>
+      <div id="solve" hidden><h3>Step 2: Solve it</h3><div id="lhost"></div><div class="msg" id="cmp" style="text-align:center"></div><div class="row" id="lnext" style="justify-content:center"></div></div>`;
+    let eTries = 0;
+    $("#estf").onsubmit = e => {
+      e.preventDefault();
+      const num = id => Number($(id).value.replace(/[^0-9]/g, ""));
+      const okA = num("#ea") === ra, okB = num("#eb") === rb, okP = num("#ep") === ra * rb;
+      [["#ea", okA], ["#eb", okB], ["#ep", okP]].forEach(([id, ok]) => $(id).className = ok ? "ok" : "no");
+      eTries++;
+      if (okA && okB && okP) {
+        $("#emsg").className = "msg good"; $("#emsg").textContent = `Estimate locked: about ${fmt(ra * rb)}.`;
+        $("#estf button").disabled = true; $("#solve").hidden = false;
+        Board($("#lhost"), a, b, {mode: "solo", onFirstTry: el => addCoins(1, el), onDone: r => {
+          totalMiss += r.misses;
+          $("#cmp").innerHTML = `Your answer ${fmt(r.P)} vs your estimate ${fmt(ra * rb)}: close, so no alarm! ✅`;
+          $("#lnext").innerHTML = `<button class="btn pri" type="button">${n < LAUNCH.length - 1 ? "Next launch" : "Launch!"}</button>`;
+          $("#lnext button").onclick = () => { n++; if (n < LAUNCH.length) show(); else end(); };
+        }});
+        $("#solve").scrollIntoView({behavior: "smooth", block: "start"});
+      } else {
+        $("#emsg").className = "msg bad";
+        $("#emsg").textContent = !okA || !okB ? (eTries > 1 ? `Hint: ${fmt(a)} ➜ ${fmt(ra)}, ${b} ➜ ${rb}.` : "Check your rounding: look at the second digit. 5 or more rounds up.") : `Use your zero trick: ${String(ra).replace(/0+$/, "")} × ${String(rb).replace(/0+$/, "")}, then add the zeros.`;
+      }
+    };
+  }
+  function end() {
+    const firstTime = finishMission("m5"); if (firstTime) addCoins(10);
+    $("#lbox").innerHTML = `<div class="done-card box" style="border:0"><h2>${progress() >= TOTAL ? "🚀 Liftoff!" : "Launch test passed!"}</h2><p class="stars">${totalMiss === 0 ? "★★★" : totalMiss <= 2 ? "★★☆" : "★☆☆"}</p>
+      <p>${totalMiss === 0 ? "Three big problems, zero slips. Amazing!" : `${totalMiss} step${totalMiss > 1 ? "s" : ""} slipped. Play again for three stars!`}</p>
+      ${progress() < TOTAL ? "<p>Finish every chapter and mission to fill the tank all the way.</p>" : ""}
+      <div class="row" style="justify-content:center"><button class="btn" type="button" onclick="go('m5')">Play again</button>${nextBtn("m5")}</div></div>`;
+  }
+  show();
+}
+
+go("learn");
+</script>
+</body>
+</html>
