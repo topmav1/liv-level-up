@@ -1,8 +1,8 @@
-# Liv's Learning Trail
+# Liv Level Up
 
 A kid-friendly website with Liv's lessons. Open `index.html` (the trail map), pick a flag, and start a lesson.
 
-- `index.html`: the Learning Trail hub
+- `index.html`: the Liv Level Up home page (the trail map)
 - `word-detective/`: Word Detective Academy (vocabulary)
 - `explorers-quest/`: Explorer's Quest (social studies), with narrated chapter videos in `videos/`
 
