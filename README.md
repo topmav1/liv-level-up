@@ -5,6 +5,7 @@ A kid-friendly website with Liv's lessons. Open `index.html` (the trail map), pi
 - `index.html`: the Liv Level Up home page (the trail map)
 - `word-detective/`: Word Detective Academy (vocabulary)
 - `explorers-quest/`: Explorer's Quest (social studies), with narrated chapter videos in `videos/`
+- `grammar-glow-up/`: Grammar Glow-Up (ELA grammar and vocab review)
 
 ## Adding a lesson
 
