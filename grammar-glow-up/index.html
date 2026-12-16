@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Grammar Glow-Up</title>
+<meta name="description" content="A game-style 5th grade grammar lesson: linking verbs, appositives, subordinating conjunctions, comma rules, compound sentences, idioms and word parts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#FBF5FA,#140B1C);--paper:light-dark(#FFFFFF,#22142E);--ink:light-dark(#2A1236,#F6ECFA);--muted:light-dark(#6B5878,#C2AECF);
+  --line:light-dark(#EBD9EE,#3D2850);--plum:#2A1240;--pink:light-dark(#D62F7F,#FF6FB0);--pink-solid:#D62F7F;--gold:#FFC93C;
+  --teal:light-dark(#0E8F82,#3FD9C6);--blue:light-dark(#2F5BD8,#86A6FF);--purple:light-dark(#7A3FC4,#C49BFF);
+  --good:light-dark(#178A5B,#3CC79D);--bad:light-dark(#C8283F,#FF6B81);--chip:light-dark(#F4E6F4,#33203F);
+  --hl-sub:light-dark(#DCE6FF,#24345E);--hl-lv:light-dark(#FFD9EA,#5A1F3D);--hl-pn:light-dark(#D3F5EF,#173F3A);--hl-ap:light-dark(#ECDDFF,#3B2659);
+  --f-d:"Fredoka","Trebuchet MS",system-ui,sans-serif;--f-b:"Nunito","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-b);overflow-x:clip}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--plum);color:#fff;padding:20px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,#D62F7F55,transparent 45%),radial-gradient(circle at 10% 90%,#0E8F8255,transparent 40%);pointer-events:none}
+.hero .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;align-items:end;position:relative}
+.hero h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.02}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#E6D3EE;margin-top:8px;max-width:50ch}
+.hero .txt{padding-bottom:22px;display:grid;gap:12px}
+.purse{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gem{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--plum);border-radius:999px;padding:4px 14px 4px 8px;font-weight:800;font-family:var(--f-d);font-size:1.1rem}
+.gem svg{width:22px;height:22px}
+.rank{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;font-weight:700}
+.art{display:flex;justify-content:center}
+.art svg{width:100%;max-width:250px;height:auto;display:block}
+.tabs{max-width:1100px;margin:0 auto;padding:10px 0 16px;display:flex;align-items:center;gap:6px;overflow-x:auto;position:relative}
+.tabs .leg{flex:1;min-width:12px;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
+.tabs .leg.on{background:var(--gold)}
+.tabs button{flex:none;border:0;border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:.92rem;display:flex;gap:6px;align-items:center;min-height:44px}
+.tabs button .n{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-family:var(--f-d)}
+.tabs button.done .n{background:var(--gold);color:#3A2A00}
+.tabs button[aria-selected=true]{background:#fff;color:var(--plum)}
+@media(max-width:720px){.hero .in{grid-template-columns:1fr}.art{order:-1}.art svg{max-width:140px}.hero .txt{padding-bottom:0}}
+
+main{max-width:1100px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left));display:grid;gap:18px}
+.lead{display:grid;gap:6px}
+.lead h2{font-size:clamp(1.6rem,4vw,2.1rem)}
+.lead p{color:var(--muted);max-width:70ch}
+.box{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:8px 16px;font-weight:800;min-height:44px}
+.btn.pri{background:var(--pink-solid);border-color:var(--pink-solid);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.chip{background:var(--chip);border-radius:8px;padding:2px 10px;font-weight:700;display:inline-block}
+.msg{font-weight:700;min-height:1.6em}
+.msg.good{color:var(--good)}.msg.bad{color:var(--bad)}
+.pop{position:fixed;z-index:9;pointer-events:none;font-family:var(--f-d);font-weight:700;color:var(--plum);background:var(--gold);border-radius:999px;padding:2px 10px;animation:up 1s ease-out forwards}
+@keyframes up{to{transform:translateY(-50px);opacity:0}}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* learn */
+.lesson{display:grid;grid-template-columns:250px minmax(0,1fr);gap:16px;align-items:start}
+#chaps{display:grid;gap:6px}
+#chaps button{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 10px;text-align:left;font-weight:800;display:flex;gap:8px;align-items:center;min-height:44px;line-height:1.2}
+#chaps button .n{width:26px;height:26px;flex:none;border-radius:50%;background:var(--chip);display:grid;place-items:center;font-family:var(--f-d)}
+#chaps button.done .n{background:var(--good);color:#fff}
+#chaps button[aria-current=true]{border-color:var(--pink-solid);background:var(--pink-solid);color:#fff}
+#lstage{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px;scroll-margin-top:12px}
+#lstage h2{font-size:clamp(1.4rem,4vw,1.9rem)}
+.say{display:grid;gap:10px;max-width:70ch}
+.key{background:light-dark(#FFF3D6,#3A2E10);border-left:5px solid var(--gold);border-radius:10px;padding:10px 14px;font-weight:700}
+.trap{background:light-dark(#FFE3EC,#45162A);border-left:5px solid var(--pink);border-radius:10px;padding:10px 14px;font-weight:700}
+.you{background:light-dark(#E2F6EC,#173A2E);border-left:5px solid var(--good);border-radius:10px;padding:10px 14px}
+.vis{background:var(--bg);border-radius:14px;padding:16px;display:grid;gap:12px}
+.sent{font-family:var(--f-d);font-weight:500;font-size:clamp(1.15rem,3.2vw,1.45rem);line-height:2.1}
+.hl{border-radius:8px;padding:2px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hl.sub{background:var(--hl-sub)}.hl.lv{background:var(--hl-lv);outline:2px solid var(--pink);font-weight:700}.hl.pn{background:var(--hl-pn)}
+.hl.ap{background:var(--hl-ap);outline:2px dashed var(--purple)}
+.hl.sc{background:var(--hl-lv);font-weight:700}
+.cm{color:var(--pink);font-weight:700;font-size:1.3em}
+.cap{color:var(--pink);font-weight:700;text-decoration:underline 3px}
+.eq{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-family:var(--f-d);font-size:clamp(1.1rem,3vw,1.4rem)}
+.eq b{font-size:2em;color:var(--pink);line-height:1}
+.lab{font-size:.8rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--paper);border:2px solid var(--line);border-radius:10px;padding:4px 10px;font-weight:800;font-family:var(--f-d)}
+.chips span b{color:var(--pink)}
+.ck{display:grid;gap:8px;border-top:2px dashed var(--line);padding-top:14px}
+.ck h3{font-size:1.15rem}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;text-align:left;font-weight:700;min-height:52px}
+.opts button.right{background:var(--good);border-color:var(--good);color:#fff}
+.opts button.wrongc{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opts button.showright{border-color:var(--good);color:var(--good)}
+@media(max-width:760px){.lesson{grid-template-columns:1fr}#chaps{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+
+/* runner */
+.prog{height:10px;border-radius:5px;background:var(--chip);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--pink-solid);transition:width .3s}
+.ask{font-family:var(--f-d);font-size:1.2rem;font-weight:600}
+.words{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;font-family:var(--f-d);font-size:clamp(1.1rem,3.4vw,1.4rem)}
+.words .w{border:2px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 10px;min-height:46px;font-weight:600}
+.words .w[aria-pressed=true]{background:var(--hl-lv);border-color:var(--pink)}
+.words .w.ok{background:var(--good);border-color:var(--good);color:#fff}
+.words .w.miss{border-color:var(--good);border-style:dashed}
+.words .w.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.words .t{padding:6px 2px}
+.words .gap{width:30px;min-height:46px;border:2px dashed var(--line);background:transparent;border-radius:8px;display:grid;place-items:center;font-size:1.5rem;font-weight:800;color:var(--pink);padding:0}
+.words .gap[aria-pressed=true]{border-style:solid;border-color:var(--pink);background:var(--hl-lv)}
+.words .gap.ok{border-color:var(--good);background:var(--good);color:#fff}
+.words .gap.miss{border-color:var(--good);color:var(--good);border-style:solid}
+.words .gap.no{border-color:var(--bad);background:var(--bad);color:#fff}
+.stars{font-size:1.8rem;letter-spacing:4px;color:var(--gold)}
+.done-card{text-align:center;justify-items:center}
+
+/* write it */
+.bank{display:flex;flex-wrap:wrap;gap:8px}
+.bank button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:6px 12px;font-weight:800;min-height:44px;text-align:left}
+.bank button small{display:block;font-weight:600;color:var(--muted);font-size:.82rem}
+.bank button[aria-pressed=true]{border-color:var(--pink);background:var(--hl-lv)}
+textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:12px;background:var(--bg);font-size:1.1rem;resize:vertical}
+.tips{margin:0;padding-left:22px;display:grid;gap:4px;font-weight:700}
+.tips li.ok{color:var(--good)}.tips li.no{color:var(--bad)}
+.mine{display:grid;gap:6px;margin:0;padding-left:22px}
+</style>
+</head>
+<body>
+<nav style="background:#1d2b4f;padding:8px 14px"><a id="trail-home" href="../index.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 2px;color:#fff;font:700 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Liv Level Up</a></nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="txt">
+      <h1>Grammar <span>Glow-Up</span></h1>
+      <p>Plain sentences walk in. Glowing sentences walk out. Learn the tricks, then give every sentence a glow-up and collect gems.</p>
+      <div class="purse"><span class="gem" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9z" fill="#3FD9C6" stroke="#0E8F82" stroke-width="1.5" stroke-linejoin="round"/><path d="M2 9h20M9 3l3 6 3-6M12 9v12" stroke="#0E8F82" stroke-width="1.2" fill="none"/></svg><span id="gems">0</span> gems</span><span class="rank" id="rank"></span></div>
+    </div>
+    <div class="art"><svg viewBox="0 0 240 170" aria-hidden="true">
+      <rect x="20" y="40" width="200" height="110" rx="16" fill="#fff"/>
+      <rect x="20" y="40" width="200" height="26" rx="16" fill="#FFD9EA"/><rect x="20" y="54" width="200" height="12" fill="#FFD9EA"/>
+      <circle cx="38" cy="53" r="5" fill="#D62F7F"/><circle cx="54" cy="53" r="5" fill="#FFC93C"/><circle cx="70" cy="53" r="5" fill="#0E8F82"/>
+      <rect x="38" y="82" width="60" height="14" rx="7" fill="#DCE6FF"/><rect x="104" y="82" width="34" height="14" rx="7" fill="#D62F7F"/><rect x="144" y="82" width="56" height="14" rx="7" fill="#D3F5EF"/>
+      <rect x="38" y="106" width="44" height="14" rx="7" fill="#ECDDFF"/><text x="86" y="122" font-family="Fredoka,sans-serif" font-size="30" font-weight="700" fill="#D62F7F">,</text><rect x="98" y="106" width="102" height="14" rx="7" fill="#EBD9EE"/>
+      <rect x="38" y="128" width="90" height="10" rx="5" fill="#EBD9EE"/>
+      <path d="M196 20l5 12 12 5-12 5-5 12-5-12-12-5 12-5z" fill="#FFC93C"/><path d="M28 14l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#3FD9C6"/><path d="M222 120l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#FF6FB0"/>
+    </svg></div>
+  </div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Lesson parts"></div>
+</header>
+
+<main id="main"></main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const KEY = "liv-glowup-v1";
+let S = {g: 0, ch: {}, st: {}, w: {}};
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+function addGems(n, el) {
+  S.g += n; save(); $("#gems").textContent = S.g; drawRank();
+  if (el) { const r = el.getBoundingClientRect(), p = document.createElement("span"); p.className = "pop"; p.textContent = "+" + n + " 💎"; p.style.left = (r.left + r.width / 2 - 24) + "px"; p.style.top = (r.top - 6) + "px"; document.body.appendChild(p); setTimeout(() => p.remove(), 1000); }
+}
+const RANKS = [[0, "Sentence Rookie"], [25, "Comma Cadet"], [60, "Grammar Stylist"], [110, "Glow-Up Pro"], [170, "Grammar Superstar"]];
+function drawRank() { let r = RANKS[0][1]; RANKS.forEach(([n, t]) => { if (S.g >= n) r = t; }); $("#rank").textContent = r; }
+
+/* ======================= LEARN ======================= */
+const CHAPTERS = [
+  {
+    title: "Linking verbs: the equals sign",
+    body: () => `<div class="say">
+      <p>You already rock at <b>action verbs</b>: pressed, counted, read. You can <i>do</i> those.</p>
+      <p>A <b>linking verb</b> doesn't show action. It works like an <b>equals sign</b>. It links the subject to a word that <b>names</b> it or <b>describes</b> it.</p></div>
+      <div class="vis">
+        <p class="sent"><span class="hl sub">Caterpillars</span> <span class="hl lv">become</span> <span class="hl pn">butterflies</span> or moths.</p>
+        <div class="eq"><span class="hl sub">Caterpillars</span><b>=</b><span class="hl pn">butterflies</span></div>
+        <p class="sent"><span class="hl sub">The Robinsons</span> <span class="hl lv">are</span> <span class="hl pn">helpful</span> neighbors.</p>
+        <div class="eq"><span class="hl sub">The Robinsons</span><b>=</b><span class="hl pn">helpful</span></div>
+      </div>
+      <p class="trap">Trap alert! The linking verb is the <u>bridge</u>, not the thing on the other side. "butterflies" and "helpful" are where the bridge goes. Circle the bridge: <b>become</b>, <b>are</b>.</p>
+      <div class="say"><p class="lab">Common linking verbs</p>
+      <div class="chips"><span>am</span><span>is</span><span>are</span><span>was</span><span>were</span><span>be</span><span>become</span><span>seem</span><span>look</span><span>smell</span><span>taste</span><span>feel</span><span>sound</span></div>
+      <p class="key">The "is" test: swap the verb for <b>is</b> or <b>=</b>. If the sentence still makes sense, it's a linking verb. "The air <u>smells</u> fresh" ➜ "The air <u>is</u> fresh." ✓ (You got that one on your quiz!)</p></div>`,
+    q: "Which word is the linking verb in: \"The Robinsons are helpful neighbors.\"",
+    opts: ["are", "helpful", "neighbors", "Robinsons"], right: 0,
+    why: "\"are\" is the bridge: The Robinsons = helpful neighbors."
+  },
+  {
+    title: "Appositives: the name tag",
+    body: () => `<div class="say">
+      <p>An <b>appositive</b> is like a <b>name tag</b>. It's a noun phrase that sits right next to a noun and tells you <b>who or what it is</b>. It's wrapped in commas, like a hug.</p></div>
+      <div class="vis">
+        <p class="sent">My uncle<span class="cm">,</span> <span class="hl ap">a doctor</span><span class="cm">,</span> bandaged me up after I fell.</p>
+        <div class="eq"><span>My uncle</span><b>=</b><span class="hl ap">a doctor</span></div>
+        <p class="sent">We went to Chicago<span class="cm">,</span> <span class="hl ap">our hometown</span><span class="cm">,</span> for the holiday.</p>
+        <div class="eq"><span>Chicago</span><b>=</b><span class="hl ap">our hometown</span></div>
+      </div>
+      <p class="key">The cover-up test: hide the appositive with your finger. The sentence still works! "My uncle bandaged me up after I fell." ✓ That means the hidden part was extra info: an appositive.</p>
+      <div class="say"><p class="lab">How to write your own</p>
+      <p class="sent" style="line-height:1.6"><span class="hl sub">Noun</span> <span class="cm">,</span> <span class="hl ap">who or what it is</span> <span class="cm">,</span> rest of the sentence.</p>
+      <p>Mrs. Savdie<b>,</b> <i>my ELA teacher</i><b>,</b> loves good sentences.<br>My dog<b>,</b> <i>a lazy beagle</i><b>,</b> sleeps all day.</p></div>`,
+    q: "Which part is the appositive in: \"My family and I all went to Chicago, our hometown, for the holiday.\"",
+    opts: ["our hometown", "My family and I", "for the holiday", "went to Chicago"], right: 0,
+    why: "\"our hometown\" is the name tag for Chicago, and it sits between the two commas."
+  },
+  {
+    title: "Subordinating conjunctions: \"not done yet\" words",
+    body: () => `<div class="say">
+      <p>Read this out loud: <i>"Although I am the oldest in the grade..."</i> Your brain goes: <b>...and? What happened?</b></p>
+      <p>Words like <b>although</b> make a sentence feel <b>not done yet</b>. They are called <b>subordinating conjunctions</b>. ("Sub" means under, like a submarine: that part can't stand on its own.)</p></div>
+      <div class="vis"><p class="lab">Remember them with AAAWWUBBIS</p>
+        <div class="chips"><span><b>A</b>fter</span><span><b>A</b>lthough</span><span><b>A</b>s</span><span><b>W</b>hen</span><span><b>W</b>hile</span><span><b>U</b>ntil</span><span><b>B</b>ecause</span><span><b>B</b>efore</span><span><b>I</b>f</span><span><b>S</b>ince</span></div>
+        <p style="color:var(--muted);font-weight:700">Bonus ones: unless, whenever, though</p>
+        <p class="sent"><span class="hl sc">Although</span> I am the oldest in the grade<span class="cm">,</span> I am also the shortest.</p>
+        <p class="sent"><span class="hl sc">While</span> Joey ate dinner<span class="cm">,</span> he listened to music.</p>
+      </div>
+      <p class="key">The move: circle the AAAWWUBBIS word. Then find where the "not done yet" part ends and the real sentence starts. Put the comma right there.</p>
+      <p class="you"><b>Guess what? You already did this!</b> On your quiz, #12: "Although it is cold outside<b>,</b> I didn't wear a coat." You put the comma in exactly the right spot. "Although" is the subordinating conjunction. Same skill, new name.</p>
+      <p class="trap">Bonus rule: if the AAAWWUBBIS part comes at the <u>end</u>, you don't need a comma. "I wore a coat because it was cold."</p>`,
+    q: "\"While Joey ate dinner he listened to music.\" Where does the comma go?",
+    opts: ["After \"dinner\"", "After \"While\"", "After \"he\"", "After \"Joey\""], right: 0,
+    why: "\"While Joey ate dinner\" is the not-done-yet part, so the comma goes after \"dinner\". And \"While\" is the word you circle."
+  },
+  {
+    title: "Two sneaky comma jobs",
+    body: () => `<div class="say"><p><b>Job 1: Talking TO someone.</b> When you say someone's name to them, wrap the name in a comma. This is called <b>direct address</b>.</p></div>
+      <div class="vis">
+        <p class="sent">Please help me shelve these books<span class="cm">,</span> <span class="hl ap">Tricia</span>.</p>
+        <p class="sent"><span class="hl ap">Tricia</span><span class="cm">,</span> please help me.</p>
+        <p class="sent">Thanks<span class="cm">,</span> <span class="hl ap">Mom</span><span class="cm">,</span> for the snack!</p>
+      </div>
+      <p class="key">Ask: am I talking <u>to</u> this person, or <u>about</u> them? "Tricia helped me" is about her, so no comma.</p>
+      <div class="say"><p><b>Job 2: Two describing words in a row.</b> When two adjectives describe the same noun equally, put a comma between them.</p></div>
+      <div class="vis">
+        <p class="sent">It was a long<span class="cm">,</span> boring movie.</p>
+        <p class="sent">The friendly<span class="cm">,</span> playful puppy licked my hand.</p>
+      </div>
+      <p class="key">The "and" test: put <b>and</b> between them. "a long <u>and</u> boring movie" sounds fine, so use a comma. "three <u>and</u> big dogs" sounds weird, so no comma: "three big dogs."</p>`,
+    q: "\"Please help me shelve these books Tricia.\" Where does the comma go?",
+    opts: ["Before \"Tricia\"", "After \"Please\"", "After \"help\"", "No comma needed"], right: 0,
+    why: "You're talking TO Tricia, so her name gets a comma: \"...these books, Tricia.\""
+  },
+  {
+    title: "Compound sentences and the capital I",
+    body: () => `<div class="say">
+      <p>A <b>compound sentence</b> glues two complete sentences together with a <b>comma + a joining word</b>. The joining words are <b>FANBOYS</b>: <b>f</b>or, <b>a</b>nd, <b>n</b>or, <b>b</b>ut, <b>o</b>r, <b>y</b>et, <b>s</b>o.</p></div>
+      <div class="vis">
+        <p class="sent">The weather is cold<span class="cm">,</span> <span class="hl sc">but</span> I didn't wear a jacket.</p>
+        <p class="sent">I was so tired<span class="cm">,</span> <span class="hl sc">so</span> I fell asleep early.</p>
+      </div>
+      <p class="you"><b>Good news:</b> on your quiz you put the comma in the right place both times! You only lost points for <b>capital letters</b>.</p>
+      <div class="vis"><p class="lab">Your quiz answer, glowed up</p>
+        <p class="sent" style="text-decoration:line-through;opacity:.6">the weather is cold, but i didnt wear a jacket</p>
+        <p class="sent"><span class="cap">T</span>he weather is cold, but <span class="cap">I</span> didn<span class="cap">'</span>t wear a jacket<span class="cap">.</span></p>
+      </div>
+      <p class="key">Two capital rules: (1) the first word of a sentence gets a capital. (2) The word <b>I</b> is ALWAYS a capital, even in the middle of a sentence. It's the most important word: it's you!</p>
+      <p class="trap">"because" is different. It's an AAAWWUBBIS word, so in the middle it needs no comma: "I fell asleep because I was tired."</p>`,
+    q: "Which compound sentence is written correctly?",
+    opts: ["I was hungry, so I made a sandwich.", "i was hungry, so i made a sandwich.", "I was hungry so, I made a sandwich.", "I was hungry, so i made a sandwich."], right: 0,
+    why: "Capital I both times, and the comma goes right before \"so\"."
+  },
+  {
+    title: "Win vs. beat, and two idioms",
+    body: () => `<div class="say">
+      <p><b>Win</b> and <b>beat</b> both mean coming out on top, but they take different things:</p></div>
+      <div class="vis">
+        <div class="eq"><span>You <b style="font-size:1em">WIN</b> a <u>thing</u>: a race, a game, a prize, a triathlon.</span></div>
+        <div class="eq"><span>You <b style="font-size:1em">BEAT</b> a <u>person</u> or <u>team</u>.</span></div>
+        <p class="sent">A young athlete from Jamaica <span class="hl pn">won</span> the triathlon. He <span class="hl sub">beat</span> 200 other athletes.</p>
+      </div>
+      <p class="key">Quick test: is the next word a person or team? Use <b>beat</b>. Is it an event or a prize? Use <b>won</b>.</p>
+      <div class="say"><p><b>Idioms</b> are phrases that don't mean what the words say.</p></div>
+      <div class="vis">
+        <p><b>Sell someone short</b> = to <b>underestimate</b> them (think they can do less than they really can). Selling something "short" means selling it for less than it's worth. So: "Don't sell yourself short. You're smarter than you think!"</p>
+        <p><b>Smell a rat</b> = to sense that something <b>dishonest or sneaky</b> is happening. Rats are sneaky. If you smell one, something sneaky is going on! "My brother said he didn't eat the cookies, but I smelled a rat. There were crumbs on his shirt."</p>
+      </div>`,
+    q: "A young athlete from Jamaica ___ the triathlon.",
+    opts: ["won", "beat"], right: 0,
+    why: "A triathlon is an event (a thing), so you WIN it."
+  },
+  {
+    title: "Word parts and tricky vocab",
+    body: () => `<div class="say"><p><b>-ing words can be verbs.</b> On your vocab quiz, "<b>transporting</b> goods to the coast" was a <b>verb</b>. Why? It's an action someone is doing to something (the goods).</p></div>
+      <div class="vis">
+        <p class="key" style="margin:0">The "they are" test: put "They are" in front. "They are <u>transporting</u> goods." ✓ It's an action, so it's a verb.</p>
+        <p>An adjective describes a noun: "a <u>lively</u> party." Try "They are lively goods"? That's describing, not doing.</p>
+      </div>
+      <div class="say"><p><b>Blunt</b> has two meanings. A <b>blunt</b> knife is not sharp. A <b>blunt remark</b> says something straight out, without being gentle. It can sound a little rude.</p></div>
+      <div class="vis"><p>Blunt: <b>"I don't like your hat."</b> Gentle: "Hmm, that hat's not my style, but it's cool on you."</p></div>
+      <div class="say"><p><b>Unit 3 word parts</b> (these two got swapped on the quiz):</p></div>
+      <div class="vis">
+        <p><span class="hl sc">ob-</span> = <b>in front of, against, down</b>. An <u>ob</u>stacle stands in front of you. If you <u>ob</u>ject, you're against something.</p>
+        <p><span class="hl pn">spect / spic</span> = <b>see, watch, look</b>. A <u>spect</u>ator watches. <u>Spect</u>acles (glasses) help you see. To in<u>spect</u> is to look closely.</p>
+        <p class="key" style="margin:0">Memory trick: <b>SPECTacles help you SEE</b>. And an <b>OB</b>stacle is in front of you, blocking your way.</p>
+      </div>`,
+    q: "What does the word part spect mean?",
+    opts: ["see, watch, look", "in front of, against", "to carry", "after"], right: 0,
+    why: "Spectators watch, spectacles help you see, and inspect means look closely."
+  }
+];
+let chap = 0;
+function learn() {
+  $("#main").innerHTML = `<section class="lead"><h2>Learn: the glow-up tricks</h2>
+    <p>Seven short chapters. Read, look at the colors, then answer the check question to earn gems.</p></section>
+    <div class="lesson"><nav id="chaps" aria-label="Chapters"></nav><article id="lstage"></article></div>`;
+  showChap(chap);
+}
+function showChap(i) {
+  chap = i;
+  $("#chaps").innerHTML = CHAPTERS.map((c, k) => `<button type="button" data-k="${k}" class="${S.ch[k] ? "done" : ""}" aria-current="${k === i}"><span class="n">${S.ch[k] ? "✓" : k + 1}</span><span>${esc(c.title)}</span></button>`).join("");
+  $("#chaps").querySelectorAll("button").forEach(b => b.onclick = () => { showChap(+b.dataset.k); $("#lstage").scrollIntoView({behavior: "smooth"}); });
+  const c = CHAPTERS[i], order = c.opts.length > 2 ? shuffle(c.opts.map((o, k) => k)) : [0, 1];
+  $("#lstage").innerHTML = `<span class="chip" style="justify-self:start">Chapter ${i + 1} of ${CHAPTERS.length}</span><h2>${esc(c.title)}</h2>${c.body()}
+    <div class="ck"><h3>Check: ${esc(c.q)}</h3><div class="opts">${order.map(k => `<button type="button" data-k="${k}">${esc(c.opts[k])}</button>`).join("")}</div>
+    <p class="msg" aria-live="polite"></p><div class="row" id="chnext"></div></div>`;
+  const msg = $("#lstage .msg");
+  $("#lstage .opts").querySelectorAll("button").forEach(b => b.onclick = () => {
+    if ($("#lstage .opts .right")) return;
+    if (+b.dataset.k === c.right) {
+      b.classList.add("right"); msg.className = "msg good"; msg.textContent = "Yes! " + c.why;
+      if (!S.ch[i]) { S.ch[i] = true; save(); addGems(3, b); drawTabs(); }
+      $("#chnext").innerHTML = `<button class="btn pri" type="button">${i < CHAPTERS.length - 1 ? "Next chapter" : "Start Mission 1: Word Tap"}</button>`;
+      $("#chnext button").onclick = () => { if (i < CHAPTERS.length - 1) { showChap(i + 1); $("#lstage").scrollIntoView({behavior: "smooth"}); } else go("m1"); };
+      $("#chaps button[data-k='" + i + "'] .n").textContent = "✓";
+    } else { b.classList.add("wrongc"); msg.className = "msg bad"; msg.textContent = "Not quite. Read the colors again and try another one!"; }
+  });
+}
+
+/* ======================= ITEM BANKS ======================= */
+const LV = "Tap the linking verb.", AP = "Tap every word of the appositive.", SC = "Tap the subordinating conjunction.";
+const TAP = [
+  {t: "tap", p: LV, s: "The soup tastes salty.", a: [2], why: "The soup = salty. \"tastes\" is the bridge."},
+  {t: "tap", p: LV, s: "My sister is a great swimmer.", a: [2], why: "My sister = a great swimmer. \"is\" links them."},
+  {t: "tap", p: LV, s: "The puppies seem sleepy today.", a: [2], why: "The puppies = sleepy. \"seem\" is the bridge."},
+  {t: "tap", p: LV, s: "Tadpoles become frogs.", a: [1], why: "Tadpoles = frogs. \"become\" links them, just like caterpillars become butterflies."},
+  {t: "tap", p: LV, s: "We were tired after the long game.", a: [1], why: "We = tired. \"were\" is the bridge."},
+  {t: "tap", p: AP, s: "Mr. Lee, our coach, blew the whistle.", a: [2, 3], why: "\"our coach\" is the name tag for Mr. Lee, wrapped in commas."},
+  {t: "tap", p: AP, s: "We visited Paris, the capital of France, last summer.", a: [3, 4, 5, 6], why: "\"the capital of France\" tells what Paris is. Cover it up and the sentence still works."},
+  {t: "tap", p: AP, s: "My dog, a fluffy poodle, loves the snow.", a: [2, 3, 4], why: "\"a fluffy poodle\" renames my dog."},
+  {t: "tap", p: AP, s: "I called Grandma, my favorite chef, for the recipe.", a: [3, 4, 5], why: "\"my favorite chef\" is the name tag for Grandma."},
+  {t: "tap", p: SC, s: "Because it rained, the game was canceled.", a: [0], why: "\"Because\" is the B in AAAWWUBBIS."},
+  {t: "tap", p: SC, s: "We stayed inside until the storm ended.", a: [3], why: "\"until\" is the U in AAAWWUBBIS. It can hide in the middle too!"},
+  {t: "tap", p: SC, s: "When the bell rang, everyone cheered.", a: [0], why: "\"When\" starts the not-done-yet part."},
+  {t: "tap", p: SC, s: "I read a book while I waited.", a: [4], why: "\"while\" is a W word in AAAWWUBBIS."},
+  {t: "tap", p: SC, s: "If you finish early, you can help Maya.", a: [0], why: "\"If\" is the I in AAAWWUBBIS."}
+];
+const COMMA = [
+  {t: "comma", s: "It was a long boring movie.", a: [3], why: "A long and boring movie works, so: long, boring."},
+  {t: "comma", s: "The friendly playful puppy licked my hand.", a: [1], why: "Friendly and playful works, so: friendly, playful."},
+  {t: "comma", s: "Maya can you pass the salt?", a: [0], why: "You're talking TO Maya: \"Maya, can you...\""},
+  {t: "comma", s: "Thanks for the ride Grandpa.", a: [3], why: "You're talking TO Grandpa: \"...the ride, Grandpa.\""},
+  {t: "comma", s: "Because it rained we stayed inside.", a: [2], why: "\"Because it rained\" is not done yet. Comma where it ends."},
+  {t: "comma", s: "After the movie ended we got pizza.", a: [3], why: "\"After the movie ended\" is the not-done-yet part."},
+  {t: "comma", s: "My aunt a pilot flies to Israel.", a: [1, 3], why: "\"a pilot\" is an appositive, so it gets a comma on both sides."},
+  {t: "comma", s: "I wanted to play outside but it was raining.", a: [4], why: "Compound sentence: comma right before \"but\"."},
+  {t: "comma", s: "We hiked up a steep rocky trail.", a: [4], why: "Steep and rocky works, so: steep, rocky."},
+  {t: "comma", s: "Shira our new neighbor bakes challah every Friday.", a: [0, 3], why: "\"our new neighbor\" is an appositive: commas on both sides."},
+  {t: "comma", s: "I listened to music while I ate dinner.", a: [], why: "Trick one! The AAAWWUBBIS part (\"while I ate dinner\") comes at the end, so no comma."},
+  {t: "comma", s: "Tomorrow we can go skating or we can bake cookies.", a: [4], why: "Compound sentence with \"or\": comma before it."}
+];
+const WORD = [
+  {t: "mc", q: "Our team ___ the championship!", o: ["won", "beat"], a: 0, why: "A championship is a thing, so you WIN it."},
+  {t: "mc", q: "Our team ___ the Tigers 5 to 2.", o: ["beat", "won"], a: 0, why: "The Tigers are a team, so you BEAT them."},
+  {t: "mc", q: "Noa ___ her brother at chess three times in a row.", o: ["beat", "won"], a: 0, why: "Her brother is a person, so she BEAT him."},
+  {t: "mc", q: "Who ___ the spelling bee?", o: ["won", "beat"], a: 0, why: "A spelling bee is an event, so you WIN it."},
+  {t: "mc", q: "The coach said Eli was too slow for the team. Then Eli was the fastest runner in the race. The coach ___.", o: ["sold Eli short", "smelled a rat", "spilled the beans", "got in Eli's hair"], a: 0, why: "The coach underestimated Eli. That's selling someone short."},
+  {t: "mc", q: "Ben said he didn't eat any cookies, but there were crumbs on his shirt. Mom ___.", o: ["smelled a rat", "sold Ben short", "was all thumbs", "strung Ben along"], a: 0, why: "Mom sensed something sneaky was going on. She smelled a rat!"},
+  {t: "mc", q: "What does \"sell someone short\" mean?", o: ["to underestimate someone", "to trick someone for a long time", "to tell a secret", "to annoy someone"], a: 0, why: "Selling short = thinking someone is worth less than they really are."},
+  {t: "mc", q: "What does \"smell a rat\" mean?", o: ["to sense that something dishonest is happening", "to be clumsy with your hands", "to underestimate someone", "to annoy someone"], a: 0, why: "Rats are sneaky. Smell one, and you know something sneaky is happening."},
+  {t: "mc", q: "\"The trucks were transporting goods to the coast.\" What part of speech is transporting?", o: ["verb", "adjective", "noun"], a: 0, why: "It's an action the trucks are doing to the goods, so it's a verb."},
+  {t: "mc", q: "Which is the most blunt remark?", o: ["\"Your drawing is messy.\"", "\"Sure, I'd love some juice.\"", "\"I'm so sleepy.\""], a: 0, why: "A blunt remark says something straight out, not gently."},
+  {t: "mc", q: "The word part ob- means...", o: ["in front of, against, down", "see, watch, look", "across", "after"], a: 0, why: "An OBstacle stands in front of you."},
+  {t: "mc", q: "Which word has a word part that means \"see, watch, look\"?", o: ["spectator", "obstacle", "transport", "postpone"], a: 0, why: "SPECTator: someone who watches."}
+];
+const FINAL = [
+  {t: "tap", p: LV, s: "The pizza smells delicious.", a: [2], why: "The pizza = delicious. \"smells\" is the bridge."},
+  {t: "tap", p: LV, s: "Seeds become plants.", a: [1], why: "Seeds = plants. \"become\" links them."},
+  {t: "tap", p: LV, s: "My grandparents are wonderful cooks.", a: [2], why: "My grandparents = wonderful cooks. Circle \"are\", not the word after it."},
+  {t: "tap", p: AP, s: "Our teacher, Mrs. Savdie, loves poetry.", a: [2, 3], why: "\"Mrs. Savdie\" names our teacher, wrapped in commas."},
+  {t: "tap", p: AP, s: "I gave Max, my little brother, a cookie.", a: [3, 4, 5], why: "\"my little brother\" is the name tag for Max."},
+  {t: "tap", p: SC, s: "Before we eat, we wash our hands.", a: [0], why: "\"Before\" is a B in AAAWWUBBIS."},
+  {t: "tap", p: SC, s: "I smiled because I got an A.", a: [2], why: "\"because\" is a B in AAAWWUBBIS."},
+  {t: "comma", s: "Although I am the oldest in the grade I am also the shortest.", a: [7], why: "The not-done-yet part ends after \"grade\"."},
+  {t: "comma", s: "While Joey ate dinner he listened to music.", a: [3], why: "\"While Joey ate dinner,\" then the real sentence."},
+  {t: "comma", s: "Noa please close the door.", a: [0], why: "Talking TO Noa: \"Noa, please...\""},
+  {t: "comma", s: "It was a dark stormy night.", a: [3], why: "Dark and stormy works, so: dark, stormy."},
+  {t: "comma", s: "My cousin a great cook made latkes.", a: [1, 4], why: "\"a great cook\" is an appositive: commas on both sides."},
+  {t: "mc", q: "Which compound sentence is written correctly?", o: ["I am so tired, and I fell asleep early.", "i am so tired, and i fell asleep early.", "I am so tired and, I fell asleep early.", "I am so tired, and i feel asleep early."], a: 0, why: "Capital I, comma before \"and\", and \"fell asleep\" (not feel)."},
+  {t: "mc", q: "Maya ___ the art contest.", o: ["won", "beat"], a: 0, why: "A contest is a thing, so you WIN it."},
+  {t: "mc", q: "\"Don't ___, you can totally do it!\" Which idiom fits?", o: ["sell yourself short", "smell a rat", "spill the beans", "be all thumbs"], a: 0, why: "Don't underestimate yourself = don't sell yourself short."},
+  {t: "mc", q: "The word part spect/spic means...", o: ["see, watch, look", "in front of, against", "to take", "state of"], a: 0, why: "SPECTacles help you SEE."}
+];
+
+/* ======================= RUNNER ======================= */
+const words = s => s.split(" ");
+function runSet(id, title, intro, items) {
+  $("#main").innerHTML = `<section class="lead"><h2>${title}</h2><p>${intro}</p></section><div class="box" id="rbox"></div>`;
+  let i = 0, miss = 0, right = 0;
+  const box = $("#rbox");
+  function show() {
+    const it = items[i];
+    let html = `<div class="row" style="justify-content:space-between"><span class="chip">${i + 1} of ${items.length}</span><span class="chip">✓ ${right}</span></div>
+      <div class="prog"><i style="width:${i / items.length * 100}%"></i></div>`;
+    if (it.t === "tap") {
+      html += `<p class="ask">${esc(it.p)}</p><div class="words">${words(it.s).map((w, k) => `<button type="button" class="w" data-k="${k}" aria-pressed="false">${esc(w)}</button>`).join("")}</div>`;
+    } else if (it.t === "comma") {
+      const ws = words(it.s);
+      html += `<p class="ask">Tap the gaps where a comma belongs. No comma needed? Just tap Check.</p><div class="words">${ws.map((w, k) => `<span class="t">${esc(w)}</span>` + (k < ws.length - 1 ? `<button type="button" class="gap" data-k="${k}" aria-pressed="false" aria-label="comma after ${esc(w)}"></button>` : "")).join("")}</div>`;
+    } else {
+      html += `<p class="ask">${esc(it.q)}</p><div class="opts">${shuffle(it.o.map((o, k) => k)).map(k => `<button type="button" data-k="${k}">${esc(it.o[k])}</button>`).join("")}</div>`;
+    }
+    html += `<p class="msg" aria-live="polite"></p><div class="row" id="rnext">${it.t !== "mc" ? `<button class="btn pri" type="button" id="check">Check</button>` : ""}</div>`;
+    box.innerHTML = html;
+    const msg = $(".msg", box);
+    const finish = (ok, el) => {
+      if (ok) { right++; msg.className = "msg good"; msg.textContent = "Glowing! " + it.why; addGems(2, el); }
+      else { miss++; msg.className = "msg bad"; msg.textContent = "Not this time. " + it.why; }
+      $("#rnext").innerHTML = `<button class="btn pri" type="button">${i < items.length - 1 ? "Next" : "See my stars"}</button>`;
+      $("#rnext button").onclick = () => { i++; i < items.length ? show() : done(); };
+      $("#rnext button").focus();
+    };
+    if (it.t === "tap" || it.t === "comma") {
+      const sel = it.t === "tap" ? ".w" : ".gap";
+      box.querySelectorAll(sel).forEach(b => b.onclick = () => {
+        if (b.disabled) return;
+        const on = b.getAttribute("aria-pressed") !== "true";
+        b.setAttribute("aria-pressed", on);
+        if (it.t === "comma") b.textContent = on ? "," : "";
+      });
+      $("#check").onclick = () => {
+        const picked = [...box.querySelectorAll(sel)].filter(b => b.getAttribute("aria-pressed") === "true").map(b => +b.dataset.k);
+        if (it.t === "tap" && !picked.length) { msg.className = "msg bad"; msg.textContent = "Tap a word first!"; return; }
+        const ok = picked.length === it.a.length && it.a.every(k => picked.includes(k));
+        box.querySelectorAll(sel).forEach(b => {
+          const k = +b.dataset.k, want = it.a.includes(k), got = picked.includes(k);
+          b.disabled = true;
+          if (want && got) b.classList.add("ok");
+          else if (want) { b.classList.add("miss"); if (it.t === "comma") b.textContent = ","; }
+          else if (got) b.classList.add("no");
+        });
+        if (!ok) box.querySelector(".words").classList.add("shake");
+        finish(ok, $("#check"));
+      };
+    } else {
+      box.querySelectorAll(".opts button").forEach(b => b.onclick = () => {
+        if (box.querySelector(".opts button:disabled")) return;
+        const ok = +b.dataset.k === it.a;
+        box.querySelectorAll(".opts button").forEach(x => { x.disabled = true; if (+x.dataset.k === it.a) x.classList.add(ok ? "right" : "showright"); });
+        if (!ok) b.classList.add("wrongc");
+        finish(ok, b);
+      });
+    }
+  }
+  function done() {
+    const pct = right / items.length, st = pct >= .9 ? 3 : pct >= .7 ? 2 : 1;
+    const first = !S.st[id];
+    S.st[id] = Math.max(S.st[id] || 0, st); save();
+    if (first) addGems(5);
+    drawTabs();
+    box.innerHTML = `<div class="done-card box" style="border:0"><h2>${id === "m5" ? (st === 3 ? "✨ Total glow-up! ✨" : "Test complete!") : "Mission complete!"}</h2>
+      <p class="stars">${"★".repeat(st)}${"☆".repeat(3 - st)}</p><p><b>${right} of ${items.length}</b> right${first ? " · +5 bonus gems" : ""}</p>
+      ${st < 3 ? `<p style="color:var(--muted)">Want all three stars? Go back to the chapter for the ones you missed, then try again.</p>` : ""}
+      <div class="row" style="justify-content:center"><button class="btn" type="button" id="again">Play again</button>${nextBtn(id)}</div></div>`;
+    $("#again").onclick = () => go(id);
+  }
+  show();
+}
+
+/* ======================= WRITE IT ======================= */
+const SUBS = ["after", "although", "as", "when", "while", "until", "because", "before", "if", "since", "unless", "whenever", "though"];
+const RF = [
+  ["rickety", "shaky, about to fall apart"], ["skittish", "nervous, easily scared"], ["lurched", "moved with a sudden jerk"],
+  ["pursed", "squeezed lips tight"], ["prospective", "possible, maybe in the future"], ["clenched", "squeezed tight (fists, teeth)"], ["stern", "strict and serious"]
+];
+function basics(t) {
+  const out = [];
+  out.push([/^[A-Z]/.test(t), "Starts with a capital letter"]);
+  out.push([/[.!?]["”']?$/.test(t), "Ends with . ! or ?"]);
+  out.push([!/(^|[^A-Za-z'’])i([^A-Za-z]|$)/.test(t), "The word I is a capital"]);
+  out.push([t.split(/\s+/).length >= 6, "At least 6 words"]);
+  return out;
+}
+const TASKS = [
+  {
+    id: "w1", title: "Write an appositive",
+    ask: "Write a sentence about someone or something you know, with an appositive (a name tag) wrapped in commas.",
+    hint: "Noun, who or what it is, rest of the sentence.",
+    model: "My cousin, a great soccer player, scored three goals.",
+    check: t => [[/,\s*[^,]+,/.test(t), "Has a name tag between two commas"]]
+  },
+  {
+    id: "w2", title: "Glow up: The weather is cold.",
+    ask: "Turn \"The weather is cold.\" into a compound sentence with and, but, or, or so.",
+    hint: "The weather is cold, + joining word + a whole new sentence.",
+    model: "The weather is cold, but I didn't wear a jacket.",
+    check: t => [[/^The weather is cold,\s+(and|but|or|so)\s+\S+\s+\S+/.test(t), "Starts \"The weather is cold,\" then and / but / or / so and a new sentence"]]
+  },
+  {
+    id: "w3", title: "Start with AAAWWUBBIS",
+    ask: "Write a sentence that STARTS with a subordinating conjunction (After, Although, As, When, While, Until, Because, Before, If, Since).",
+    hint: "AAAWWUBBIS word + not-done-yet part, comma, real sentence.",
+    model: "When the snow started falling, we ran outside.",
+    check: t => {
+      const first = (t.split(/\s+/)[0] || "").toLowerCase().replace(/[^a-z]/g, "");
+      return [[SUBS.includes(first), "First word is an AAAWWUBBIS word"], [/,/.test(t), "Has a comma where the not-done-yet part ends"]];
+    }
+  },
+  {id: "w4", rf: true, title: "Riding Freedom sentence #1"},
+  {id: "w5", rf: true, title: "Riding Freedom sentence #2"}
+];
+function writeIt() {
+  $("#main").innerHTML = `<section class="lead"><h2>Mission 3: Write It</h2>
+    <p>On the quiz, the writing questions were left blank. Not anymore! Write five sentences. The checker looks at capitals, commas and the joining word. You make sure it makes sense: read it out loud!</p></section><div id="wlist" style="display:grid;gap:18px"></div>`;
+  $("#wlist").innerHTML = TASKS.map((t, n) => `<div class="box" id="${t.id}"></div>`).join("");
+  TASKS.forEach(drawTask);
+}
+function drawTask(t) {
+  const el = $("#" + t.id), saved = S.w[t.id];
+  let pick = {word: saved && saved.word || null, join: saved && saved.join || null};
+  const used = TASKS.filter(x => x.rf && x.id !== t.id && S.w[x.id]).map(x => S.w[x.id].word);
+  el.innerHTML = `<div class="row" style="justify-content:space-between"><h3>${esc(t.title)}</h3>${saved ? `<span class="chip" style="color:var(--good)">✓ done</span>` : ""}</div>` +
+    (t.rf ? `<p>Pick a word from <i>Riding Freedom</i> and a joining word. Write a sentence that uses both. (Like quiz #33 and #34.)</p>
+      <p class="lab">1. Pick a word</p><div class="bank" data-g="word">${RF.map(([w, m]) => `<button type="button" data-v="${w}" aria-pressed="${pick.word === w}" ${used.includes(w) ? "disabled title='You used this one already'" : ""}>${w}<small>${m}</small></button>`).join("")}</div>
+      <p class="lab">2. Pick a joining word</p><div class="bank" data-g="join">${["but", "because", "so"].map(w => `<button type="button" data-v="${w}" aria-pressed="${pick.join === w}">${w}</button>`).join("")}</div>
+      <p class="trap" style="font-size:.95rem">Remember: <b>, but</b> and <b>, so</b> get a comma before them. <b>because</b> in the middle gets no comma.</p>`
+      : `<p>${esc(t.ask)}</p><p class="key" style="font-size:.95rem">${esc(t.hint)}</p>`) +
+    `<label class="lab" for="${t.id}-ta">Your sentence</label><textarea id="${t.id}-ta" spellcheck="true">${saved ? esc(saved.text) : ""}</textarea>
+    <div class="row"><button class="btn pri" type="button">Check my sentence</button><button class="btn" type="button" data-ex>Show an example</button></div>
+    <ul class="tips" aria-live="polite"></ul><p class="msg"></p>`;
+  el.querySelectorAll(".bank").forEach(g => g.querySelectorAll("button").forEach(b => b.onclick = () => {
+    g.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    pick[g.dataset.g] = b.dataset.v;
+  }));
+  el.querySelector("[data-ex]").onclick = () => {
+    const ex = t.rf ? "The rickety bridge creaked, so Charlotte led the skittish horse across slowly." : t.model;
+    el.querySelector(".msg").className = "msg"; el.querySelector(".msg").innerHTML = "Example: <i>" + esc(ex) + "</i> Now write your own!";
+  };
+  el.querySelector(".btn.pri").onclick = e => {
+    const text = el.querySelector("textarea").value.trim().replace(/\s+/g, " ");
+    const msg = el.querySelector(".msg");
+    if (t.rf && (!pick.word || !pick.join)) { msg.className = "msg bad"; msg.textContent = "Pick a word and a joining word first."; return; }
+    if (!text) { msg.className = "msg bad"; msg.textContent = "Write your sentence in the box first."; return; }
+    let res = basics(text);
+    if (t.rf) {
+      const low = text.toLowerCase();
+      res.push([low.includes(pick.word.slice(0, 5)), `Uses the word "${pick.word}"`]);
+      if (pick.join === "because") res.push([/\bbecause\b/i.test(text), "Uses \"because\""]);
+      else res.push([new RegExp(",\\s*" + pick.join + "\\b", "i").test(text), `Has a comma right before "${pick.join}"`]);
+    } else res = res.concat(t.check(text));
+    el.querySelector(".tips").innerHTML = res.map(([ok, s]) => `<li class="${ok ? "ok" : "no"}">${ok ? "✓" : "✗"} ${esc(s)}</li>`).join("");
+    if (res.every(r => r[0])) {
+      const first = !S.w[t.id];
+      S.w[t.id] = {text, word: pick.word, join: pick.join}; save();
+      msg.className = "msg good"; msg.textContent = "Glow-up approved! ✨ Read it out loud once: does it make sense?";
+      if (first) { addGems(5, e.target); drawTabs(); }
+      if (t.rf) TASKS.filter(x => x.rf && x.id !== t.id && !S.w[x.id]).forEach(x => { const bt = $(`#${x.id} .bank [data-v="${pick.word}"]`); if (bt) { bt.disabled = true; bt.setAttribute("aria-pressed", "false"); } });
+      if (TASKS.every(x => S.w[x.id])) showMine();
+    } else { msg.className = "msg bad"; msg.textContent = "Almost! Fix the ✗ parts and check again."; }
+  };
+}
+function showMine() {
+  if ($("#mine")) $("#mine").remove();
+  const d = document.createElement("div"); d.className = "box"; d.id = "mine";
+  d.innerHTML = `<h3>My five glowing sentences</h3><ol class="mine">${TASKS.map(t => `<li>${esc(S.w[t.id].text)}</li>`).join("")}</ol>
+    <p style="color:var(--muted)">Show these to a grown-up! Then go on to the next mission.</p><div class="row">${nextBtn("m3")}</div>`;
+  $("#wlist").appendChild(d);
+}
+
+/* ======================= NAV ======================= */
+const MISSIONS = [
+  {id: "m1", short: "Word Tap", name: "Mission 1: Word Tap", run: () => runSet("m1", "Mission 1: Word Tap", "Find the linking verb, the appositive, or the subordinating conjunction. Tap the word (or words), then tap Check.", shuffle(TAP).slice(0, 12))},
+  {id: "m2", short: "Comma Drop", name: "Mission 2: Comma Drop", run: () => runSet("m2", "Mission 2: Comma Drop", "Every sentence lost its commas. Drop them back in the right gaps. Watch out: one sentence needs none!", shuffle(COMMA))},
+  {id: "m3", short: "Write It", name: "Mission 3: Write It", run: writeIt},
+  {id: "m4", short: "Word Power", name: "Mission 4: Word Power", run: () => runSet("m4", "Mission 4: Word Power", "Win or beat? Which idiom? Which word part? Pick the best answer.", shuffle(WORD))},
+  {id: "m5", short: "Glow-Up Test", name: "Mission 5: Glow-Up Test", run: () => runSet("m5", "Mission 5: The Glow-Up Test", "A mix of everything, just like Mrs. Savdie's quiz. Aim for three stars!", shuffle(FINAL))}
+];
+const isDone = id => id === "learn" ? Object.keys(S.ch).length >= CHAPTERS.length : id === "m3" ? TASKS.every(t => S.w[t.id]) : !!S.st[id];
+function nextBtn(id) {
+  const k = MISSIONS.findIndex(m => m.id === id), nx = MISSIONS[k + 1];
+  return nx ? `<button class="btn pri" type="button" onclick="go('${nx.id}')">Next: ${nx.name}</button>` : `<button class="btn pri" type="button" onclick="location.href='../index.html'">Back to Liv Level Up</button>`;
+}
+let view = "learn";
+function drawTabs() {
+  const parts = [{id: "learn", label: "Learn", n: "★"}].concat(MISSIONS.map((m, i) => ({id: m.id, label: m.short, n: i + 1})));
+  $("#tabs").innerHTML = parts.map((p, i) => (i ? `<span class="leg ${isDone(p.id) ? "on" : ""}"></span>` : "") +
+    `<button role="tab" type="button" data-v="${p.id}" class="${isDone(p.id) ? "done" : ""}" aria-selected="${view === p.id}"><span class="n">${isDone(p.id) ? "✓" : p.n}</span>${p.label}</button>`).join("");
+  $("#tabs").querySelectorAll("button").forEach(b => b.onclick = () => go(b.dataset.v));
+  const cur = $("#tabs [aria-selected=true]"), tb = $("#tabs");
+  if (cur) tb.scrollLeft = cur.offsetLeft - (tb.clientWidth - cur.offsetWidth) / 2;
+}
+function go(v) {
+  view = v; drawTabs();
+  if (v === "learn") learn(); else MISSIONS.find(m => m.id === v).run();
+  window.scrollTo({top: Math.min(window.scrollY, $(".hero").offsetHeight), behavior: "smooth"});
+}
+$("#gems").textContent = S.g; drawRank(); go("learn");
+</script>
+</body>
+</html>
