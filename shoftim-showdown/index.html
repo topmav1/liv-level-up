@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shoftim Showdown: Quiz Prep</title>
+<meta name="claude:search" content="A kid-friendly review of Sefer Shoftim perakim 2 to 4 with short study cards on the judges cycle, Ehud and Eglon, and Devorah, Barak and Yael, followed by a 32-question multiple-choice practice quiz with explanations and a redo-missed-questions mode.">
+<meta name="description" content="A quick review of Sefer Shoftim (Otniel, Ehud, Shamgar, Devorah, Barak and Yael) followed by a practice quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&family=Noto+Serif+Hebrew:wght@500;700&display=swap">
+<style>
+:root{--bg:#FBF6EC;--paper:#fff;--ink:#2B2117;--muted:#6E6150;--line:#E8DCC4;--gold:#E9A93B;--navy:#23305E;--red:#B8322A;--good:#177A4B;--bad:#C0283D;--chip:#F3E9D5;
+  --f-d:"Fredoka","Trebuchet MS",system-ui,sans-serif;--f-b:"Nunito","Segoe UI",system-ui,sans-serif;--f-h:"Noto Serif Hebrew","Times New Roman",serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-b)}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.15}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.he{font-family:var(--f-h);font-weight:700;direction:rtl;unicode-bidi:isolate}
+.hero{background:linear-gradient(160deg,#1B2550,#2E3F7A 60%,#7A3B2E);color:#fff;padding:26px 18px 22px}
+.hero .in{max-width:860px;margin:0 auto;display:grid;gap:10px}
+.hero h1{font-size:clamp(2rem,6vw,3rem)}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#DCE2F5;max-width:60ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.tabs button{border:0;border-radius:999px;padding:8px 16px;min-height:44px;background:rgba(255,255,255,.15);color:#fff;font-weight:800}
+.tabs button[aria-selected=true]{background:var(--gold);color:#2B1C00}
+main{max-width:860px;margin:0 auto;padding:20px 16px 60px;display:grid;gap:16px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:10px}
+.card h2{font-size:1.45rem}
+.card h2 .n{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--navy);color:#fff;font-size:1rem;margin-right:8px;vertical-align:2px}
+ul{margin:0;padding-left:1.2em;display:grid;gap:4px}
+.chip{background:var(--chip);border-radius:8px;padding:1px 8px;font-weight:800;white-space:nowrap}
+.cycle{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-items:stretch}
+.cycle div{border-radius:12px;padding:10px;text-align:center;font-weight:800;color:#fff;display:grid;gap:2px;align-content:center}
+.cycle small{font-weight:600;opacity:.9}
+.c1{background:#8C3B2E}.c2{background:#B8322A}.c3{background:#2E6FA8}.c4{background:#2D7D46}
+.loop{font-size:.9rem;color:var(--muted);text-align:center}
+@media(max-width:560px){.cycle{grid-template-columns:1fr 1fr}}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--chip);font-family:var(--f-d)}
+.tw{overflow-x:auto}
+.story{display:grid;gap:6px;counter-reset:s;list-style:none;padding:0}
+.story li{counter-increment:s;padding-left:34px;position:relative}
+.story li::before{content:counter(s);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--gold);color:#2B1C00;font:700 .85rem/24px var(--f-d);text-align:center}
+.vocab{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px}
+.vocab div{background:var(--chip);border-radius:10px;padding:8px 10px;display:grid}
+.vocab .he{font-size:1.25rem}
+.watch{border-color:var(--red);background:#FFF4F1}
+.watch h2{color:var(--red)}
+.btn{border:2px solid var(--navy);background:var(--paper);border-radius:12px;padding:9px 18px;font-weight:800;min-height:46px}
+.btn.pri{background:var(--navy);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+/* quiz */
+.bar{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.qtop{display:flex;justify-content:space-between;font-weight:800;color:var(--muted)}
+.q{font-size:1.2rem;font-weight:800}
+.q .he{font-size:1.3rem}
+.opts{display:grid;gap:8px}
+.opts button{text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:10px 14px;min-height:48px;font-weight:700}
+.opts button:hover:not(:disabled){border-color:var(--navy)}
+.opts button.right{border-color:var(--good);background:#E7F6EE}
+.opts button.wrong{border-color:var(--bad);background:#FDECEF}
+.opts button:disabled{cursor:default}
+.why{border-radius:12px;padding:10px 14px;font-weight:600}
+.why.good{background:#E7F6EE;color:#0F5A36}
+.why.bad{background:#FDECEF;color:#8E1B2D}
+.big{font:700 3rem/1 var(--f-d);color:var(--navy)}
+.stars{font-size:2rem;letter-spacing:4px;color:var(--gold)}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <h1>Shoftim <span>Showdown</span></h1>
+    <p>Sefer Shoftim, perakim 2 to 4: Otniel, Ehud, Shamgar, Devorah, Barak and Yael. Read the quick review, then beat the practice quiz.</p>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-study" aria-selected="true">1. Quick review</button>
+      <button role="tab" id="tab-quiz" aria-selected="false">2. Practice quiz</button>
+    </div>
+  </div>
+</header>
+
+<main id="study">
+  <section class="card">
+    <h2><span class="n">1</span>The big picture</h2>
+    <ul>
+      <li>A new generation grew up <span class="he">אֲשֶׁר לֹא יָדְעוּ</span>: they did not know Hashem or the miracles He did.</li>
+      <li>Hashem left the nations in Eretz Kena'an <span class="he">לְנַסּוֹת</span> (to test) Bnei Yisrael: would they stay loyal?</li>
+      <li>Bnei Yisrael sinned in 2 ways: <b>avodah zarah</b> and <b>marrying the nations</b>.</li>
+      <li>In Sefer Yehoshua, Hashem fought their wars with open miracles. In Sefer Shoftim, they had to fight like a regular army.</li>
+      <li>A <span class="he">שׁוֹפֵט</span>'s job: save Bnei Yisrael from the enemy, lead and judge them, and bring them back to Hashem.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">2</span>The cycle (it keeps repeating!)</h2>
+    <div class="cycle">
+      <div class="c1">Sin<small>Bnei Yisrael sin to Hashem</small></div>
+      <div class="c2">Enemy<small>Hashem sends an enemy</small></div>
+      <div class="c3">Cry out<small><span class="he">צָעֲקוּ</span> and do teshuvah</small></div>
+      <div class="c4">Shofet<small>Hashem sends a shofet, the land is quiet</small></div>
+    </div>
+    <p class="loop">When the shofet dies, they sin again and the cycle starts over.</p>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">3</span>The 4 shoftim at a glance</h2>
+    <div class="tw"><table>
+      <tr><th>#</th><th>Shofet</th><th>Enemy</th><th>Served the enemy</th><th>Quiet after</th></tr>
+      <tr><td>1</td><td><b>Otniel ben Kenaz</b></td><td>Kushan Rish'atayim, king of Aram Naharayim</td><td>8 years</td><td>40 years</td></tr>
+      <tr><td>2</td><td><b>Ehud ben Gera</b> (shevet Binyamin)</td><td>Eglon, king of Moav</td><td>18 years</td><td>80 years</td></tr>
+      <tr><td>3</td><td><b>Shamgar ben Anat</b></td><td>Plishtim</td><td>(only 1 pasuk!)</td><td></td></tr>
+      <tr><td>4</td><td><b>Devorah</b> (with Barak)</td><td>Yavin, king of Kena'an, and his general Sisera</td><td>20 years</td><td>40 years</td></tr>
+    </table></div>
+    <ul>
+      <li><b>Otniel</b> captured Kiryat Sefer and married Achsah, Kalev's daughter. He beat Kushan Rish'atayim because the spirit of Hashem was on him.</li>
+      <li><b>Shamgar</b> killed 600 Plishtim with a cattle prod.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">4</span>Ehud and Eglon</h2>
+    <ol class="story">
+      <li>Ehud was <span class="he">אִטֵּר יַד יְמִינוֹ</span>, left-handed.</li>
+      <li>He made a small double-edged <span class="he">חֶרֶב</span> and hid it on his <b>right</b> thigh, where guards would not check.</li>
+      <li>Bnei Yisrael sent a <span class="he">מִנְחָה</span> (gift) to Eglon. Ehud went with the people carrying it.</li>
+      <li>He sent them home and went back <b>alone</b>, because a leader does not put others in danger.</li>
+      <li>He told Eglon "I have a secret message for you," so everyone left the room.</li>
+      <li>Ehud said "I have a message from Hashem." Eglon (who was very fat) <b>stood up</b> out of respect for Hashem. As a reward, Rus came from him, and from her came David HaMelech.</li>
+      <li>When Eglon stood, Ehud stabbed him and escaped through the porch.</li>
+      <li>Eglon's servants thought he was in the bathroom, so they did not go in.</li>
+      <li>Bnei Yisrael killed 10,000 men of Moav. The land had peace for <b>80 years</b>. Ehud said: we won because of Hashem. Without Hashem nothing is possible.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">5</span>Devorah, Barak, Yael and Sisera</h2>
+    <ol class="story">
+      <li>Yavin, king of Kena'an, had a general (<span class="he">שַׂר צָבָא</span>) named <b>Sisera</b> with <b>900</b> iron chariots (<span class="he">רֶכֶב בַּרְזֶל</span>).</li>
+      <li><b>Devorah haNeviah</b>, <span class="he">אֵשֶׁת לַפִּידוֹת</span>, made the wicks for the Mishkan. She sat under a <span class="he">תֹּמֶר</span> (date palm), and Bnei Yisrael came to her to be judged.</li>
+      <li>She is one of the 7 neviot: Sarah, Miriam, Devorah, Chana, Avigayil, Chulda, Esther.</li>
+      <li>Devorah told <b>Barak</b>: take 10,000 men and fight Sisera, and you will win.</li>
+      <li>Barak's one condition: "<span class="he">אִם תֵּלְכִי עִמִּי וְהָלָכְתִּי</span>", only if you come with me. Her merit would protect them.</li>
+      <li>Devorah: I will come, but the honor will go to a <b>woman</b>.</li>
+      <li>Miracles: Hashem <span class="he">וַיָּהָם</span> confused Sisera's army (they heard thousands of horses and soldiers). The stars came out and made them so hot they went into the river, and it swept them away. Every one of Sisera's soldiers died. Bnei Yisrael won without really fighting, because they did teshuvah.</li>
+      <li>Sisera ran away on foot to the tent of <b>Yael</b>, wife of Chever haKeini (who lived apart from his people and had made peace with Yavin).</li>
+      <li>Yael said "come in, don't be afraid." He asked for water, she gave him <b>milk</b> to make him sleepy.</li>
+      <li>When he fell asleep, she hammered a tent peg into his head. She showed Barak the body, and Devorah's prophecy came true: Sisera fell by a woman.</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2><span class="n">6</span>Words to know</h2>
+    <div class="vocab">
+      <div><span class="he">לְנַסּוֹת</span>to test</div>
+      <div><span class="he">אִטֵּר יַד יְמִינוֹ</span>left-handed</div>
+      <div><span class="he">מִנְחָה</span>a gift</div>
+      <div><span class="he">חֶרֶב</span>a sword</div>
+      <div><span class="he">רֶכֶב בַּרְזֶל</span>iron chariots</div>
+      <div><span class="he">שַׂר צָבָא</span>army general</div>
+      <div><span class="he">צָבָא</span>army</div>
+      <div><span class="he">הָמַם</span>confused</div>
+      <div><span class="he">תֹּמֶר</span>date palm tree</div>
+    </div>
+  </section>
+
+  <section class="card watch">
+    <h2>Watch out!</h2>
+    <ul>
+      <li>Sisera had <b>900</b> iron chariots, not 400.</li>
+      <li>Ehud ben <b>Gera</b> is his father's name. His shevet is <b>Binyamin</b>.</li>
+      <li>Years of serving the enemy go up: <b>8</b> (Kushan), <b>18</b> (Eglon), <b>20</b> (Yavin).</li>
+      <li>Years of quiet: <b>40</b> (Otniel), <b>80</b> (Ehud), <b>40</b> (Devorah).</li>
+    </ul>
+  </section>
+
+  <div class="row"><button class="btn pri" id="go-quiz">I'm ready. Start the quiz!</button></div>
+</main>
+
+<main id="quiz" hidden>
+  <section class="card" id="qcard">
+    <div class="qtop"><span id="qnum"></span><span id="qscore"></span></div>
+    <div class="bar"><i id="qbar"></i></div>
+    <p class="q" id="qtext"></p>
+    <div class="opts" id="opts"></div>
+    <p class="why" id="why" hidden></p>
+    <div class="row"><button class="btn pri" id="next" hidden>Next</button></div>
+  </section>
+  <section class="card" id="done" hidden>
+    <h2>Quiz complete!</h2>
+    <p class="big" id="final"></p>
+    <p class="stars" id="stars"></p>
+    <p id="msg"></p>
+    <div class="row">
+      <button class="btn pri" id="redo">Redo the ones I missed</button>
+      <button class="btn" id="again">Take the whole quiz again</button>
+      <button class="btn" id="back">Back to the review</button>
+    </div>
+  </section>
+</main>
+
+<script>
+const H = s => `<span class="he">${s}</span>`;
+const QS = [
+  {q:`Why did Hashem leave the nations in Eretz Kena'an?`, a:`${H("לְנַסּוֹת")}, to test if Bnei Yisrael would stay loyal`, w:[`To be their friends and teach them`, `Because Yehoshua forgot to fight them`, `So Bnei Yisrael would have workers`], e:`${H("לְנַסּוֹת")} means to test. Would they stay loyal to Hashem?`},
+  {q:`Bnei Yisrael sinned in which 2 ways?`, a:`Avodah zarah and marrying the nations`, w:[`Stealing and lying`, `Not keeping Shabbos and not giving tzedakah`, `Leaving Eretz Yisrael and going to Mitzrayim`], e:`They served avodah zarah and married the nations who lived in the land.`},
+  {q:`What does ${H("אֲשֶׁר לֹא יָדְעוּ")} mean?`, a:`A new generation that didn't know Hashem or His miracles`, w:[`People who couldn't read`, `The nations didn't know where Bnei Yisrael lived`, `They didn't know who the next shofet was`], e:`The new generation had not seen Hashem's miracles.`},
+  {q:`What's the difference between Sefer Yehoshua and Sefer Shoftim?`, a:`In Yehoshua, Hashem fought with miracles. In Shoftim, they had to fight like a regular army.`, w:[`In Yehoshua there were no wars`, `In Shoftim, Hashem did more open miracles`, `There is no difference`], e:`No more open miracles in every war. They had to fight like a regular army.`},
+  {q:`What is the correct order of the cycle?`, a:`Sin, enemy, cry out, shofet`, w:[`Enemy, sin, shofet, cry out`, `Shofet, sin, cry out, enemy`, `Cry out, sin, enemy, shofet`], e:`They sin, Hashem sends an enemy, they cry out (${H("צָעֲקוּ")}), Hashem sends a shofet. Then it repeats.`},
+  {q:`Who was shofet #1, who saved Bnei Yisrael from Kushan Rish'atayim?`, a:`Otniel ben Kenaz`, w:[`Ehud ben Gera`, `Shamgar ben Anat`, `Barak`], e:`Otniel ben Kenaz, who captured Kiryat Sefer and married Achsah, Kalev's daughter.`},
+  {q:`For how many years did Bnei Yisrael serve Kushan Rish'atayim?`, a:`8 years`, w:[`18 years`, `20 years`, `40 years`], e:`8 years. (Eglon was 18, Yavin was 20.)`},
+  {q:`How many years was Otniel shofet (the land was quiet)?`, a:`40 years`, w:[`8 years`, `80 years`, `18 years`], e:`40 years of quiet.`},
+  {q:`Which enemy did Hashem send after Otniel died?`, a:`Eglon, king of Moav`, w:[`Yavin, king of Kena'an`, `The Plishtim`, `Kushan Rish'atayim again`], e:`Eglon, king of Moav, for 18 years.`},
+  {q:`What does ${H("אִטֵּר יַד יְמִינוֹ")} mean?`, a:`Left-handed`, w:[`Very strong`, `Holding a sword`, `Right-handed`], e:`Ehud was left-handed, so he hid the sword on his right thigh, where nobody checked.`},
+  {q:`Which shevet was Ehud from?`, a:`Binyamin`, w:[`Gera`, `Yehudah`, `Naftali`], e:`Binyamin. Gera is his father's name.`},
+  {q:`Why did Ehud send the others home and go back to Eglon alone?`, a:`A leader doesn't put others in danger`, w:[`He wanted all the credit`, `The others were too tired`, `Eglon only let one person in`], e:`A good leader takes the danger on himself.`},
+  {q:`What did Eglon do when Ehud said "I have a message from Hashem"?`, a:`He stood up out of respect for Hashem`, w:[`He called his guards`, `He laughed at Ehud`, `He ran away`], e:`He stood up, even though he was very fat. As a reward, Rus (and David HaMelech) came from him.`},
+  {q:`Why didn't Eglon's servants go in to check on him?`, a:`They thought he was in the bathroom`, w:[`They were asleep`, `Ehud told them not to`, `They were scared of Ehud`], e:`The doors were locked, so they thought he was in the bathroom and waited.`},
+  {q:`After Ehud, how many years did the land have peace?`, a:`80 years`, w:[`40 years`, `18 years`, `10 years`], e:`80 years! And Ehud said: we won because of Hashem.`},
+  {q:`What did Shamgar ben Anat do?`, a:`Killed 600 Plishtim with a cattle prod`, w:[`Killed Sisera with a tent peg`, `Captured Kiryat Sefer`, `Brought a gift to Eglon`], e:`Shamgar (shofet #3) has only one pasuk: he killed 600 Plishtim.`},
+  {q:`How many iron chariots did Sisera have?`, a:`900`, w:[`400`, `10,000`, `600`], e:`900 ${H("רֶכֶב בַּרְזֶל")}. That made him look almost impossible to beat.`},
+  {q:`Who was Sisera?`, a:`The army general (${H("שַׂר צָבָא")}) of Yavin, king of Kena'an`, w:[`The king of Moav`, `Yael's husband`, `A shofet`], e:`Yavin was the king. Sisera was his ${H("שַׂר צָבָא")}.`},
+  {q:`Where did Devorah sit when Bnei Yisrael came to her to be judged?`, a:`Under a date palm tree (${H("תֹּמֶר")})`, w:[`In the Mishkan`, `In a tent near Kedesh`, `On Har Tavor`], e:`Under the ${H("תֹּמֶר")}, a date palm.`},
+  {q:`Barak agreed to go to war on one condition. What was it?`, a:`Only if Devorah came with him`, w:[`Only if he got 900 chariots`, `Only if he could be king`, `Only if Yael fought too`], e:`"${H("אִם תֵּלְכִי עִמִּי וְהָלָכְתִּי")}". Her merit would protect them.`},
+  {q:`What did Devorah answer Barak?`, a:`I'll come, but the honor will go to a woman`, w:[`No, go by yourself`, `I'll come and I'll lead the army`, `Take 900 chariots instead`], e:`"${H("כִּי בְיַד אִשָּׁה יִמְכֹּר ה׳ אֶת סִיסְרָא")}". Sisera would fall by a woman.`},
+  {q:`How many soldiers did Barak take?`, a:`10,000`, w:[`900`, `600`, `100,000`], e:`10,000 soldiers against Sisera's huge army.`},
+  {q:`What does ${H("הָמַם")} mean (what Hashem did to Sisera's army)?`, a:`Confused`, w:[`Burned`, `Blessed`, `Counted`], e:`Hashem confused them. They heard thousands of horses and soldiers and ran.`},
+  {q:`What was special about this victory?`, a:`Hashem did miracles, so Bnei Yisrael barely had to fight`, w:[`Barak killed Sisera himself`, `It took 20 years`, `Sisera surrendered`], e:`Confusion, the stars, the river. All of Sisera's army died. It happened because they did teshuvah.`},
+  {q:`Sisera asked Yael for water. What did she give him?`, a:`Milk, to make him sleepy`, w:[`Wine, to make him dizzy`, `Water, because she was kind`, `Nothing`], e:`Warm milk makes you sleepy. Then she used a tent peg.`},
+  {q:`How did Devorah's prophecy come true?`, a:`Sisera was killed by a woman, Yael`, w:[`Barak killed Sisera`, `Devorah fought Sisera`, `Sisera escaped`], e:`Devorah said the honor would go to a woman. Yael killed Sisera.`},
+  {q:`Who said to whom: "${H("אִם תֵּלְכִי עִמִּי וְהָלָכְתִּי")}"?`, a:`Barak to Devorah`, w:[`Devorah to Barak`, `Yael to Sisera`, `Sisera to Yael`], e:`Barak: if you come with me, I'll go.`},
+  {q:`Who said to whom: "${H("כִּי בְיַד אִשָּׁה יִמְכֹּר ה׳ אֶת סִיסְרָא")}"?`, a:`Devorah to Barak`, w:[`Barak to Devorah`, `Yael to Barak`, `Yavin to Sisera`], e:`Devorah told Barak the honor would go to a woman.`},
+  {q:`Who said to whom: "${H("סוּרָה אֲדֹנִי סוּרָה אֵלַי אַל תִּירָא")}"?`, a:`Yael to Sisera`, w:[`Sisera to Yael`, `Devorah to Barak`, `Yael to Barak`], e:`Yael: come in, my master, don't be afraid.`},
+  {q:`Who said to whom: "${H("הַשְׁקִינִי נָא מְעַט מַיִם כִּי צָמֵאתִי")}"?`, a:`Sisera to Yael`, w:[`Yael to Sisera`, `Barak to Devorah`, `Eglon to Ehud`], e:`Sisera: give me a little water, I'm thirsty.`},
+  {q:`Who said to whom: "${H("לֵךְ וְאַרְאֶךָּ אֶת הָאִישׁ אֲשֶׁר אַתָּה מְבַקֵּשׁ")}"?`, a:`Yael to Barak`, w:[`Devorah to Barak`, `Yael to Sisera`, `Ehud to Eglon`], e:`Yael: come, I'll show you the man you are looking for.`},
+  {q:`What does ${H("מִנְחָה")} mean?`, a:`A gift`, w:[`A sword`, `An army`, `A test`], e:`${H("מִנְחָה")} is a gift, like the one Ehud brought Eglon.`},
+];
+
+const $ = id => document.getElementById(id);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let order = [], i = 0, score = 0, missed = [];
+
+function show(view) {
+  $("study").hidden = view !== "study"; $("quiz").hidden = view !== "quiz";
+  $("tab-study").setAttribute("aria-selected", view === "study");
+  $("tab-quiz").setAttribute("aria-selected", view === "quiz");
+  window.scrollTo({top: 0});
+}
+function start(list) {
+  order = list; i = 0; score = 0; missed = [];
+  $("qcard").hidden = false; $("done").hidden = true; show("quiz"); ask();
+}
+function ask() {
+  const it = QS[order[i]];
+  $("qnum").textContent = `Question ${i + 1} of ${order.length}`;
+  $("qscore").textContent = `${score} right`;
+  $("qbar").style.width = `${(i / order.length) * 100}%`;
+  $("qtext").innerHTML = it.q;
+  $("why").hidden = true; $("next").hidden = true;
+  const box = $("opts"); box.innerHTML = "";
+  shuffle([it.a, ...it.w]).forEach(t => {
+    const b = document.createElement("button"); b.type = "button"; b.innerHTML = t; if (t === it.a) b.dataset.ok = "1";
+    b.onclick = () => pick(b, t === it.a); box.appendChild(b);
+  });
+}
+function pick(btn, ok) {
+  const it = QS[order[i]];
+  [...$("opts").children].forEach(b => { b.disabled = true; if (b.dataset.ok) b.classList.add("right"); });
+  if (ok) score++; else { btn.classList.add("wrong"); missed.push(order[i]); }
+  const w = $("why"); w.hidden = false; w.className = "why " + (ok ? "good" : "bad");
+  w.innerHTML = (ok ? "Yes! " : "Not quite. ") + it.e;
+  $("qscore").textContent = `${score} right`;
+  $("next").hidden = false; $("next").textContent = i + 1 < order.length ? "Next" : "See my score"; $("next").focus();
+}
+$("next").onclick = () => { i++; if (i < order.length) ask(); else finish(); };
+function finish() {
+  $("qbar").style.width = "100%";
+  $("qcard").hidden = true; $("done").hidden = false;
+  const pct = Math.round(score / order.length * 100);
+  $("final").textContent = `${score} / ${order.length}`;
+  const s = pct >= 95 ? 3 : pct >= 80 ? 2 : pct >= 60 ? 1 : 0;
+  $("stars").textContent = "★".repeat(s) + "☆".repeat(3 - s);
+  $("msg").textContent = missed.length === 0 ? "Perfect! You're ready for the quiz, like Devorah leading the way." :
+    `Nice work! Tap "Redo the ones I missed" to practice the ${missed.length} you got wrong until they stick.`;
+  $("redo").hidden = missed.length === 0;
+}
+$("redo").onclick = () => start(shuffle(missed));
+$("again").onclick = () => start(shuffle(QS.map((_, k) => k)));
+$("back").onclick = () => show("study");
+$("go-quiz").onclick = $("tab-quiz").onclick = () => { if (!order.length || !$("done").hidden) start(shuffle(QS.map((_, k) => k))); else show("quiz"); };
+$("tab-study").onclick = () => show("study");
+</script>
+</body>
+</html>
