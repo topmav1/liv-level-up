@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Story Summit</title>
+<meta name="description" content="A game-style 5th grade reading lesson: climax, resolution, theme evidence, figurative language and sentences that show a difference.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#F3F7FA,#0B1722);--paper:light-dark(#FFFFFF,#132534);--ink:light-dark(#12293B,#EAF3F9);--muted:light-dark(#4C6476,#A6BDCC);
+  --line:light-dark(#D3E0E8,#2B475A);--night:#12304A;--sun:#FFB52E;
+  --acc:#A8570A;--acc-t:light-dark(#A8570A,#FFB865);
+  --good:light-dark(#17794F,#4CCB9B);--good-s:#17794F;--bad:light-dark(#BE2B3C,#FF7F8D);--bad-s:#BE2B3C;--chip:light-dark(#E4EEF4,#1F3A4D);
+  --h1:light-dark(#FFE3B8,#5A3C12);--h2:light-dark(#CFE6FF,#1D4468);--h3:light-dark(#D3F2E2,#1A4A38);--h4:light-dark(#F6D9E6,#562A40);
+  --f-d:"Fredoka","Trebuchet MS",system-ui,sans-serif;--f-b:"Nunito","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-b);overflow-x:clip}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.12;text-wrap:balance}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--night);color:#fff;padding:20px max(16px,env(safe-area-inset-right)) 0 max(16px,env(safe-area-inset-left));position:relative;overflow:hidden}
+.hero .in{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;align-items:end}
+.hero h1{font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.02}
+.hero h1 span{color:var(--sun)}
+.hero p{color:#CFE0EC;max-width:50ch}
+.hero .txt{padding-bottom:22px;display:grid;gap:12px}
+.purse{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.flagc{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--night);border-radius:999px;padding:4px 14px 4px 10px;font-weight:700;font-family:var(--f-d);font-size:1.1rem}
+.flagc svg{width:20px;height:20px}
+.rank{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 12px;font-weight:700}
+.art svg{width:100%;height:auto;display:block}
+.tabs{max-width:1100px;margin:0 auto;padding:12px 0 16px;display:flex;align-items:center;gap:6px;overflow-x:auto;position:relative}
+.tabs .leg{flex:1;min-width:10px;height:4px;border-radius:2px;background:rgba(255,255,255,.25)}
+.tabs .leg.on{background:var(--sun)}
+.tabs button{flex:none;border:0;border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.14);color:#fff;font-weight:800;font-size:.92rem;display:flex;gap:6px;align-items:center;min-height:44px}
+.tabs button .n{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;font-family:var(--f-d)}
+.tabs button.done .n{background:var(--sun);color:#3A2600}
+.tabs button[aria-selected=true]{background:#fff;color:var(--night)}
+@media(max-width:720px){.hero .in{grid-template-columns:1fr}.art{display:none}.hero .txt{padding-bottom:0}}
+
+main{max-width:1100px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right)) 60px max(16px,env(safe-area-inset-left));display:grid;gap:18px;scroll-margin-top:8px}
+.lead{display:grid;gap:6px}
+.lead h2{font-size:clamp(1.6rem,4vw,2.1rem)}
+.lead p{color:var(--muted);max-width:70ch}
+.box{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:8px 16px;font-weight:800;min-height:44px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.chip{background:var(--chip);border-radius:8px;padding:2px 10px;font-weight:700;display:inline-block}
+.msg{font-weight:700;min-height:1.6em}
+.msg.good{color:var(--good)}.msg.bad{color:var(--bad)}
+.pop{position:fixed;z-index:9;pointer-events:none;font-family:var(--f-d);font-weight:700;color:#3A2600;background:var(--sun);border-radius:999px;padding:2px 10px;animation:up 1s ease-out forwards}
+@keyframes up{to{transform:translateY(-50px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* learn */
+.lesson{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px;align-items:start}
+#chaps{display:grid;gap:6px}
+#chaps button{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 10px;text-align:left;font-weight:800;display:flex;gap:8px;align-items:center;min-height:44px;line-height:1.2}
+#chaps .n{width:26px;height:26px;flex:none;border-radius:50%;background:var(--chip);color:var(--ink);display:grid;place-items:center;font-family:var(--f-d)}
+#chaps .done .n{background:var(--good-s);color:#fff}
+#chaps button[aria-current=true]{border-color:var(--acc);background:var(--acc);color:#fff}
+#lstage{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:18px;display:grid;gap:16px;scroll-margin-top:12px}
+#lstage>h2{font-size:clamp(1.4rem,4vw,1.9rem)}
+.say{display:grid;gap:10px;max-width:68ch}
+.key,.trap,.you{border-radius:12px;padding:12px 14px;max-width:72ch}
+.key{background:var(--h1)}.trap{background:var(--h4)}.you{background:var(--h3)}
+.vis{background:var(--bg);border-radius:14px;padding:14px;display:grid;gap:12px}
+.sent{font-family:var(--f-d);font-weight:500;font-size:clamp(1.08rem,3vw,1.3rem);line-height:1.6}
+.hl{border-radius:7px;padding:1px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.a{background:var(--h1)}.b{background:var(--h2)}.c{background:var(--h3)}.d{background:var(--h4)}
+.cm{color:var(--acc-t);font-weight:700;font-size:1.3em}
+.lab{font-size:.92rem;font-weight:800;color:var(--muted)}
+.ck{display:grid;gap:10px;border-top:2px dashed var(--line);padding-top:14px}
+.ck h3{font-size:1.15rem;line-height:1.35}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;text-align:left;font-weight:700;min-height:52px;opacity:1;color:var(--ink)}
+.opts button.right{background:var(--good-s);border-color:var(--good-s);color:#fff}
+.opts button.wrongc{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.opts button.showright{border-color:var(--good);color:var(--good)}
+@media(max-width:760px){.lesson{grid-template-columns:1fr}#chaps{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+
+/* mountain + story */
+.mtn{width:100%;height:auto;display:block;border-radius:12px}
+.mtn .pt{cursor:pointer}
+.mtn #hiker{transition:transform .7s ease-in-out}
+.scene{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px;align-items:center}
+.scene svg{width:100%;height:auto;border-radius:12px;display:block}
+@media(max-width:960px){.scene{grid-template-columns:1fr}.scene svg{max-width:460px;margin:0 auto}}
+.steps{display:flex;gap:6px;flex-wrap:wrap}
+.steps button{border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 14px;font-weight:800;min-height:44px}
+.steps button[aria-pressed=true]{background:var(--night);border-color:var(--night);color:#fff}
+.meter{display:grid;gap:8px}
+.meter button{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,38%);gap:12px;align-items:center;text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 12px;min-height:48px;font-weight:700}
+.meter .bar{height:18px;border-radius:9px;background:var(--chip);overflow:hidden}
+.meter .bar i{display:block;height:100%;width:0;background:#3C86B8;transition:width .5s}
+.meter .top .bar i{background:#E2622B}
+.lock{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:center}
+.lock svg{width:100%;height:auto}
+.lock .sh{transition:transform .4s;transform-origin:78px 52px}
+.lock.open .sh{transform:rotate(28deg)}
+@media(max-width:480px){.lock{grid-template-columns:80px minmax(0,1fr)}}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.cards>div{border-radius:12px;padding:12px;display:grid;gap:4px;align-content:start}
+.cards h3{font-size:1.15rem}
+@media(max-width:560px){.cards,.opts.two{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%}
+th,td{padding:8px 10px;text-align:left;border-bottom:2px solid var(--line);vertical-align:top}
+th{font-family:var(--f-d);font-weight:600}
+
+/* runner */
+.prog{height:10px;border-radius:5px;background:var(--chip);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
+.ask{font-family:var(--f-d);font-size:1.2rem;font-weight:600;line-height:1.35}
+.story{background:var(--bg);border-radius:14px;padding:16px;display:grid;gap:10px}
+.story h3{font-size:1.2rem}
+.story p{max-width:68ch}
+.stars{font-size:1.8rem;letter-spacing:4px;color:light-dark(#C97F00,#FFB52E)}
+.center{text-align:center;justify-items:center}
+.slots,.deck{display:grid;gap:8px}
+.slots button,.deck button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 12px;text-align:left;min-height:52px;font-weight:700}
+.slots button{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center}
+.slots b{font-family:var(--f-d);font-weight:600}
+.slots .empty{color:var(--muted);font-weight:600}
+.slots .ok{border-color:var(--good)}.slots .no{border-color:var(--bad)}
+.deck button[aria-pressed=true]{border-color:var(--acc-t);background:var(--h1)}
+@media(max-width:560px){.slots button{grid-template-columns:1fr;gap:2px}}
+.mrow{display:grid;grid-template-columns:140px auto;gap:10px;align-items:center;justify-content:start}
+.mrow .row{gap:6px;flex-wrap:nowrap}
+.mrow button{width:46px;height:46px;border:2px solid var(--line);background:var(--bg);border-radius:12px;font-weight:800}
+.mrow button[aria-pressed=true]{background:var(--night);border-color:var(--sun);color:#fff}
+.mrow button.ok{background:var(--good-s);border-color:var(--good-s);color:#fff}
+.mrow button.no{background:var(--bad-s);border-color:var(--bad-s);color:#fff}
+@media(max-width:400px){.mrow{grid-template-columns:1fr;gap:2px}}
+
+/* write */
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.plan>div{border-radius:12px;padding:12px;display:grid;gap:8px;align-content:start}
+@media(max-width:560px){.plan{grid-template-columns:1fr}}
+input[type=text],textarea{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--paper);min-height:46px}
+textarea{min-height:90px;font-size:1.1rem;resize:vertical;background:var(--bg)}
+.tips{margin:0;padding:0;list-style:none;display:grid;gap:4px;font-weight:700}
+.tips .ok{color:var(--good)}.tips .no{color:var(--bad)}
+.mine{display:grid;gap:8px;margin:0;padding-left:22px}
+</style>
+</head>
+<body>
+<nav style="background:#1d2b4f;padding:8px 14px"><a id="trail-home" href="../index.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 2px;color:#fff;font:700 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Liv Level Up</a></nav>
+
+<header class="hero">
+  <div class="in">
+    <div class="txt">
+      <h1>Story <span>Summit</span></h1>
+      <p>Every good story is a mountain. Learn to find the top, the way down, and the big idea hiding inside. Plant a flag for everything you get right.</p>
+      <div class="purse"><span class="flagc" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2v20" stroke="#12304A" stroke-width="3" stroke-linecap="round"/><path d="M6 3h14l-4 5 4 5H6z" fill="#E2622B"/></svg><span id="flags">0</span> flags</span><span class="rank" id="rank"></span></div>
+    </div>
+    <div class="art"><svg viewBox="0 0 420 200" aria-hidden="true">
+      <circle cx="318" cy="62" r="34" fill="#FFB52E"/>
+      <path d="M0 200L90 96l50 50 40-34 88 88z" fill="#2B5877"/>
+      <path d="M110 200L232 34l130 166z" fill="#4C86A8"/><path d="M232 34l-36 49 18 10 16-13 20 15 15-15z" fill="#fff"/>
+      <path d="M232 34V8" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M233 8h26l-7 8 7 8h-26z" fill="#E2622B"/>
+      <path d="M300 200l60-70 60 70z" fill="#2B5877"/>
+      <path d="M128 196c30-14 46-20 40-36s38-18 32-36 22-22 24-36" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>
+    </svg></div>
+  </div>
+  <div class="tabs" id="tabs" role="tablist" aria-label="Lesson parts"></div>
+</header>
+
+<main id="main"></main>
+
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const KEY = "liv-summit-v1";
+let S = {g: 0, ch: {}, st: {}, w: {}};
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const RANKS = [[0, "Base Camp"], [20, "Trail Finder"], [50, "Ridge Walker"], [90, "Cliff Climber"], [130, "Summit Star"]];
+function drawFlags() { $("#flags").textContent = S.g; $("#rank").textContent = RANKS.filter(r => S.g >= r[0]).pop()[1]; }
+function addFlags(n, el) {
+  S.g += n; save(); drawFlags();
+  if (!el) return;
+  const r = el.getBoundingClientRect(), p = document.createElement("span");
+  p.className = "pop"; p.textContent = "+" + n; p.style.left = (r.left + r.width / 2 - 16) + "px"; p.style.top = (r.top - 6) + "px";
+  document.body.appendChild(p); setTimeout(() => p.remove(), 1000);
+}
+
+/* ---------- read aloud (uses the device's own voice, hidden if there isn't one) ---------- */
+const canSpeak = "speechSynthesis" in window;
+const hush = () => { if (canSpeak) speechSynthesis.cancel(); };
+const readBtn = () => canSpeak ? `<button class="btn" type="button" data-read>Read it to me</button>` : "";
+function wireRead(root, getText) {
+  const b = $("[data-read]", root); if (!b) return;
+  b.onclick = () => {
+    if (speechSynthesis.speaking) { hush(); b.textContent = "Read it to me"; return; }
+    const u = new SpeechSynthesisUtterance(getText()); u.rate = .92; u.lang = "en-US";
+    u.onend = u.onerror = () => { b.textContent = "Read it to me"; };
+    b.textContent = "Stop reading"; speechSynthesis.speak(u);
+  };
+}
+
+/* ======================= THE TEACHING STORY ======================= */
+const PARTS = ["Beginning", "Rising action", "Climax", "Falling action", "Resolution"];
+const girl = (x, y, dress, hair, extra = "") => `<g transform="translate(${x} ${y})"><path d="M-11 0q-3-24 11-26 14 2 11 26z" fill="${hair}"/><path d="M-14 44L-7 10h14l7 34z" fill="${dress}"/><circle cy="-6" r="11" fill="#F2C39B"/><path d="M-11-7q2-13 11-13t11 13q-10-7-22 0z" fill="${hair}"/><circle cx="-4" cy="-4" r="1.5" fill="#222"/><circle cx="4" cy="-4" r="1.5" fill="#222"/>${extra}</g>`;
+const talkie = (x, y, r = 0, c = "#E2622B") => `<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-3-10V-22" stroke="#333" stroke-width="3" stroke-linecap="round"/><rect x="-6" y="-11" width="12" height="22" rx="3" fill="${c}"/><path d="M-3 1h6M-3 5h6" stroke="#fff" stroke-width="1.5"/></g>`;
+const smile = `<path d="M-4 1q4 4 8 0" fill="none" stroke="#222" stroke-width="1.5" stroke-linecap="round"/>`;
+const sad = `<path d="M-4 3q4-4 8 0" fill="none" stroke="#222" stroke-width="1.5" stroke-linecap="round"/>`;
+const shout = `<ellipse cy="2" rx="3" ry="3.5" fill="#7A1F2B"/>`;
+const lake = (sky, water, inside) => `<svg viewBox="0 0 320 190" role="img" aria-label="Story picture"><rect width="320" height="190" fill="${sky}"/><path d="M0 104l60-34 50 26 60-40 70 44 80-30v60H0z" fill="#00000022"/><rect y="104" width="320" height="86" fill="${water}"/><path d="M20 128h40M120 118h30M250 126h44" stroke="#ffffff66" stroke-width="3" stroke-linecap="round"/><path d="M60 150h200l24 40H36z" fill="#9A6B3F"/><path d="M52 163h216M44 176h232" stroke="#6F4B2A" stroke-width="2"/>${inside}</svg>`;
+const STORY = [
+  {t: "I was ten the summer my big sister Dina got ready to leave for a whole year in Israel. We had a pair of orange walkie-talkies. Every night I whispered, \"Goodnight, Dina, over,\" and she whispered back.",
+   why: "We meet the people and find out the big problem: Dina is leaving, and her sister doesn't want her to go.",
+   s: lake("#BFE3F5", "#5BA7C9", girl(130, 116, "#2F7FB5", "#5A3420", smile) + girl(190, 112, "#D9578A", "#3B2416", smile) + talkie(150, 130, 12) + talkie(171, 128, -12))},
+  {t: "Suitcases filled the hallway. Dina was always busy. I started a countdown on my wall: twelve days, six days, two. Each night I held my walkie-talkie a little tighter.",
+   why: "The problem grows. Each event makes us more worried. We are climbing.",
+   s: `<svg viewBox="0 0 320 190" role="img" aria-label="Story picture"><rect width="320" height="190" fill="#F6DDB5"/><rect y="150" width="320" height="40" fill="#B98552"/><rect x="28" y="26" width="92" height="70" rx="4" fill="#fff"/><text x="74" y="76" font-family="Fredoka,sans-serif" font-size="44" font-weight="700" text-anchor="middle" fill="#BE2B3C">2</text><rect x="222" y="92" width="70" height="62" rx="8" fill="#2F7FB5"/><path d="M244 92V80h26v12" fill="none" stroke="#1B4E72" stroke-width="5"/><rect x="204" y="118" width="54" height="40" rx="6" fill="#5E8F4E"/><path d="M222 118v-9h18v9" fill="none" stroke="#3C6131" stroke-width="4"/>${girl(158, 116, "#D9578A", "#3B2416", sad)}${talkie(158, 136)}</svg>`},
+  {t: "The night before her flight, I ran down the dock to show Dina the stars. I tripped. My walkie-talkie flew out of my hand, hit the water, and went silent. \"Don't go!\" I screamed. I had never said it out loud before.",
+   why: "This is the top! It's the most intense moment. Everything she was holding in bursts out, and after this nothing is the same.",
+   s: lake("#1B2F55", "#15406B", `<circle cx="262" cy="34" r="17" fill="#FFF3CF"/><g fill="#fff"><circle cx="40" cy="26" r="2"/><circle cx="96" cy="44" r="2"/><circle cx="160" cy="20" r="2"/><circle cx="210" cy="50" r="2"/></g>` + girl(120, 116, "#2F7FB5", "#5A3420") + girl(188, 112, "#D9578A", "#3B2416", shout + `<path d="M10 14L30-2" stroke="#F2C39B" stroke-width="5" stroke-linecap="round"/>`) + talkie(262, 116, 60) + `<path d="M242 132q8-20 4-28M284 132q-6-18 2-26" fill="none" stroke="#BFE3F5" stroke-width="4" stroke-linecap="round"/>`)},
+  {t: "Dina didn't tell me to be brave. She sat down next to me on the wet boards, and we cried until we got the hiccups. Then we laughed at the hiccups.",
+   why: "The biggest moment is over, and things calm down. We are walking down the other side.",
+   s: lake("#24406B", "#1D4F7C", `<circle cx="262" cy="34" r="17" fill="#FFF3CF"/>` + girl(146, 120, "#2F7FB5", "#5A3420", smile) + girl(174, 122, "#D9578A", "#3B2416", smile) + `<path d="M152 138q12 6 24 0" stroke="#F2C39B" stroke-width="5" fill="none" stroke-linecap="round"/>`)},
+  {t: "In the morning she gave me a box with fifty-two envelopes, one for every week. \"Open one each Friday,\" she said. \"The last one says: I'm at the airport. Come get me!\" I waved until the car was tiny. For the first time, I could picture her coming home.",
+   why: "The big problem gets its answer. Dina still leaves, but now her sister has something to look forward to.",
+   s: `<svg viewBox="0 0 320 190" role="img" aria-label="Story picture"><rect width="320" height="190" fill="#FFE9C2"/><circle cx="60" cy="44" r="22" fill="#FFB52E"/><rect y="150" width="320" height="40" fill="#8DBB74"/>${girl(98, 116, "#2F7FB5", "#5A3420", smile)}${girl(230, 116, "#D9578A", "#3B2416", smile)}<g transform="translate(128 112)"><rect y="14" width="74" height="40" rx="4" fill="#A8570A"/><g fill="#fff" stroke="#C9A26B" stroke-width="1.5"><rect x="6" y="0" width="28" height="20" rx="2"/><rect x="22" y="-5" width="28" height="20" rx="2"/><rect x="40" y="1" width="28" height="20" rx="2"/></g><path d="M22-5l14 11 14-11" fill="none" stroke="#C9A26B" stroke-width="1.5"/><rect y="14" width="74" height="40" rx="4" fill="#C2773A"/><path d="M37 26c-5-7-14-1 0 12 14-13 5-19 0-12z" fill="#fff"/></g></svg>`}
+];
+const PTS = [[52, 252], [180, 168], [306, 62], [430, 150], [548, 214]];
+const mountain = () => `<svg class="mtn" viewBox="0 0 600 290" role="group" aria-label="Story mountain with five stops">
+  <rect width="600" height="290" fill="#CDE6F3"/><circle cx="520" cy="54" r="26" fill="#FFB52E"/>
+  <path d="M0 290V262L52 252 180 168 306 62 430 150 548 214 600 224V290z" fill="#4C86A8"/><path d="M306 62l-52 44 24 8 22-12 24 14 32-19z" fill="#fff"/>
+  <path d="M52 252L180 168 306 62 430 150 548 214" fill="none" stroke="#12304A" stroke-width="4" stroke-dasharray="3 10" stroke-linecap="round"/>
+  ${PTS.map(([x, y], i) => `<g class="pt" data-i="${i}"><circle cx="${x}" cy="${y}" r="21" fill="${i === 2 ? "#E2622B" : "#12304A"}" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y + 8}" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="700" font-size="22" fill="#fff">${i + 1}</text></g>`).join("")}
+  <g id="hiker"><circle cy="-46" r="8" fill="#F2C39B"/><path d="M-9-48q9-13 18 0z" fill="#BE2B3C"/><path d="M-8-22q0-16 8-16t8 16z" fill="#FFB52E"/><path d="M12-40V-20" stroke="#6F4B2A" stroke-width="3" stroke-linecap="round"/></g></svg>`;
+
+const hl = (c, t) => `<span class="hl ${c}">${t}</span>`;
+const DIFFS = [
+  ["Sports", "Father", "won a shelf full of trophies", "Laurence", "was lousy at sports"],
+  ["Mornings", "Dina", "jumps out of bed at six", "her sister", "sleeps until ten"],
+  ["Lunch", "Eli", "loves spicy food", "Shira", "eats only plain noodles"]
+];
+
+/* ======================= LEARN ======================= */
+const CHAPTERS = [
+  {
+    title: "The story mountain",
+    body: () => `<div class="say"><p>You already know how to find a <b>conflict</b>, the main problem in a story. You got that one right on your test. Now let's see where the conflict <i>goes</i>.</p>
+      <p>Most stories are shaped like a mountain. Walk up this one and read a memoir called <b>"Over and Out."</b> Tap a number to take a step.</p></div>
+      <div class="vis">${mountain()}<div class="steps">${PARTS.map((p, i) => `<button type="button" data-i="${i}">${i + 1}. ${p}</button>`).join("")}</div>
+      <div class="scene"><div id="pic"></div><div class="say"><h3 id="sname"></h3><p id="stext"></p><p id="swhy" class="key"></p><div class="row"><button class="btn pri" type="button" id="snext">Next step</button>${readBtn()}</div></div></div></div>`,
+    wire: root => {
+      let at = 0;
+      const show = i => {
+        at = i; hush(); const b = $("[data-read]", root); if (b) b.textContent = "Read it to me";
+        $("#pic").innerHTML = STORY[i].s; $("#sname").textContent = PARTS[i]; $("#stext").textContent = STORY[i].t; $("#swhy").textContent = STORY[i].why;
+        $("#hiker").style.transform = `translate(${PTS[i][0]}px,${PTS[i][1]}px)`;
+        $$(".steps button", root).forEach((x, k) => x.setAttribute("aria-pressed", k === i));
+        $("#snext").textContent = i < 4 ? "Next step" : "Read it again";
+      };
+      $$(".steps button, .pt", root).forEach(b => b.onclick = () => show(+b.dataset.i));
+      $("#snext").onclick = () => show((at + 1) % 5);
+      wireRead(root, () => STORY[at].t); show(0);
+    },
+    q: "In \"Over and Out,\" what is the main conflict that starts the climb?",
+    opts: ["Dina is leaving for a year, and her sister doesn't want her to go.", "A walkie-talkie falls into the lake and stops working.", "There are too many suitcases in the hallway."],
+    why: "Every step of the mountain is about Dina leaving. The walkie-talkie matters because it stands for Dina."
+  },
+  {
+    title: "Climax: the very top",
+    body: () => `<div class="say"><p>The <b>climax</b> is the moment with the <b>most tension</b>. Your heart beats fastest there, and it's the turning point: after it, things start to settle.</p>
+      <p>Tap each event to measure its tension.</p></div>
+      <div class="vis"><div class="meter">${[["Dina tells us she is leaving", 35], ["The countdown reaches two days", 60], ["The walkie-talkie sinks and I scream \"Don't go!\"", 100], ["We sit on the dock and laugh", 40], ["Dina gives me the envelopes", 15]].map(([t, n]) => `<button type="button" data-n="${n}"><span>${t}</span><span class="bar"><i></i></span></button>`).join("")}</div><p class="msg" id="mmsg" aria-live="polite"></p></div>
+      <p class="trap"><b>Watch out for this trap.</b> Something can be a <i>big change</i> and still not be the climax. Moving to a new house, starting a new school, or hearing big news usually happens near the <b>beginning</b>. It starts the climb. It isn't the top.</p>
+      <div class="key"><b>Three questions to find the top</b><br>1. Did the problem already build up before this?<br>2. Is this when feelings are the strongest?<br>3. Do things calm down after it?<br>Three yeses means you're standing on the summit.</div>
+      <div class="you"><b>Now try it on "All-Ball."</b> Mary moves to Florida near the start, so that's part of the climb. The top is when All-Ball <b>pops</b>. You already know why: on question 6 you chose that All-Ball stood for her father. So when it pops, it feels like losing him too.</div>`,
+    wire: root => $$(".meter button", root).forEach(b => b.onclick = () => {
+      $("i", b).style.width = b.dataset.n + "%"; b.dataset.on = 1;
+      if (b.dataset.n === "100") b.classList.add("top");
+      if ($$(".meter button", root).every(x => x.dataset.on)) { $("#mmsg").className = "msg good"; $("#mmsg").textContent = "See the shape? Up, up, top, then down. The longest bar is the climax."; }
+    }),
+    q: "A girl moves to a new town. She has no friends for weeks. At the talent show her music stops, and she has to sing alone in front of everyone. The crowd cheers, and a girl from class saves her a seat. What is the climax?",
+    opts: ["Her music stops, and she has to sing alone.", "She moves to a new town.", "A girl from class saves her a seat."],
+    why: "The problem built up for weeks, and this is the tensest moment. Moving started the climb, and the saved seat is the way down."
+  },
+  {
+    title: "Resolution: the right key",
+    body: () => `<div class="say"><p>The <b>resolution</b> is how the <b>main conflict</b> gets its answer. Think of the conflict as a lock. The resolution is the one key that fits <i>that</i> lock.</p>
+      <p>Try the keys on "Over and Out."</p></div>
+      <div class="vis"><div class="lock" id="lock"><svg viewBox="0 0 110 120" aria-hidden="true"><path class="sh" d="M32 56V36a23 23 0 0 1 46 0v20" fill="none" stroke="#7C93A3" stroke-width="11" stroke-linecap="round"/><rect x="14" y="52" width="82" height="62" rx="12" fill="#FFB52E"/><circle cx="55" cy="77" r="9" fill="#12304A"/><path d="M55 80v18" stroke="#12304A" stroke-width="8" stroke-linecap="round"/></svg>
+        <p><b>The lock:</b> Dina is leaving for a year, and her sister can't stand the thought.</p></div>
+        <div class="opts" id="keys"><button type="button" data-f="That's a nice moment, but it doesn't answer the big problem. Dina is still leaving, and there's still nothing to hold on to.">They laugh at their hiccups on the dock.</button><button type="button" data-f="This sounds sweet, but it never happened. Always check: is it really in the story?">Dina buys a new walkie-talkie to replace the lost one.</button><button type="button" data-ok="1" data-f="Click! It answers the exact problem. Her sister has something to look forward to until Dina comes home.">Dina gives her 52 envelopes that count down to coming home.</button></div>
+        <p class="msg" id="kmsg" aria-live="polite"></p></div>
+      <div class="key"><b>The two-step key test</b><br>1. Say the main conflict in one sentence.<br>2. Ask, "Which ending answers <u>that</u>?" Then check that it really happened in the story.</div>
+      <p class="trap"><b>Watch out for this trap.</b> On a test, wrong endings can all finish with the same words, like "so she feels better." Don't stop at the end of the sentence. Check the part <i>before</i> it: did that really happen?</p>
+      <div class="you"><b>Book check:</b> Open "All-Ball" to the last page. Mary's conflict is that her father is leaving for a year and she's upset. Find the exact lines that answer that, and read them to a grown-up.</div>`,
+    wire: root => $$("#keys button", root).forEach(b => b.onclick = () => {
+      const ok = !!b.dataset.ok; $("#kmsg").className = "msg " + (ok ? "good" : "bad"); $("#kmsg").textContent = b.dataset.f;
+      b.classList.add(ok ? "right" : "wrongc"); if (ok) $("#lock").classList.add("open");
+    }),
+    q: "Conflict: Sam and his best friend stop talking after a fight. Which one is the resolution?",
+    opts: ["Sam says sorry, and they walk home together again.", "Sam gets a new bike for his birthday.", "Sam yells at his friend in the hallway."],
+    why: "The lock is a broken friendship, so the key has to fix the friendship."
+  },
+  {
+    title: "Theme: find the matching quote",
+    body: () => `<div class="say"><p>A <b>theme</b> is the big idea the author believes. To prove it, you need a quote that is about <b>the same idea</b>, not just a quote from the same story.</p>
+      <p>You're good at this when you can underline in a passage. You got both of those right on your test. Here's how to do it with choices too: <b>match the colors.</b></p></div>
+      <div class="vis"><p class="lab">Theme from your test</p><p class="sent">It's important to ${hl("a", "accept")} the ${hl("b", "differences")} in ${hl("c", "others and in ourselves")}.</p>
+      <p class="lab">The quote that matches</p><p class="sent">"${hl("c", "Each of us")} is ${hl("b", "good at some things and lousy at others")}. ${hl("a", "The trick is to find something you're good at.")}"</p>
+      <p class="lab">A quote that doesn't</p><p class="sent">"I said you have to be tough, not stupid. No reason to get a beat-up old mug like mine."</p>
+      <p>That second quote shows Father cares about keeping his son safe. It's a great line! But where are the differences? Where is accepting them? No colors match.</p></div>
+      <div class="key"><b>The bridge test</b><br>Say it out loud: "This quote shows <u>the theme</u> because it says <u>these words</u>." If you have to add a lot that isn't in the quote, try a different quote.</div>`,
+    q: "Theme: \"Being brave means doing something even when you are scared.\" Which quote supports it?",
+    opts: ["\"My knees shook the whole way, but I kept climbing.\"", "\"The mountain was covered with snow and tall pine trees.\"", "\"I was so scared that I went back to the car.\""],
+    why: "\"My knees shook\" is scared, and \"I kept climbing\" is doing it anyway. Both parts of the theme are there."
+  },
+  {
+    title: "Hyperbole and its three cousins",
+    body: () => `<div class="say"><p>You know personification, simile and metaphor. <b>Hyperbole</b> (hy-PER-buh-lee) is the last cousin. It's a <b>giant exaggeration</b>. The writer stretches the truth so far that it couldn't be real.</p></div>
+      <div class="cards">
+        <div class="a"><h3>Hyperbole</h3><p><b>Ask: is it stretched way too far?</b></p><p>"The teeth were the size of daggers, and the eyes were the size of baseballs."</p></div>
+        <div class="b"><h3>Simile</h3><p><b>Ask: does it compare with like, as, or as if?</b></p><p>"His eyes flicked back and forth, as if my face were a book."</p></div>
+        <div class="c"><h3>Metaphor</h3><p><b>Ask: does it say one thing <i>is</i> another?</b></p><p>Calling bugs and spiders "such monsters."</p></div>
+        <div class="d"><h3>Personification</h3><p><b>Ask: is a thing acting or feeling like a person?</b></p><p>"The ball felt friendly, spunky, and vibrant."</p></div>
+      </div>
+      <p class="trap"><b>Why is the dagger one tricky?</b> It sounds like a comparison. But picture a real rat with teeth as big as daggers. Impossible! When a size, a number or an amount is blown up like a balloon, think hyperbole.</p>
+      <p class="key"><b>Matching trick:</b> cross out each letter after you use it. If you're about to write the same letter twice, one of them is wrong. Look at the letter nobody used. That's your clue!</p>`,
+    q: "Which sentence is a hyperbole?",
+    opts: ["I'm so hungry I could eat a whole house.", "The hungry stove gobbled up the wood.", "My stomach growled like a bear."],
+    why: "Nobody can eat a house, so it's a giant exaggeration. The stove acts like a person (personification), and \"like a bear\" is a simile."
+  },
+  {
+    title: "Write a real difference",
+    body: () => `<div class="say"><p>Sometimes a test says: <i>"Start with although, even though, or while. Write a sentence about the <b>difference between</b> two people."</i></p>
+      <p>A difference needs <b>two people</b> and <b>one topic</b>. Say how each person is on that same topic. Tap a topic to see it work.</p></div>
+      <div class="vis"><div class="steps" id="dtop">${DIFFS.map((d, i) => `<button type="button" data-i="${i}">${d[0]}</button>`).join("")}</div>
+        <table><thead><tr><th id="d1"></th><th id="d2"></th></tr></thead><tbody><tr><td id="d3"></td><td id="d4"></td></tr></tbody></table><p class="sent" id="dsent"></p></div>
+      <div class="cards"><div class="d"><h3>Not a difference yet</h3><p>"Even though Laurence couldn't play sports, his dad still loved him."</p><p>This is a true and kind sentence. But it tells how Dad <i>feels</i>. It doesn't say how the two of them are <b>not alike</b>.</p></div>
+        <div class="c"><h3>Now it's a difference</h3><p>"Even though <b>Father</b> was a great athlete, <b>Laurence</b> couldn't play sports."</p><p>Two people, one topic (sports), two opposite facts.</p></div></div>
+      <div class="key"><b>The recipe</b><br>Although / Even though / While + person 1's fact <span class="cm">,</span> + person 2's opposite fact.</div>
+      <div class="say"><p><b>Grab the easy points.</b> Half points hide in small places:</p>
+        <p>${hl("a", "Names")} always start with a capital: <b>M</b>ary, <b>L</b>aurence, <b>K</b>orea.<br>${hl("b", "though")} has no t at the end. (<i>Thought</i> is what your brain did.)<br>${hl("c", "because")} doesn't get a comma after it.<br>Tricky spellings: <b>because, couldn't, soldier, asthma, children</b>.</p></div>`,
+    wire: root => {
+      const show = i => { const [, a, x, b, y] = DIFFS[i], cap = s => s[0].toUpperCase() + s.slice(1);
+        $$("#dtop button", root).forEach((e, k) => e.setAttribute("aria-pressed", k === i));
+        $("#d1").innerHTML = hl("a", cap(a)); $("#d2").innerHTML = hl("b", cap(b)); $("#d3").textContent = x; $("#d4").textContent = y;
+        $("#dsent").innerHTML = `While ${hl("a", a + " " + x)}<span class="cm">,</span> ${hl("b", b + " " + y)}.`; };
+      $$("#dtop button", root).forEach(b => b.onclick = () => show(+b.dataset.i)); show(0);
+    },
+    q: "Which sentence tells a difference between Noa and Ben?",
+    opts: ["While Noa loves the cold, Ben can't wait for summer.", "Although Noa and Ben argued, they are still friends.", "Even though it was snowing, Noa and Ben played outside."],
+    why: "One topic (weather), and each person feels the opposite way about it. The other two sentences are fine, but they don't show how Noa and Ben are not alike."
+  }
+];
+let chap = 0;
+function learn() {
+  $("#main").innerHTML = `<section class="lead"><h2>Learn the climb</h2><p>Six short chapters. Read, tap around, then answer the check question to plant 3 flags.</p></section>
+    <div class="lesson"><nav id="chaps" aria-label="Chapters"></nav><article id="lstage"></article></div>`;
+  showChap(chap);
+}
+function showChap(i) {
+  chap = i; hush();
+  $("#chaps").innerHTML = CHAPTERS.map((c, k) => `<button type="button" data-k="${k}" class="${S.ch[k] ? "done" : ""}" aria-current="${k === i}"><span class="n">${S.ch[k] ? "✓" : k + 1}</span><span>${esc(c.title)}</span></button>`).join("");
+  $$("#chaps button").forEach(b => b.onclick = () => { showChap(+b.dataset.k); $("#lstage").scrollIntoView({behavior: "smooth"}); });
+  const c = CHAPTERS[i], st = $("#lstage");
+  st.innerHTML = `<h2>${esc(c.title)}</h2>${c.body()}
+    <div class="ck"><h3>Check: ${esc(c.q)}</h3><div class="opts" id="ckopts">${shuffle(c.opts.map((o, k) => k)).map(k => `<button type="button" data-k="${k}">${esc(c.opts[k])}</button>`).join("")}</div>
+    <p class="msg" id="ckmsg" aria-live="polite"></p><div class="row" id="chnext"></div></div>`;
+  if (c.wire) c.wire(st);
+  $$("#ckopts button").forEach(b => b.onclick = () => {
+    if ($("#ckopts .right")) return;
+    const msg = $("#ckmsg");
+    if (b.dataset.k !== "0") { b.classList.add("wrongc"); msg.className = "msg bad"; msg.textContent = "Not quite. Look back at the yellow box, then try another one."; return; }
+    b.classList.add("right"); msg.className = "msg good"; msg.textContent = "Yes! " + c.why;
+    if (!S.ch[i]) { S.ch[i] = true; save(); addFlags(3, b); drawTabs(); }
+    const cur = $(`#chaps button[data-k="${i}"]`); cur.classList.add("done"); $(".n", cur).textContent = "✓";
+    const last = i === CHAPTERS.length - 1;
+    $("#chnext").innerHTML = `<button class="btn pri" type="button">${last ? "Start Mission 1: " + MISSIONS[0].short : "Next chapter"}</button>`;
+    $("#chnext button").onclick = () => { if (last) go("m1"); else { showChap(i + 1); $("#lstage").scrollIntoView({behavior: "smooth"}); } };
+  });
+}
+
+/* ======================= ITEM BANKS (the first option is always the right one; shuffled on screen) ======================= */
+const BUILD = [
+  {t: "build", name: "The Lemonade Stand", ev: ["Eli and his sister Shira open a lemonade stand to buy Mom a gift.", "A bigger stand opens across the street, and the two of them start blaming each other.", "\"I quit!\" Eli shouts. He throws up his arms, and the last full pitcher crashes to the ground.", "Quietly, they pick up the pieces together and count the coins in the jar.", "They have just enough for Mom's flowers, and they agree to be partners again."],
+   why: "The shouting and the crash are the tensest moment. Being partners again answers the fight."},
+  {t: "build", name: "The Rope Bridge", ev: ["Ari's group arrives at the mountain. He is afraid of heights and hasn't told anyone.", "The trail gets steeper, and his hands shake more with every step.", "In the middle of the rope bridge, Ari freezes. He can't move forward or back.", "His friend talks him across, one small step at a time.", "At the top, Ari tells everyone he was scared, and he isn't ashamed anymore."],
+   why: "Freezing on the bridge is the top. The conflict was a secret fear, so telling everyone is the key that fits."}
+];
+const MINI = {
+  stage: ["Stage Fright", ["Talia got the lead in the school play. At every practice she forgot her lines, and her stomach hurt all week.", "On opening night she stepped into the bright light, and her mind went blank. The whole room was silent. Then she took a breath, and the first line came out, loud and clear.", "The rest of the show flew by. \"I was scared,\" she told her teacher, \"but I did it anyway.\""]],
+  dog: ["Finding Waffles", ["Ben's family moved to a new house on Sunday. On Monday his dog, Waffles, slipped out through the broken gate.", "Ben hung twenty posters. He asked every neighbor. By Thursday it was pouring, and there was still no Waffles. Then he heard a tiny bark from the old shed on the hill. The door was stuck. The barking stopped. Ben pushed with all his strength, and the door flew open.", "Waffles jumped into his arms. That night Dad fixed the gate, and Waffles slept on Ben's feet."]],
+  violin: ["Two Violins", ["Maya and Rina ate lunch together every day. Then they both tried out for the same violin solo, and they stopped talking.", "On tryout day, Rina's string snapped right before her turn. Everyone stared. Maya looked down at her own violin. If she said nothing, the solo was hers. Her heart pounded. She held it out. \"Use mine,\" she said.", "Rina got the solo. The next day there were two chairs at their old lunch table, and both of them were full."]]
+};
+const mini = (k, q, o, why) => ({t: "mc", story: MINI[k], q, o, why});
+const TOP = [
+  mini("stage", "What is the climax?", ["Talia's mind goes blank in front of the silent room.", "Talia gets the lead in the school play.", "Talia talks to her teacher after the show."], "All week the fear built up, and this is the scariest second. Getting the lead started the climb."),
+  mini("stage", "What is the resolution?", ["Talia does the show and learns she can be scared and still do it.", "Talia's teacher gives her a big bunch of flowers.", "Talia forgets her lines at every practice."], "The conflict is her fear, and this answers it. There are no flowers anywhere in the story!"),
+  mini("dog", "What is the main conflict?", ["Ben's dog is missing, and he can't find him.", "Ben doesn't like his new house.", "It rains hard on Thursday."], "Everything Ben does is about finding Waffles."),
+  mini("dog", "What is the climax?", ["The barking stops while Ben pushes on the stuck door.", "The family moves to a new house.", "Ben hangs up twenty posters."], "We don't know if Waffles is okay. That's the most tension. Moving is a big change, but it comes at the start."),
+  mini("dog", "What is the resolution?", ["Waffles is home, and the gate is fixed.", "Ben becomes friends with every neighbor.", "Ben asks his neighbors for help."], "The lock was a lost dog. The key is a dog who is home safe."),
+  mini("violin", "What is the main conflict?", ["Two friends stop talking because they both want the solo.", "Rina's violin string snaps.", "Maya doesn't have time to practice."], "The snapped string is one event. The friendship trouble runs through the whole story."),
+  mini("violin", "What is the climax?", ["Maya has to decide whether to lend Rina her violin.", "Maya and Rina both sign up for the tryout.", "Rina gets the solo."], "Her heart is pounding, and her choice changes everything. That's the summit."),
+  mini("violin", "Careful with this one! What is the resolution?", ["Maya and Rina are friends again and eat lunch together.", "Rina wins the solo.", "Maya buys Rina a new string."], "Rina does win the solo, but that isn't the lock. The conflict was the friendship, and the two full chairs answer it.")
+];
+const theme = (th, o, why) => ({t: "mc", q: `Theme: "${th}" Which quote supports it?`, o: o.map(x => `"${x}"`), why});
+const QUOTES = [
+  theme("Real friends tell you the truth.", ["It hurt to hear, but Leah was the only one who said my story was boring, so I fixed it.", "Leah and I have been friends since we were three.", "Leah laughed so hard that milk came out of her nose."], "\"The only one who said\" is telling the truth, and Leah is the friend. Both parts match."),
+  theme("Hard work matters more than talent.", ["Danny was born fast. I wasn't. I ran every morning until I could keep up.", "Danny won so many races that he lost count.", "The race started at nine o'clock on the big field."], "\"Born fast\" is talent. \"I ran every morning\" is hard work."),
+  theme("Accept the things that make you different.", ["My laugh sounds like a goose. I used to hide it. Now I let it honk.", "My cousin tells the funniest jokes in our family.", "I wished I could laugh like everyone else."], "The goose laugh is what's different, and \"now I let it honk\" is accepting it. The last quote is about wishing it away."),
+  theme("Families stick together in hard times.", ["When the store closed, we all squeezed around one small table and made a plan.", "The store sold bread, milk and the best pickles in town.", "My brother always took the biggest piece of cake."], "\"The store closed\" is the hard time. \"We all squeezed around one table\" is sticking together."),
+  theme("Small acts of kindness can change someone's day.", ["All he did was save me a seat, and suddenly the new school wasn't so scary.", "The new school had three floors and a huge gym.", "He ran past me without saying a word."], "Saving a seat is small and kind, and \"suddenly\" shows the change."),
+  theme("It's okay to ask for help.", ["I finally raised my hand, and I wondered why I had waited so long.", "I stared at the page and told no one I was lost.", "The teacher wrote ten problems on the board."], "Raising a hand is asking for help, and she wishes she had done it sooner. The second quote is the opposite of the theme.")
+];
+const FIG = ["hyperbole", "simile", "metaphor", "personification"];
+const fig = (s, a, why) => ({t: "mc", two: 1, q: `"${s}" What kind of figurative language is it?`, o: [FIG[a]].concat(FIG.filter((_, i) => i !== a)), why});
+const FIGS = [
+  fig("I've told you a million times to close the door!", 0, "Nobody counted to a million. The number is blown up."),
+  fig("My backpack weighs a thousand pounds.", 0, "You couldn't lift it if that were true! The amount is stretched way too far."),
+  fig("The spider in the garage was the size of a truck.", 0, "It sounds like a comparison, but the size is impossible. That's the same trick as the rat's teeth."),
+  fig("Dad's snores shook the whole city.", 0, "Loud, yes. The whole city? That's a giant exaggeration."),
+  fig("The wind whispered secrets to the trees.", 3, "Whispering secrets is something people do."),
+  fig("The old car coughed and refused to wake up.", 3, "A car can't refuse. It's acting like a person."),
+  fig("The last cookie begged me to eat it.", 3, "Cookies can't beg, but people can."),
+  fig("The lake was as smooth as glass.", 1, "\"As smooth as\" is the clue word pattern for a simile."),
+  fig("He looked at me as if I were a puzzle.", 1, "\"As if\" makes it a simile, just like \"as if my face were a book.\""),
+  fig("My little brother is a tornado in the kitchen.", 2, "It says he IS a tornado, with no like or as."),
+  fig("Grandma's words were a warm blanket.", 2, "It says the words WERE a blanket. That's a metaphor.")
+];
+const MATCH1 = {t: "match", ex: ["\"The clock stared at me and tapped its foot.\"", "\"I waited in that line for a hundred years.\"", "\"The snow was a white quilt over the town.\"", "\"She ran like a deer.\""], a: {personification: 0, simile: 3, hyperbole: 1, metaphor: 2}, why: "A clock can't stare, nobody waits a hundred years, the snow was a quilt, and \"like a deer\" compares."};
+const MATCH2 = {t: "match", ex: ["\"His voice was as rough as sandpaper.\"", "\"Her suitcase was the size of an elephant.\"", "\"The sun tiptoed into my room.\"", "\"The hallway was a river of kids.\""], a: {personification: 2, simile: 0, hyperbole: 1, metaphor: 3}, why: "\"As rough as\" is a simile, an elephant-size suitcase is stretched too far, the sun can't tiptoe, and the hallway was a river."};
+const WS = ["The Window Seat", ["The summer I was nine, my big brother Sam packed for a school far away. For years we had shared one window seat. It was where he read me our dragon book every night, and nobody else could do the dragon's voice.", "\"You'll be fine,\" he said. I was not fine. I counted the days: ten, five, two. I hid his left sneaker. He found it. I hid it again.", "The night before he left, I opened the dragon book, and the last page ripped right down the middle. I stared at the two halves. \"Now we'll never finish it!\" I burst out. \"Don't go!\"", "Sam didn't laugh. He got the tape and fixed the page, slowly, one side at a time. \"Every Sunday at seven, I'll call,\" he said, \"and you'll read to me. You'll have to do the voice yourself.\"", "On Sunday the phone rang, and I roared so loudly that the moon fell out of the sky. Far away, I learned, is not the same as gone."]];
+const ws = (q, o, why) => ({t: "mc", story: WS, q, o, why});
+const FINAL = [
+  ws("Which choice best expresses the main conflict?", ["Sam is leaving, and the narrator doesn't want him to go.", "The narrator's favorite book gets ripped.", "Sam can't find his left sneaker."], "The sneaker and the book are both signs of the real problem: Sam is leaving."),
+  ws("What is the climax?", ["The page rips, and the narrator bursts out, \"Don't go!\"", "Sam packs for a school far away.", "The phone rings on Sunday."], "The feelings have been building for days, and here they burst out. Packing starts the climb, and the phone call is the way down."),
+  ws("What is the resolution?", ["Sam plans a call every Sunday, so the narrator feels less alone.", "Sam tapes the ripped page, so the narrator feels less alone.", "Sam decides to stay home, so the narrator feels less alone."], "The endings all sound the same, so check the first part. Tape fixes the page, not the goodbye. And Sam never decides to stay."),
+  ws("Why is the dragon book so important to the narrator?", ["It stands for the special time with Sam.", "It costs a lot of money.", "It is the only book in the house."], "It's just like All-Ball. The object stands for a person."),
+  ws("Which quote supports this theme: \"People who love each other can stay close even when they are apart\"?", ["\"Far away, I learned, is not the same as gone.\"", "\"I counted the days: ten, five, two.\"", "\"Nobody else could do the dragon's voice.\""], "\"Far away\" is being apart, and \"not the same as gone\" is staying close."),
+  ws("\"I roared so loudly that the moon fell out of the sky.\" What is it?", ["hyperbole", "simile", "personification"], "The moon can't fall from a roar. It's a giant exaggeration."),
+  MATCH2,
+  {t: "mc", q: "Which sentence tells a difference between Sam and the narrator?", o: ["Although Sam was ready to leave, the narrator wanted everything to stay the same.", "Even though Sam left home, he still loved the narrator.", "While Sam was packing, he couldn't find his sneaker."], why: "Two people, one topic (Sam leaving), and opposite feelings about it."},
+  {t: "mc", q: "Which sentence is written correctly?", o: ["When Mary was eight years old, her dad went to Korea.", "When mary was eight years old, her dad went to Korea.", "When Mary was eight years old her dad went to korea."], why: "Mary and Korea are names, so they get capitals, and the comma comes after \"old.\""},
+  {t: "mc", q: "Which sentence is written correctly?", o: ["Even though Father loved sports, Laurence couldn't play them.", "Even thought Father loved sports, Laurence couldn't play them.", "Even though Father loved sports Laurence couldent play them."], why: "\"Though\" has no t at the end, there's a comma after \"sports,\" and it's spelled \"couldn't.\""},
+  {t: "mc", q: "A story starts with a family moving to a new city. Why is that probably NOT the climax?", o: ["The problem hasn't had time to build up yet.", "Moving is never important in a story.", "The climax is always the last sentence."], why: "It may be a big change, but at the start we're still at the bottom of the mountain."}
+];
+
+/* ======================= RUNNER ======================= */
+const storyBox = ([name, ps]) => `<div class="story"><h3>${esc(name)}</h3>${ps.map(p => `<p>${esc(p)}</p>`).join("")}<div>${readBtn()}</div></div>`;
+function runSet(id, title, intro, items, redo) {
+  $("#main").innerHTML = `<section class="lead"><h2>${title}</h2><p>${intro}</p></section><div class="box" id="rbox"></div>`;
+  let i = 0, right = 0; const box = $("#rbox"), missed = [];
+  function show() {
+    hush();
+    const it = items[i];
+    box.innerHTML = `<div class="row" style="justify-content:space-between"><span class="chip">${i + 1} of ${items.length}</span><span class="chip">✓ ${right}</span></div>
+      <div class="prog"><i style="width:${i / items.length * 100}%"></i></div><div id="body" style="display:grid;gap:14px"></div>
+      <p class="msg" aria-live="polite"></p><div class="row" id="rnext"></div>`;
+    const finish = (ok, el) => {
+      const msg = $(".msg", box);
+      if (ok) { right++; msg.className = "msg good"; msg.textContent = "Flag planted! " + it.why; addFlags(2, el); }
+      else { missed.push(it); msg.className = "msg bad"; msg.textContent = "Not this time. " + it.why; }
+      $("#rnext").innerHTML = `<button class="btn pri" type="button">${i < items.length - 1 ? "Next" : "See my stars"}</button>`;
+      const nb = $("#rnext button");
+      nb.onclick = () => { i++; if (i < items.length) { show(); box.scrollIntoView({block: "nearest"}); } else done(); };
+      nb.focus({preventScroll: true}); nb.scrollIntoView({block: "nearest", behavior: "smooth"});
+    };
+    ({mc: drawMC, build: drawBuild, match: drawMatch})[it.t](it, $("#body"), finish);
+    if (it.story) wireRead(box, () => it.story[1].join(" "));
+  }
+  function done() {
+    hush();
+    const pct = right / items.length, st = pct >= .9 ? 3 : pct >= .7 ? 2 : 1, first = !redo && !S.st[id];
+    if (!redo) { S.st[id] = Math.max(S.st[id] || 0, st); save(); if (first) addFlags(5); drawTabs(); }
+    box.innerHTML = `<div class="box center" style="border:0"><h2>${id === "m6" && st === 3 && !redo ? "You reached the summit!" : redo ? "Nice fixing!" : "Mission complete!"}</h2>
+      ${redo ? "" : `<p class="stars" aria-label="${st} of 3 stars">${"★".repeat(st)}${"☆".repeat(3 - st)}</p>`}<p><b>${right} of ${items.length}</b> right${first ? ", plus 5 bonus flags" : ""}</p>
+      <div class="row" style="justify-content:center">${missed.length ? `<button class="btn" type="button" id="redo">Redo the ${missed.length} I missed</button>` : ""}<button class="btn" type="button" id="again">Play again</button>${nextBtn(id)}</div></div>`;
+    if (missed.length) $("#redo").onclick = () => runSet(id, title, "Just the ones you missed. You've got this.", missed.slice(), true);
+    $("#again").onclick = () => go(id);
+    box.scrollIntoView({block: "nearest"});
+  }
+  show();
+}
+function drawMC(it, el, finish) {
+  el.innerHTML = `${it.story ? storyBox(it.story) : ""}<p class="ask">${esc(it.q)}</p><div class="opts ${it.two ? "two" : ""}" id="mco">${shuffle(it.o.map((o, k) => k)).map(k => `<button type="button" data-k="${k}">${esc(it.o[k])}</button>`).join("")}</div>`;
+  const bs = $$("#mco button");
+  bs.forEach(b => b.onclick = () => {
+    const ok = b.dataset.k === "0";
+    bs.forEach(x => { x.disabled = true; if (x.dataset.k === "0") x.classList.add(ok ? "right" : "showright"); });
+    if (!ok) b.classList.add("wrongc");
+    finish(ok, b);
+  });
+}
+function drawBuild(it, el, finish) {
+  const order = shuffle([0, 1, 2, 3, 4]), slot = [null, null, null, null, null]; let pick = null, over = false;
+  const draw = () => {
+    el.innerHTML = `<p class="ask">Build the mountain for "${esc(it.name)}." Tap an event, then tap where it belongs.</p>
+      <div class="deck">${order.filter(k => !slot.includes(k)).map(k => `<button type="button" data-k="${k}" aria-pressed="${pick === k}">${esc(it.ev[k])}</button>`).join("")}</div>
+      <div class="slots">${PARTS.map((p, n) => `<button type="button" data-n="${n}" ${over ? "disabled" : ""} class="${over ? (slot[n] === n ? "ok" : "no") : ""}"><b>${n + 1}. ${p}</b><span class="${slot[n] === null ? "empty" : ""}">${slot[n] === null ? "Tap to put it here" : esc(it.ev[slot[n]])}${over && slot[n] !== n ? `<br><span style="color:var(--good)">Should be: ${esc(it.ev[n])}</span>` : ""}</span></button>`).join("")}</div>
+      ${!over && !slot.includes(null) ? `<div><button class="btn pri" type="button" id="bchk">Check my mountain</button></div>` : ""}`;
+    $$(".deck button", el).forEach(b => b.onclick = () => { pick = +b.dataset.k; draw(); });
+    $$(".slots button", el).forEach(b => b.onclick = () => {
+      const n = +b.dataset.n;
+      if (pick !== null) { slot[n] = pick; pick = null; } else if (slot[n] !== null) { pick = slot[n]; slot[n] = null; }
+      draw();
+    });
+    if ($("#bchk")) $("#bchk").onclick = () => { over = true; const ok = slot.every((v, n) => v === n); draw(); finish(ok, $(".slots", el)); };
+  };
+  draw();
+}
+function drawMatch(it, el, finish) {
+  const terms = Object.keys(it.a), got = {}, L = "abcd"; let over = false;
+  const draw = () => {
+    el.innerHTML = `<p class="ask">Match the figurative language to its example. Each letter is used once.</p>
+      <div class="story">${it.ex.map((x, k) => `<p style="${!over && Object.values(got).includes(k) ? "opacity:.6;text-decoration:line-through" : ""}"><b>${L[k]}.</b> ${esc(x)}</p>`).join("")}</div>
+      ${terms.map(t => `<div class="mrow"><b>${t}</b><div class="row">${it.ex.map((x, k) => `<button type="button" data-t="${t}" data-k="${k}" ${over ? "disabled" : ""} aria-pressed="${got[t] === k}" class="${over && it.a[t] === k ? "ok" : over && got[t] === k ? "no" : ""}" aria-label="${t}: ${L[k]}">${L[k]}</button>`).join("")}</div></div>`).join("")}
+      ${!over && Object.keys(got).length === 4 ? `<div><button class="btn pri" type="button" id="mchk">Check</button></div>` : ""}`;
+    $$(".mrow button", el).forEach(b => b.onclick = () => {
+      const k = +b.dataset.k; terms.forEach(t => { if (got[t] === k) delete got[t]; }); got[b.dataset.t] = k; draw();
+    });
+    if ($("#mchk")) $("#mchk").onclick = () => { over = true; draw(); finish(terms.every(t => got[t] === it.a[t]), $(".mrow", el)); };
+  };
+  draw();
+}
+
+/* ======================= WRITE IT ======================= */
+const SPELL = [[/\b(even|al) ?thought\b/i, "though (no t at the end)"], [/\bbecua?se\b|\bbecuz\b|\bbc\b/i, "because"], [/\bcould?e?n['’]?t\b/i, "couldn't", /\bcouldn['’]t\b/gi],
+  [/\ba[sz]+h?m+[an]+h?\b/i, "asthma"], [/\bsoilder\b|\bsolider\b/i, "soldier"], [/\bchilderen\b/i, "children"], [/\bdidnt\b/i, "didn't"], [/\bwasnt\b/i, "wasn't"]];
+const spellFix = t => SPELL.filter(([re, , good]) => re.test(good ? t.replace(good, "") : t)).map(s => s[1]);
+const NAMES = ["mary", "laurence", "lawrence", "korea", "florida", "thomas", "eddy"];
+const has = (t, w) => t.toLowerCase().includes(w.toLowerCase());
+const starter = t => /^(Although|Even though|While)\s/.test(t);
+const START = "Starts with Although, Even though, or While";
+const TASKS = [
+  {id: "w1", title: "Two people you know", ask: "Write a sentence about a difference between two people you know. Plan it first.", plan: ["Person 1", "Person 2"],
+   ex: "While Grandpa drinks tea all day, Grandma can't live without coffee.",
+   check: (t, p) => [[starter(t), START], [/,/.test(t), "Has a comma between the two facts"], [!!p[0] && !!p[2] && t.includes(p[0]) && t.includes(p[2]), "Names both people from your plan"]],
+   ask2: "Read it again. Does it tell how the two people are NOT alike?"},
+  {id: "w2", title: "Laurence and Father, take two", ask: "Starting with \"although,\" \"even though,\" or \"while,\" write a sentence about the difference between Laurence and Father. Use your own words.", plan: ["Father", "Laurence"], fixed: 1,
+   clue: "Clues from the story: Father's sports trophies stood on the mantel. Laurence said, \"I'm lousy at sports.\"",
+   ex: "Although Noa is a star swimmer, Ben is afraid of the water. (Now do the same thing for Laurence and Father.)",
+   check: t => [[starter(t), START], [/,/.test(t), "Has a comma between the two facts"], [!/lawrence/i.test(t), "Spells Laurence with a u, like the author does"], [/\bLaurence\b/.test(t) && /\b(father|dad|Thomas)\b/i.test(t), "Names both Laurence and Father"], [!/\blove[ds]? (him|his son|laurence|his dad|his father)\b/i.test(t), "Compares the two of them (love is a feeling, not a difference)"]],
+   ask2: "Read it again. Does it tell how Laurence and Father are NOT alike?"},
+  {id: "w3", title: "The one you didn't pick", ask: "Why is Mary so upset that her ball popped if her father didn't leave yet? Begin with \"although,\" \"even though,\" or \"while.\"",
+   clue: "You already know this! On question 6 you said what All-Ball stood for. Put that idea in your sentence.",
+   ex: "Although the book could be taped, the narrator cried because it stood for reading with Sam. (That's from another story. Now write yours about Mary.)",
+   check: t => [[starter(t), START], [/,/.test(t), "Has a comma where the first part ends"], [/\bball\b/i.test(t) && /\b(father|dad|daddy)\b/i.test(t), "Tells about the ball and her father"], [/\b(because|stood for|represent|remind|symbol|felt like|meant)/i.test(t), "Explains why, with a word like because or stood for"]],
+   ask2: "Read it again. Would someone who never read the story understand why she is so upset?"},
+  {id: "w4", title: "Grow a kernel sentence", ask: "Kernel: The girl ran. Answer when, where and why. Then write one full sentence that begins with When and uses all your details.", plan3: ["When", "Where", "Why"],
+   ex: "When the bell rang, Talia ran to the gym because the show was about to start.",
+   check: t => [[/^When\s/.test(t), "Starts with When"], [/^When [^,]+,/.test(t), "Has a comma after the when part"], [/\bran\b/.test(t), "Uses ran"], [/\bbecause\b(?!\s*,)/i.test(t), "Uses because, with no comma right after it"], [t.split(/\s+/).length >= 10, "Has at least 10 words"]],
+   ask2: "Read it again. Can you find the when, the where and the why?"}
+];
+function writeIt() {
+  $("#main").innerHTML = `<section class="lead"><h2>Mission 5: Write It</h2><p>Four sentences. The checker looks for capitals, commas and spelling. Only you can check the meaning, so read each one out loud.</p></section><div id="wlist" style="display:grid;gap:18px">${TASKS.map(t => `<div class="box" id="${t.id}"></div>`).join("")}</div>`;
+  TASKS.forEach(drawTask); if (TASKS.every(t => S.w[t.id])) showMine();
+}
+function drawTask(t, n) {
+  const el = $("#" + t.id), sv = S.w[t.id], p = sv && sv.p || [];
+  const inp = (k, label, ph) => `<label class="lab" for="${t.id}-p${k}">${label}</label><input type="text" id="${t.id}-p${k}" data-p="${k}" value="${esc(p[k] || "")}" placeholder="${ph}" autocomplete="off">`;
+  const plan = t.plan ? `<div class="plan"><div class="a">${t.fixed ? `<b>${t.plan[0]}</b>` : inp(0, "Person 1's name", "")}${inp(1, "What is true about them?", "")}</div><div class="b">${t.fixed ? `<b>${t.plan[1]}</b>` : inp(2, "Person 2's name", "")}${inp(3, "What is the opposite for them?", "Same topic!")}</div></div>`
+    : t.plan3 ? `<div class="plan" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">${t.plan3.map((w, k) => `<div class="${"abc"[k]}">${inp(k, w + "?", "")}</div>`).join("")}</div>` : "";
+  el.innerHTML = `<div class="row" style="justify-content:space-between"><h3>${n + 1}. ${esc(t.title)}</h3><span class="chip" data-ok ${sv ? "" : "hidden"}>✓ done</span></div><p>${esc(t.ask)}</p>${t.clue ? `<p class="key">${esc(t.clue)}</p>` : ""}${plan}
+    <label class="lab" for="${t.id}-ta">Your sentence</label><textarea id="${t.id}-ta">${sv ? esc(sv.text) : ""}</textarea>
+    <div class="row"><button class="btn pri" type="button" data-chk>Check my sentence</button><button class="btn" type="button" data-ex>Show an example</button></div>
+    <p data-exo hidden></p><ul class="tips" aria-live="polite"></ul><p class="msg" aria-live="polite"></p><div class="row" data-self></div>`;
+  $("[data-ex]", el).onclick = () => { const x = $("[data-exo]", el); x.hidden = false; x.innerHTML = `Example: <i>${esc(t.ex)}</i>`; };
+  $("[data-chk]", el).onclick = e => {
+    const text = $("textarea", el).value.trim().replace(/\s+/g, " "), msg = $(".msg", el), self = $("[data-self]", el);
+    self.innerHTML = "";
+    if (!text) { $(".tips", el).innerHTML = ""; msg.className = "msg bad"; msg.textContent = "Write your sentence in the box first."; return; }
+    const pv = []; $$("[data-p]", el).forEach(x => { pv[+x.dataset.p] = x.value.trim(); });
+    const low = NAMES.filter(w => new RegExp("\\b" + w + "\\b").test(text)), sp = spellFix(text);
+    const res = [[/^[A-Z]/.test(text) && !low.length && !/(^|\s)i(\s|['’,.]|$)/.test(text), low.length ? "Names need a capital: " + low.map(w => w[0].toUpperCase() + w.slice(1)).join(", ") : "Capitals in the right places"],
+      [/[.!?]["”']?$/.test(text), "Ends with a period, ! or ?"], [!sp.length, sp.length ? "Fix the spelling: " + sp.join("; ") : "No tricky-word spelling mistakes"]].concat(t.check(text, pv));
+    $(".tips", el).innerHTML = res.map(([ok, s]) => `<li class="${ok ? "ok" : "no"}">${ok ? "✓" : "✗"} ${esc(s)}</li>`).join("");
+    if (!res.every(r => r[0])) { msg.className = "msg bad"; msg.textContent = "Almost! Fix the ✗ parts and check again."; return; }
+    msg.className = "msg"; msg.textContent = t.ask2;
+    self.innerHTML = `<button class="btn pri" type="button">Yes, it does</button><button class="btn" type="button">Hmm, let me fix it</button>`;
+    const [yes, no] = $$("button", self);
+    yes.onclick = () => {
+      const first = !S.w[t.id]; S.w[t.id] = {text, p: pv}; save(); if (first) addFlags(5, yes); drawTabs();
+      self.innerHTML = ""; $("[data-ok]", el).hidden = false; msg.className = "msg good"; msg.textContent = "Flag planted! That's a strong sentence.";
+      if (TASKS.every(x => S.w[x.id])) showMine();
+    };
+    no.onclick = () => { self.innerHTML = ""; msg.textContent = "Good call. Writers fix things all the time."; $("textarea", el).focus(); };
+  };
+}
+function showMine() {
+  if ($("#mine")) $("#mine").remove();
+  const d = document.createElement("div"); d.className = "box"; d.id = "mine";
+  d.innerHTML = `<h3>My four summit sentences</h3><ol class="mine">${TASKS.map(t => `<li>${esc(S.w[t.id].text)}</li>`).join("")}</ol><p>Read these to a grown-up, then climb on.</p><div class="row">${nextBtn("m5")}</div>`;
+  $("#wlist").appendChild(d);
+}
+
+/* ======================= NAV ======================= */
+const MISSIONS = [
+  {id: "m1", short: "Build It", run: n => runSet("m1", n, "The events fell off the mountain. Put them back in order from the bottom, over the top, and down.", BUILD)},
+  {id: "m2", short: "Find the Top", run: n => runSet("m2", n, "Read three tiny stories. Find the conflict, the climax and the resolution. Watch for endings that never happened!", TOP)},
+  {id: "m3", short: "Quote Match", run: n => runSet("m3", n, "Find the quote that proves the theme. Every part of the theme should match something in the quote.", shuffle(QUOTES))},
+  {id: "m4", short: "Decoder", run: n => runSet("m4", n, "Hyperbole, simile, metaphor or personification? Decode each one.", shuffle(FIGS).concat([MATCH1]))},
+  {id: "m5", short: "Write It", run: writeIt},
+  {id: "m6", short: "Summit Test", run: n => runSet("m6", n, "A brand-new story and a mix of everything, set up like Mrs. Savdie's test. Aim for three stars.", FINAL)}
+];
+const mName = k => `Mission ${k + 1}: ${MISSIONS[k].short}`;
+const isDone = id => id === "learn" ? CHAPTERS.every((c, k) => S.ch[k]) : id === "m5" ? TASKS.every(t => S.w[t.id]) : !!S.st[id];
+function nextBtn(id) {
+  const k = MISSIONS.findIndex(m => m.id === id) + 1;
+  return k < MISSIONS.length ? `<button class="btn pri" type="button" onclick="go('${MISSIONS[k].id}')">Next: ${MISSIONS[k].short}</button>` : `<a class="btn pri" style="text-decoration:none" href="../index.html">Back to Liv Level Up</a>`;
+}
+let view = "learn";
+function drawTabs() {
+  const parts = [{id: "learn", short: "Learn"}].concat(MISSIONS), tb = $("#tabs");
+  tb.innerHTML = parts.map((p, i) => (i ? `<span class="leg ${isDone(p.id) ? "on" : ""}"></span>` : "") +
+    `<button role="tab" type="button" data-v="${p.id}" class="${isDone(p.id) ? "done" : ""}" aria-selected="${view === p.id}"><span class="n">${isDone(p.id) ? "✓" : i || "★"}</span>${p.short}</button>`).join("");
+  $$("button", tb).forEach(b => b.onclick = () => go(b.dataset.v));
+  const cur = $("[aria-selected=true]", tb); tb.scrollLeft = cur.offsetLeft - (tb.clientWidth - cur.offsetWidth) / 2;
+}
+function go(v) {
+  hush(); view = v; drawTabs();
+  const k = MISSIONS.findIndex(m => m.id === v);
+  if (k < 0) learn(); else MISSIONS[k].run(mName(k));
+  if (window.scrollY > $("#main").offsetTop) $("#main").scrollIntoView();
+}
+drawFlags(); go("learn");
+</script>
+</body>
+</html>
