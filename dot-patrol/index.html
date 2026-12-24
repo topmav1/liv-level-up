@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dot Patrol: Decimal Concepts</title>
+<meta name="description" content="A comic-style 5th grade lesson on decimals: the decimal point, place value to thousandths, reading, comparing, ordering and rounding.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#EAF5FC,#0E1826);--paper:light-dark(#FFFFFF,#17263A);--ink:light-dark(#16202E,#EDF4FB);--muted:light-dark(#4C5D70,#A5B8CC);
+  --line:light-dark(#BFD5E6,#31475F);--soft:light-dark(#DDEDF8,#213650);--edge:light-dark(#16202E,#5B7896);
+  --act:light-dark(#0B63B0,#2F86D6);--gold:#FFD23F;--good:light-dark(#157A4C,#4ED39A);--bad:light-dark(#C22A3A,#FF8390);
+  /* place colors, used the same way everywhere */
+  --whole:light-dark(#0B63B0,#7CC0FF);--dot:light-dark(#D81F3A,#FF6B7F);--t1:light-dark(#B84A00,#FFA45C);--t2:light-dark(#147A45,#5FDB9B);--t3:light-dark(#7A32C2,#CB9BFF);
+  --f-d:"Fredoka","Trebuchet MS",system-ui,sans-serif;--f-b:"Nunito","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 var(--f-b);overflow-x:clip}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.12;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--dot);outline-offset:2px}
+
+.hero{background:#1583D8;color:#fff;border-bottom:4px solid #16202E;position:relative;overflow:hidden}
+.hero .in{max-width:1000px;margin:0 auto;padding:18px 16px 0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:end;position:relative}
+.hero h1{font-size:clamp(2.1rem,6vw,3.4rem);text-shadow:3px 3px 0 #16202E}
+.hero p{max-width:46ch;margin-top:6px;font-weight:700}
+.hero .txt{padding-bottom:16px}
+.purse{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.purse span{background:var(--gold);color:#16202E;border:2px solid #16202E;border-radius:999px;padding:2px 14px;font:700 1.05rem var(--f-d)}
+.purse .rank{background:#fff}
+.hero svg{width:100%;max-height:190px;display:block}
+.tabs{background:#16202E}
+.tabs div{position:relative;max-width:1000px;margin:0 auto;padding:8px 12px;display:flex;gap:6px;overflow-x:auto}
+.tabs button{flex:none;min-height:44px;border:0;border-radius:10px;background:#2B3B4F;color:#fff;font-weight:800;padding:6px 13px;font-size:.95rem}
+.tabs button.done::after{content:" ✓";color:var(--gold)}
+.tabs button[aria-pressed=true]{background:var(--gold);color:#16202E}
+.tabs button[aria-pressed=true].done::after{color:#16202E}
+@media(max-width:640px){.hero .in{grid-template-columns:minmax(0,1fr) 120px}.hero p{font-size:.95rem;line-height:1.4}}
+
+main{max-width:1000px;margin:0 auto;padding:18px 16px 60px;display:grid;gap:16px;scroll-margin-top:8px}
+.chaps{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.chaps button{border:2px solid var(--line);background:var(--paper);border-radius:12px;padding:8px;min-height:60px;font-weight:800;font-size:.88rem;line-height:1.2;text-align:left}
+.chaps button[aria-current=true]{border-color:var(--act);box-shadow:inset 0 0 0 2px var(--act)}
+.chaps small{display:block;color:var(--muted);font-weight:700}
+.chaps .done small{color:var(--good)}
+@media(max-width:760px){.chaps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--paper);border:3px solid var(--edge);border-radius:18px;padding:clamp(14px,3vw,24px);display:grid;gap:16px}
+.card h2{font-size:clamp(1.5rem,4.4vw,2rem)}
+.card>p,.say p{max-width:66ch}
+.say{display:grid;gap:10px}
+.steps{display:flex;gap:6px}
+.steps i{height:8px;flex:1;border-radius:4px;background:var(--soft)}
+.steps i.on{background:var(--act)}
+.nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.btn{border:2px solid var(--edge);background:var(--paper);border-radius:12px;padding:8px 18px;font-weight:800;min-height:48px}
+.btn.pri{background:var(--act);border-color:var(--act);color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.key{background:light-dark(#FFF4C9,#3B3410);border:2px solid var(--gold);border-radius:12px;padding:12px 16px;font-weight:700;display:grid;gap:6px}
+.vis{background:var(--soft);border-radius:14px;padding:16px;display:grid;gap:14px;justify-items:center;text-align:center}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+
+/* comic talk */
+.scene{display:grid;gap:10px}
+.talk{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center}
+.talk.r{grid-template-columns:minmax(0,1fr) 76px}
+.talk.r svg{order:2}
+.talk svg{width:100%;display:block}
+.talk p{border:2px solid var(--edge);border-radius:16px;padding:10px 14px;font-weight:700;background:var(--paper);justify-self:start}
+.talk.r p{justify-self:end}
+
+/* numbers */
+.num{font-family:var(--f-d);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.num.big{font-size:clamp(2.4rem,11vw,4rem);line-height:1.1}
+.num.mid{font-size:1.7rem;line-height:1.2}
+.w{color:var(--whole)}.d{color:var(--dot)}.t1{color:var(--t1)}.t2{color:var(--t2)}.t3{color:var(--t3)}
+.num u{text-decoration-thickness:4px;text-underline-offset:6px}
+.num .pad0{background:light-dark(#FFE680,#6A5A10);border-radius:6px}
+.num .gone{opacity:.25}
+.num .look{outline:3px dashed var(--dot);border-radius:8px}
+.num button{border:0;background:none;padding:0 .08em;font:inherit;border-radius:10px;min-width:44px}
+.num button[aria-pressed=true]{background:light-dark(#FFE680,#6A5A10)}
+.num button.seen{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:6px}
+
+.pv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) 18px repeat(3,minmax(0,1fr));width:100%;max-width:680px;background:var(--paper);border:2px solid var(--edge);border-radius:12px;overflow:hidden}
+.pv>span{border-right:1px solid var(--line);display:grid;place-items:center}
+.pv .h{font-size:clamp(.58rem,1.95vw,.86rem);font-weight:800;padding:6px 1px;background:var(--soft);line-height:1.1}
+.pv .v{font:700 clamp(1.5rem,6vw,2.4rem)/1 var(--f-d);height:64px}
+@media(max-width:600px){.pv .h{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.82rem;height:96px;border-right:0}}
+.pv .pt{border:0;color:var(--dot)}
+.pv .v b{animation:drop .3s}
+@keyframes drop{from{transform:translateX(var(--from,0)) scale(1.3)}}
+
+.money{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;max-width:520px}
+.bill{min-width:52px;height:28px;border-radius:5px;background:#2E8B57;color:#fff;font:700 .85rem/28px var(--f-d);padding:0 6px}
+.bill.b10{background:#0B63B0}.bill.b100{background:#7A32C2}
+.coin{width:34px;height:34px;border-radius:50%;background:#AEBBC7;color:#16202E;font:700 .75rem/34px var(--f-d)}
+.coin.p{background:#C97B45}
+.grids{display:flex;gap:20px;flex-wrap:wrap;justify-content:center}
+.grids figure{margin:0;display:grid;gap:6px;justify-items:center}
+.grids svg,.sq{width:min(230px,66vw);height:auto;display:block}
+.nl{width:100%;max-width:640px;height:auto;display:block}
+input[type=range]{width:100%;max-width:560px;height:44px;accent-color:var(--act)}
+.spin{display:flex;align-items:center;gap:4px}
+.spin div{display:grid;justify-items:center}
+.spin button{width:52px;height:44px;border:2px solid var(--line);border-radius:10px;background:var(--paper);font-weight:800}
+.spin .num{font-size:2.6rem}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;font:700 1.5rem var(--f-d)}
+.flow span.bx{background:var(--paper);border:2px solid var(--edge);border-radius:12px;padding:6px 14px}
+.flow small{font:800 .9rem var(--f-b);color:var(--muted)}
+.stack{display:grid;gap:4px;justify-items:start}
+.cap{font-weight:700;min-height:1.6em;max-width:56ch}
+.tbl{border-collapse:collapse;background:var(--paper);font-weight:700}
+.tbl td,.tbl th{border:2px solid var(--line);padding:6px 12px;text-align:center}
+
+/* questions */
+.q{display:grid;gap:14px}
+.q .ask{font:600 clamp(1.15rem,3.2vw,1.4rem)/1.35 var(--f-d)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opts.sym{grid-template-columns:repeat(3,minmax(0,1fr));max-width:420px;width:100%;justify-self:center}
+.opts button{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:56px;font-weight:800;text-align:left}
+.opts.sym button{font:700 1.9rem var(--f-d);text-align:center}
+.opts button.right{background:light-dark(#157A4C,#12683F);border-color:var(--good);color:#fff}
+.opts button.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+@media(max-width:520px){.opts:not(.sym){grid-template-columns:1fr}}
+.msg{font-weight:700;min-height:1.6em;max-width:66ch}
+.msg.good{color:var(--good)}.msg.bad{color:var(--bad)}
+.fld{min-width:110px;min-height:58px;border:3px solid var(--line);border-radius:12px;background:var(--paper);font:700 1.7rem/1 var(--f-d);padding:0 12px}
+.fld.cur{border-color:var(--act);background:light-dark(#FFFBE6,#2A2E1B)}
+.fld.ok{border-color:var(--good);color:var(--good)}.fld.no{border-color:var(--bad)}
+.pad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:100%;max-width:400px;justify-self:center}
+.pad button{min-height:54px;border:2px solid var(--line);border-radius:12px;background:var(--bg);font:700 1.45rem var(--f-d)}
+.pad .ok{background:var(--act);border-color:var(--act);color:#fff;font-size:1.1rem}
+.cards{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.cards button{border:3px solid var(--edge);border-radius:12px;background:var(--paper);padding:10px 16px;min-height:56px;font:700 1.5rem/1 var(--f-d)}
+.cards button:disabled{opacity:.25}
+.slots{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;align-items:center;font-weight:800}
+.slots span{min-width:78px;height:52px;border:3px dashed var(--line);border-radius:12px;display:grid;place-items:center;font:700 1.3rem var(--f-d);padding:0 8px}
+.gauge{height:16px;border-radius:8px;background:var(--soft);overflow:hidden}
+.gauge i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+.top b{color:var(--muted)}
+.res{display:grid;gap:8px}
+.res div{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;border-bottom:2px solid var(--line);padding-bottom:8px;font-weight:700}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav style="background:#1d2b4f;padding:8px 14px"><a id="trail-home" href="../index.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 2px;color:#fff;font:700 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Liv Level Up</a></nav>
+<header class="hero">
+  <div class="in">
+    <div class="txt">
+      <h1>Dot Patrol</h1>
+      <p>The Shifter is sliding decimal points all over the city. Learn how decimals work, then help Dot put every number right.</p>
+      <div class="purse"><span id="coins"></span><span class="rank" id="rank"></span></div>
+    </div>
+    <svg id="heroArt" viewBox="0 0 220 170" aria-hidden="true"></svg>
+  </div>
+  <div class="tabs"><div id="tabs"></div></div>
+</header>
+<main id="main"></main>
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const KEY = "liv-dot-patrol";
+let S = {coins: 0, ch: {}, done: {}, best: 0};
+try { Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick = a => a[ri(0, a.length - 1)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = ri(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+/* Every decimal is kept as a whole count of thousandths, so 0.1 + 0.2 style rounding errors can't happen. */
+const str = (n, places) => {
+  const w = Math.floor(n / 1000), f = String(n % 1000).padStart(3, "0");
+  const cut = places === undefined ? f.replace(/0+$/, "") : f.slice(0, places);
+  return w.toLocaleString("en-US") + (cut ? "." + cut : "");
+};
+const CLS = ["t1", "t2", "t3"];
+/* colored number; mark maps a character index to an extra class, "u" underlines */
+function num(s, size = "mid", mark = {}) {
+  s = String(s); const p = s.indexOf(".") < 0 ? s.length : s.indexOf(".");
+  return `<span class="num ${size}">` + [...s].map((c, i) => {
+    const k = i < p ? "w" : i === p ? "d" : CLS[i - p - 1], m = mark[i];
+    return m === "u" ? `<u class="${k}">${c}</u>` : `<span class="${k} ${m || ""}">${c}</span>`;
+  }).join("") + "</span>";
+}
+const PLACE = {3: "thousands", 2: "hundreds", 1: "tens", 0: "ones", "-1": "tenths", "-2": "hundredths", "-3": "thousandths"};
+const UNIT = p => Math.round(1000 * Math.pow(10, p)); // one of this place, in thousandths
+const digitAt = (n, p) => Math.floor(n / UNIT(p)) % 10;
+const ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split(" ");
+const TENS = "x x twenty thirty forty fifty sixty seventy eighty ninety".split(" ");
+function sayWhole(n) {
+  if (n < 20) return ONES[n];
+  if (n < 100) return TENS[Math.floor(n / 10)] + (n % 10 ? "-" + ONES[n % 10] : "");
+  if (n < 1000) return ONES[Math.floor(n / 100)] + " hundred" + (n % 100 ? " " + sayWhole(n % 100) : "");
+  return sayWhole(Math.floor(n / 1000)) + " thousand" + (n % 1000 ? " " + sayWhole(n % 1000) : "");
+}
+function words(s) {
+  const [w, f] = String(s).replace(/,/g, "").split(".");
+  if (!f || !+f) return sayWhole(+w);
+  const name = ["tenth", "hundredth", "thousandth"][f.length - 1] + (+f === 1 ? "" : "s");
+  return (+w ? sayWhole(+w) + " and " : "") + sayWhole(+f) + " " + name;
+}
+const canTalk = "speechSynthesis" in window;
+function speak(t) { if (!canTalk) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.rate = .85; u.lang = "en-US"; speechSynthesis.speak(u); }
+const hear = t => canTalk ? `<button class="btn" type="button" data-say="${t}">Hear it</button>` : "";
+document.addEventListener("click", e => { const b = e.target.closest("[data-say]"); if (b) speak(b.dataset.say); });
+
+/* ---------- characters ---------- */
+const DOT = `<path d="M22 58 Q4 84 14 98 L50 84 86 98 Q96 84 78 58Z" fill="#D81F3A" stroke="#16202E" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="50" cy="48" r="34" fill="#FFD23F" stroke="#16202E" stroke-width="3.5"/>
+  <path d="M18 38q32-12 64 0v10q-14 12-28 2h-8q-14 10-28-2z" fill="#D81F3A" stroke="#16202E" stroke-width="2.5" stroke-linejoin="round"/>
+  <ellipse cx="36" cy="44" rx="7" ry="6" fill="#fff"/><ellipse cx="64" cy="44" rx="7" ry="6" fill="#fff"/><circle cx="38" cy="44" r="3.4" fill="#16202E"/><circle cx="66" cy="44" r="3.4" fill="#16202E"/>
+  <path d="M38 63q12 11 24 0" fill="none" stroke="#16202E" stroke-width="3.5" stroke-linecap="round"/>`;
+const SHIFTER = `<path d="M18 96 Q16 46 50 46 Q84 46 82 96Z" fill="#7A32C2" stroke="#16202E" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M30 34h40l-5-30H35z" fill="#33204D" stroke="#16202E" stroke-width="3" stroke-linejoin="round"/><path d="M31 27h38v6H31z" fill="#FFD23F"/><path d="M18 36h64" stroke="#16202E" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="50" cy="54" rx="25" ry="20" fill="#C9A2F2" stroke="#16202E" stroke-width="3"/>
+  <path d="M33 44l12 6M67 44l-12 6" stroke="#16202E" stroke-width="3.5" stroke-linecap="round"/><circle cx="40" cy="54" r="3.2" fill="#16202E"/><circle cx="60" cy="54" r="3.2" fill="#16202E"/>
+  <path d="M38 64q14 8 24-4" fill="none" stroke="#16202E" stroke-width="3" stroke-linecap="round"/>`;
+const talk = (who, text) => `<div class="talk ${who === "s" ? "r" : ""}"><svg viewBox="0 0 100 100" role="img" aria-label="${who === "s" ? "The Shifter" : "Dot"}">${who === "s" ? SHIFTER : DOT}</svg><p>${text}</p></div>`;
+const scene = (...l) => `<div class="scene">${l.join("")}</div>`;
+$("#heroArt").innerHTML = `<g fill="#0D5C9E"><path d="M0 170V90h34v20h26V60h40v50h22V78h36v40h22V50h40v120z"/></g>
+  <g fill="#FFD23F">${[[10,100],[70,72],[84,72],[70,90],[130,92],[190,64],[204,64],[190,84],[204,104],[84,110],[10,120]].map(p => `<rect x="${p[0]}" y="${p[1]}" width="7" height="9"/>`).join("")}</g>
+  <g transform="translate(20 22) scale(1.35)">${DOT}</g><g transform="translate(150 88) scale(.72)">${SHIFTER}</g>`;
+
+/* ---------- pictures ---------- */
+/* hundred square with n hundredths shaded, filled column by column so tenths show as strips */
+function grid(h, color) {
+  let r = "";
+  for (let i = 0; i < 100; i++) r += `<rect x="${Math.floor(i / 10) * 20}" y="${(i % 10) * 20}" width="20" height="20" fill="${i < h ? `var(--${color})` : "var(--paper)"}" stroke="var(--line)" stroke-width="1"/>`;
+  for (let i = 0; i <= 10; i++) r += `<path d="M${i * 20} 0V200" stroke="var(--edge)" stroke-width="1.5"/>`;
+  return `<svg viewBox="-2 -2 204 204" role="img" aria-label="${h} of 100 small squares shaded">${r}<rect width="200" height="200" fill="none" stroke="var(--edge)" stroke-width="3"/></svg>`;
+}
+function wholeCut(level) {
+  let r = `<rect width="200" height="200" fill="${level === 0 ? "var(--whole)" : "var(--paper)"}"/>`;
+  if (level === 1) r += `<rect width="20" height="200" fill="var(--t1)"/>`;
+  if (level === 2) r += `<rect width="20" height="20" fill="var(--t2)"/>`;
+  if (level === 3) r += `<rect width="20" height="20" fill="var(--gold)"/><rect width="20" height="4" fill="var(--t3)"/>`;
+  if (level >= 1) for (let i = 1; i < 10; i++) r += `<path d="M${i * 20} 0V200" stroke="var(--edge)"/>`;
+  if (level >= 2) for (let i = 1; i < 10; i++) r += `<path d="M0 ${i * 20}H200" stroke="var(--edge)"/>`;
+  const zoom = level === 3 ? `<path d="M20 0L230 20M20 20L230 180" stroke="var(--muted)" stroke-dasharray="4 4" fill="none"/><rect x="230" y="20" width="160" height="160" fill="var(--paper)" stroke="var(--edge)" stroke-width="3"/><rect x="230" y="20" width="160" height="16" fill="var(--t3)"/>${[1,2,3,4,5,6,7,8,9].map(i => `<path d="M230 ${20 + i * 16}H390" stroke="var(--edge)"/>`).join("")}<text x="310" y="202" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)">1 hundredth, up close</text>` : "";
+  return `<svg class="sq" ${level === 3 ? 'style="width:min(440px,100%)"' : ""} viewBox="-2 -2 ${level === 3 ? 396 : 204} ${level === 3 ? 212 : 204}" role="img" aria-label="One whole cut into ${[1, 10, 100, 1000][level]} equal pieces">${r}<rect width="200" height="200" fill="none" stroke="var(--edge)" stroke-width="3"/>${zoom}</svg>`;
+}
+function pvChart(n, dir = 0, places) {
+  const s = str(n, places).replace(/,/g, ""), [w, f = ""] = s.split(".");
+  const cell = p => p >= 0 ? w[w.length - 1 - p] || "" : f[-p - 1] || "";
+  const col = p => p >= 0 ? "w" : CLS[-p - 1], ps = [3, 2, 1, 0, null, -1, -2, -3];
+  return `<div class="pv" style="--from:${dir * -60}px">` + ps.map(p => p === null ? '<span class="h pt"></span>' : `<span class="h ${col(p)}">${PLACE[p]}</span>`).join("") +
+    ps.map(p => p === null ? '<span class="v pt">.</span>' : `<span class="v ${col(p)}">${cell(p) !== "" ? `<b>${cell(p)}</b>` : ""}</span>`).join("") + "</div>";
+}
+/* number line from lo to hi (thousandths) with ten steps and a marker */
+function line(lo, hi, x, pl) {
+  const X = v => 50 + (v - lo) / (hi - lo) * 500, mid = (lo + hi) / 2, up = x >= mid;
+  let r = `<rect x="50" y="62" width="250" height="16" fill="var(--t1)" opacity="${up ? .15 : .55}"/><rect x="300" y="62" width="250" height="16" fill="var(--t2)" opacity="${up ? .55 : .15}"/><path d="M50 70H550" stroke="var(--edge)" stroke-width="3"/>`;
+  for (let i = 0; i <= 10; i++) r += `<path d="M${50 + i * 50} ${i % 5 ? 62 : 54}V${i % 5 ? 78 : 86}" stroke="var(--edge)" stroke-width="${i % 5 ? 2 : 4}"/>`;
+  const t = (v, y, s, sz, w = 700) => `<text x="${X(v)}" y="${y}" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="${sz}" font-weight="${w}" fill="var(--ink)">${s}</text>`;
+  r += t(lo, 114, str(lo, pl), 26) + t(hi, 114, str(hi, pl), 26) + t(mid, 108, str(mid, pl + 1), 20) + t(mid, 128, "halfway", 17);
+  r += `<circle cx="${X(x)}" cy="70" r="13" fill="var(--gold)" stroke="#16202E" stroke-width="3"/>` + t(x, 42, str(x, pl + 1), 26);
+  return `<svg class="nl" viewBox="0 0 600 136" role="img" aria-label="Number line from ${str(lo, pl)} to ${str(hi, pl)} with ${str(x)} marked">${r}</svg>`;
+}
+
+/* shows worked frames one at a time */
+function stepper(host, frames) {
+  let i = 0;
+  const draw = () => {
+    host.innerHTML = `${frames[i][0]}<p class="cap" aria-live="polite">${frames[i][1]}</p><div class="row"><button class="btn" data-b ${i ? "" : "disabled"}>Back one</button><button class="btn pri" data-n>${i < frames.length - 1 ? "Show the next move" : "Watch again"}</button></div>`;
+    $("[data-b]", host).onclick = () => { i--; draw(); };
+    $("[data-n]", host).onclick = () => { i = i < frames.length - 1 ? i + 1 : 0; draw(); };
+  };
+  draw();
+}
+
+/* ---------- LEARN: six chapters ---------- */
+const ck = (ask, right, wrong, why) => ({ask, right, wrong, why});
+const CHAPTERS = [
+{title: "What the dot does", steps: [
+  {h: "Trouble at the smoothie shop", html: scene(
+      talk("s", `This smoothie was $5.25. I slid one tiny dot, and now it's $52.50. Ha!`),
+      talk("d", `Hey! That dot is my job. It shows where the whole part ends and the part that's less than one begins.`)) +
+      `<p>The digits never changed. It's still 5, 2, 5. So why is one price ten times bigger? Go to the next card and slide the dot yourself.</p>`},
+  {h: "Slide the dot", html: `<p>Tap a spot for the decimal point and watch the money change.</p><div class="vis" id="v"></div>`, init() {
+      const cash = (n, c, t) => Array(n).fill(`<span class="${c}">${t}</span>`).join("");
+      const O = {
+        "5.25": [cash(5, "bill", "$1") + cash(2, "coin", "10¢") + cash(5, "coin p", "1¢"), "5 whole dollars and 25 cents. The first 5 means 5 ones."],
+        "52.50": [cash(5, "bill b10", "$10") + cash(2, "bill", "$1") + cash(5, "coin", "10¢"), "52 whole dollars and 50 cents. Now the first 5 means 5 tens!"],
+        "525": [cash(5, "bill b100", "$100") + cash(2, "bill b10", "$10") + cash(5, "bill", "$1"), "525 whole dollars and no cents. The dot is hiding at the end: 525 is the same as 525.0."]};
+      const SPOTS = ["5.25", "52.50", "525"];
+      const draw = k => {
+        $("#v").innerHTML = `<div class="num big">$${num(k, "")}</div><div class="money">${O[k][0]}</div><p class="cap" aria-live="polite">${O[k][1]}</p><div class="row">${SPOTS.map(o => `<button class="btn ${o === k ? "pri" : ""}" aria-pressed="${o === k}">$${o}</button>`).join("")}</div>`;
+        $$("#v .btn").forEach((b, i) => b.onclick = () => draw(SPOTS[i]));
+      };
+      draw("5.25");
+    }},
+  {h: "The rule", html: `<div class="vis">${num("5.25", "big")}<div class="row"><b class="w">5 wholes</b><b class="d">dot</b><b class="t1">25 hundredths of one more</b></div></div>
+      <div class="key"><p>The decimal point separates the <span class="w">whole</span> from the <span class="t1">part</span>.</p><p>Left of the dot: whole things. Right of the dot: a part that's less than 1.</p></div>
+      <p>It's not only money. If you run 3.7 miles, you ran 3 whole miles, plus part of another mile. You didn't make it to 4.</p>`}],
+ checks: [ck("In 14.6, which part is the whole number?", "14", ["6", "146", "4.6"], "Everything left of the dot is whole, so it's 14. The .6 is part of one more."),
+  ck("How do you write 3 dollars and 8 cents?", "$3.08", ["$3.8", "$3.80", "$30.8"], "8 cents is less than one dime, so a 0 holds the dimes spot: $3.08. $3.80 would be 80 cents.")]},
+
+{title: "Ten times every step", steps: [
+  {h: "Cut it by ten, again and again", html: `<p>Pretend this square is one giant brownie. Each button cuts every piece into 10 equal pieces.</p><div class="vis" id="v"></div>`, init() {
+      const T = [["1", "One whole brownie."], ["0.1", "Cut into 10 strips. One strip is one tenth."], ["0.01", "Cut every strip into 10. One tiny square is one hundredth, because 100 of them make the whole."], ["0.001", "Cut every tiny square into 10 slivers. One sliver is one thousandth. It takes 1,000 to make the whole!"]];
+      const draw = i => {
+        $("#v").innerHTML = `${wholeCut(i)}${num(T[i][0], "big")}<p class="cap" aria-live="polite">${T[i][1]}</p><div class="row">${T.map((t, j) => `<button class="btn ${i === j ? "pri" : ""}" aria-pressed="${i === j}">${t[0]}</button>`).join("")}</div>`;
+        $$("#v .btn").forEach((b, j) => b.onclick = () => draw(j));
+      };
+      draw(0);
+    }},
+  {h: "Ride the place value track", html: `<p>The dot stays still. The <b>digits</b> move. Press the buttons and watch where the 4 goes.</p><div class="vis" id="v"></div>`, init() {
+      let n = 4000;
+      const draw = (d, t) => {
+        $("#v").innerHTML = `${pvChart(n, d)}${num(str(n), "big")}<p class="cap" aria-live="polite">${t}</p><div class="row"><button class="btn pri" ${n >= 4e6 ? "disabled" : ""}>10 times bigger</button><button class="btn pri" ${n <= 4 ? "disabled" : ""}>10 times smaller</button></div>`;
+        const [a, b] = $$("#v .btn");
+        a.onclick = () => { n *= 10; draw(-1, "One step left. Now it's worth 10 times more."); };
+        b.onclick = () => { n /= 10; draw(1, "One step right. Now it's worth 10 times less."); };
+      };
+      draw(0, "The 4 is in the ones place.");
+    }},
+  {h: "The rule", html: `<div class="key"><p>One step LEFT: the place is 10 times bigger.</p><p>One step RIGHT: the place is 10 times smaller.</p></div>
+      <p>In a "10 times smaller" chain, the digit takes one step right each time:</p>
+      <div class="vis"><div class="flow"><span class="bx">${num("30")}</span><small>÷ 10</small><span class="bx">${num("3")}</span><small>÷ 10</small><span class="bx">${num("0.3")}</span><small>÷ 10</small><span class="bx">${num("0.03")}</span></div></div>
+      <p>Need to go backward? If the <b>middle</b> box is 1, the box before it is 10 times bigger (10), and the box after it is 10 times smaller (0.1).</p>`}],
+ checks: [ck("What is 10 times bigger than 0.01?", "0.1", ["0.001", "1", "10"], "The 1 takes one step left, from hundredths to tenths: 0.1."),
+  ck("What is 10 times smaller than 6?", "0.6", ["60", "0.06", "0.006"], "The 6 takes one step right, from ones to tenths: 0.6.")]},
+
+{title: "Place and value", steps: [
+  {h: "Tap every digit", html: `<p>Each digit has an address (its <b>place</b>) and an amount it's worth (its <b>value</b>). Tap all four digits.</p><div class="vis" id="v"></div>`, init() {
+      const n = 3472, seen = new Set(), s = "3.472";
+      const draw = p => {
+        if (p !== null) seen.add(p);
+        $("#v").innerHTML = `<div class="num big">${[...s].map((c, i) => c === "." ? '<span class="d">.</span>' : `<button class="${i ? CLS[i - 2] : "w"} ${seen.has(i ? 1 - i : 0) ? "seen" : ""}" data-p="${i ? 1 - i : 0}" aria-pressed="${p === (i ? 1 - i : 0)}">${c}</button>`).join("")}</div>` +
+          `<p class="cap" aria-live="polite">${p === null ? "Start with any digit." : `<b>${digitAt(n, p)}</b> is in the <b>${PLACE[p]}</b> place. Its value is <b>${str(digitAt(n, p) * UNIT(p))}</b>.`}${seen.size === 4 ? "<br>All together: 3 + 0.4 + 0.07 + 0.002 = 3.472" : ""}</p>`;
+        $$("#v button").forEach(b => b.onclick = () => draw(+b.dataset.p));
+      };
+      draw(null);
+    }},
+  {h: "Names that match", html: `<div class="vis"><table class="tbl"><tr><th>Left of the dot</th><th>Right of the dot</th></tr><tr><td class="w">tens (10)</td><td class="t1">ten<b>ths</b> (0.1)</td></tr><tr><td class="w">hundreds (100)</td><td class="t2">hundred<b>ths</b> (0.01)</td></tr><tr><td class="w">thousands (1,000)</td><td class="t3">thousand<b>ths</b> (0.001)</td></tr></table></div>
+      ${scene(talk("s", "Tens, tenths... same thing. Nobody will notice!"), talk("d", "Listen for the <b>ths</b>. It means a tiny piece. And there's no such thing as “oneths”: the first spot after the dot is tenths."))}`},
+  {h: "The zero-out trick", html: `<p>To find a digit's value, keep that digit and turn all the others into zeros.</p><div class="vis" id="v"></div>`, init() {
+      stepper($("#v"), [[num("12.385", "big", {4: "u"}), "What is the value of the underlined 8?"],
+        [num("00.080", "big", {0: "gone", 5: "gone", 4: "u"}), "Keep the 8 where it is. Everything else becomes 0."],
+        [num("0.08", "big", {3: "u"}), "Trim the extra zeros on the ends. The value is 0.08."],
+        [num("0.08", "big", {3: "u"}), "So the place is hundredths, and the value is 0.08 (8 hundredths)."]]);
+    }}],
+ checks: [ck(`What place is the 9 in? ${num("5.194", "mid", {3: "u"})}`, "hundredths", ["tenths", "hundreds", "thousandths"], "After the dot the spots go tenths, hundredths, thousandths. The 9 is second, so hundredths."),
+  ck(`What is the value of the 6? ${num("41.6", "mid", {3: "u"})}`, "0.6", ["6", "0.06", "60"], "Zero out the others: 00.6. The value is 0.6, or 6 tenths.")]},
+
+{title: "Read it out loud", steps: [
+  {h: "Crack the spoken code", html: `<p>Dot Patrol agents say decimals the math way, not “four point oh five six.”</p><div class="vis" id="v"></div>`, init() {
+      stepper($("#v"), [[num("4.056", "big"), "Let's read this number."],
+        [num("4.056", "big", {2: "gone", 3: "gone", 4: "gone"}), "1. Read the whole part: “four”"],
+        [num("4.056", "big", {1: "look"}), "2. At the dot, say “and”: “four and”"],
+        [num("4.056", "big", {0: "gone", 1: "gone"}), "3. Read the part after the dot like a regular number: 056 is just “fifty-six”"],
+        [num("4.056", "big", {4: "u"}), "4. Finish with the place of the LAST digit. The 6 is in the thousandths."],
+        [num("4.056", "big") + hear(words("4.056")), "“Four and fifty-six thousandths.”"]]);
+    }},
+  {h: "Build a number", html: `<p>Change the digits and watch the words. Try putting a 0 right after the dot.</p><div class="vis" id="v"></div>`, init() {
+      const d = [2, 3, 5, 0]; let len = 2;
+      const draw = () => {
+        const s = d[0] + "." + d.slice(1, len + 1).join("");
+        const spin = i => `<div><button aria-label="Digit ${i + 1} up" data-i="${i}" data-s="1">+</button><span class="num ${i ? CLS[i - 1] : "w"}">${d[i]}</span><button aria-label="Digit ${i + 1} down" data-i="${i}" data-s="-1">−</button></div>`;
+        $("#v").innerHTML = `<div class="spin">${spin(0)}<span class="num d">.</span>${Array.from({length: len}, (_, i) => spin(i + 1)).join("")}</div><p class="cap" aria-live="polite">${words(s)}</p><div class="row">${[1, 2, 3].map(k => `<button class="btn ${k === len ? "pri" : ""}" data-l="${k}">${["tenths", "hundredths", "thousandths"][k - 1]}</button>`).join("")}${hear(words(s))}</div>`;
+        $$("#v [data-i]").forEach(b => b.onclick = () => { const i = +b.dataset.i; d[i] = (d[i] + +b.dataset.s + 10) % 10; const l = b.getAttribute("aria-label"); draw(); $(`#v [aria-label="${l}"]`).focus(); });
+        $$("#v [data-l]").forEach(b => b.onclick = () => { len = +b.dataset.l; draw(); });
+      };
+      draw();
+    }},
+  {h: "From words back to digits", html: `<p>The last word tells you how many spots go after the dot.</p>
+      <div class="vis"><table class="tbl"><tr><td class="t1">tenths</td><td>1 spot</td></tr><tr><td class="t2">hundredths</td><td>2 spots</td></tr><tr><td class="t3">thousandths</td><td>3 spots</td></tr></table></div>
+      ${scene(talk("s", "“Six and nine hundredths.” Easy! 6.9!"), talk("d", `Nope. Hundredths needs 2 spots, and 9 only fills one. Put a 0 in front to push the 9 into place: ${num("6.09", "")}`))}
+      <div class="key"><p>Not enough digits to fill the spots? The zeros go between the dot and your digits.</p></div>`}],
+ checks: [ck("How do you read 7.12?", "seven and twelve hundredths", ["seven and twelve tenths", "seventy-one and two tenths", "seven hundred twelve"], "The last digit, 2, is in the hundredths place, so it's twelve hundredths."),
+  ck("Which number is three and four thousandths?", "3.004", ["3.4", "3.04", "3.400"], "Thousandths needs 3 spots: 0, 0, then 4.")]},
+
+{title: "Compare and order", steps: [
+  {h: "The longer-is-bigger trap", html: scene(talk("s", "0.35 beats 0.5, because 35 is bigger than 5!")) + `<div class="vis" id="v"></div>`, init() {
+      let z = false;
+      const draw = () => {
+        $("#v").innerHTML = `<div class="grids"><figure>${grid(35, "t2")}${num("0.35")}</figure><figure>${grid(50, "t1")}${z ? num("0.50", "mid", {3: "pad0"}) : num("0.5")}</figure></div><p class="cap" aria-live="polite">${z ? "0.5 and 0.50 fill the same space: 5 strips is 50 squares. Now it's 35 hundredths against 50 hundredths. 0.5 wins!" : "Which picture has more colored in?"}</p><button class="btn pri">${z ? "Take the zero away" : "Add a zero to 0.5"}</button>`;
+        $("#v .btn").onclick = () => { z = !z; draw(); };
+      };
+      draw();
+    }},
+  {h: "Line up the dots", html: `<div class="vis" id="v"></div>`, init() {
+      const st = (a, b, ma, mb) => `<div class="stack">${num(a, "big", ma)}${num(b, "big", mb)}</div>`;
+      stepper($("#v"), [[st("2.407", "2.47"), "Which is bigger? First, stack them so the dots line up."],
+        [st("2.407", "2.470", {}, {4: "pad0"}), "Fill in a zero so both have the same number of digits. 2.47 = 2.470."],
+        [st("2.407", "2.470", {0: "look"}, {0: "look"}), "Start on the LEFT. Ones: 2 and 2. Tie. Keep going."],
+        [st("2.407", "2.470", {2: "look"}, {2: "look"}), "Tenths: 4 and 4. Tie again."],
+        [st("2.407", "2.470", {3: "look"}, {3: "look"}), "Hundredths: 0 and 7. They're different, so stop here. 7 is bigger."],
+        [`<div class="flow">${num("2.407")} <b>&lt;</b> ${num("2.47")}</div>`, "2.407 is less than 2.47. The open side of the sign faces the bigger number."]]);
+    }},
+  {h: "Put a whole group in order", html: `<p>Same trick with more numbers: stack them, fill in zeros, then compare from the left.</p>
+      <div class="vis"><div class="row" style="gap:34px;align-items:start"><div class="stack"><b>Mixed up</b>${["0.6", "0.58", "0.605", "0.066"].map(x => num(x)).join("")}</div><div class="stack"><b>Fill the zeros</b>${[["0.600", {3: "pad0", 4: "pad0"}], ["0.580", {4: "pad0"}], ["0.605", {}], ["0.066", {}]].map(x => num(x[0], "mid", x[1])).join("")}</div><div class="stack"><b>Least to greatest</b>${["0.066", "0.58", "0.6", "0.605"].map(x => num(x)).join("")}</div></div></div>
+      <div class="key"><p>With the zeros filled in, you're just comparing 66, 580, 600 and 605 thousandths.</p></div>`}],
+ checks: [ck("Which is bigger: 0.8 or 0.79?", "0.8", ["0.79", "They're equal"], "0.8 = 0.80, and 80 hundredths beats 79 hundredths."),
+  ck("Which list goes from least to greatest?", "0.09, 0.4, 0.41", ["0.4, 0.09, 0.41", "0.4, 0.41, 0.09", "0.41, 0.4, 0.09"], "Fill the zeros: 0.09, 0.40, 0.41. That's 9, 40, 41 hundredths.")]},
+
+{title: "Round it", steps: [
+  {h: "Which one is closer?", html: `<p>Rounding means finding the closest “nice” number. Move the ball between 3.4 and 3.5 and see which side it rolls to.</p><div class="vis" id="v"></div>`, init() {
+      $("#v").innerHTML = `<div id="nl" style="width:100%;display:grid;justify-items:center"></div><label class="sr" for="rg">Move the ball</label><input id="rg" type="range" min="0" max="10" value="7"><p class="cap" id="nc" aria-live="polite"></p>`;
+      const draw = () => {
+        const i = +$("#rg").value, x = 3400 + i * 10;
+        $("#nl").innerHTML = line(3400, 3500, x, 1);
+        $("#nc").textContent = i === 0 || i === 10 ? `It's already exactly ${str(x, 1)}.` : i === 5 ? "Right on halfway! The rule is: 5 goes up, so it rounds to 3.5." : `${str(x, 2)} is closer to ${i < 5 ? "3.4" : "3.5"}, so it rounds to ${i < 5 ? "3.4" : "3.5"}.`;
+      };
+      $("#rg").oninput = draw; draw();
+    }},
+  {h: "Underline, look next door", html: `<p>You don't have to draw a number line every time. Round 6.283 to the nearest <b>hundredth</b>:</p><div class="vis" id="v"></div>`, init() {
+      stepper($("#v"), [[num("6.283", "big", {3: "u"}), "1. Underline the place you're rounding to. Hundredths is the 8."],
+        [num("6.283", "big", {3: "u", 4: "look"}), "2. Look at the neighbor on the right. It's a 3."],
+        [num("6.283", "big", {3: "u", 4: "look"}), "3. Neighbor is 0 to 4? The digit stays. Neighbor is 5 to 9? The digit goes up 1. A 3 means the 8 stays."],
+        [num("6.283", "big", {3: "u", 4: "gone"}), "4. Drop everything after the underlined digit."],
+        [num("6.28", "big", {3: "u"}), "6.283 rounds to 6.28."]]);
+    }},
+  {h: "The sneaky 9", html: `<p>What if the underlined digit is a 9 and it has to go up? Round 2.96 to the nearest <b>tenth</b>:</p><div class="vis" id="v"></div><div class="key"><p>Only the ONE neighbor decides. In 4.249, rounding to the nearest tenth, the neighbor of the 2 is 4. So it stays 4.2. Don't let the 9 trick you!</p></div>`, init() {
+      stepper($("#v"), [[num("2.96", "big", {2: "u", 3: "look"}), "The neighbor is 6, so the 9 has to go up."],
+        [line(2900, 3000, 2960, 1), "9 tenths plus 1 more tenth makes 10 tenths. That's a whole! So the 2 becomes a 3."],
+        [num("3.0", "big", {2: "u"}), "Write 3.0. Keep the 0, because it shows you rounded to the tenths place."]]);
+    }}],
+ checks: [ck("Round 5.38 to the nearest tenth.", "5.4", ["5.3", "5", "6"], "The neighbor of the 3 is 8, so the 3 goes up to 4."),
+  ck("Round 7.429 to the nearest whole number.", "7", ["8", "7.4", "7.43"], "The ones digit is 7. Its neighbor is 4, so the 7 stays. The 9 doesn't get a vote.")]}
+];
+
+let chap = 0, step = 0;
+function learn() {
+  view = "learn"; Q = null; chrome();
+  const C = CHAPTERS[chap], n = C.steps.length, total = n + C.checks.length;
+  const quiz = step >= n;
+  $("#main").innerHTML = `<div class="chaps" role="group" aria-label="Chapters">${CHAPTERS.map((c, i) => `<button class="${S.ch[i] ? "done" : ""}" aria-current="${i === chap}" data-c="${i}"><small>${S.ch[i] ? "Done ✓" : "Chapter " + (i + 1)}</small>${c.title}</button>`).join("")}</div>
+    <section class="card"><div class="steps" aria-hidden="true">${Array.from({length: total}, (_, i) => `<i class="${i <= step ? "on" : ""}"></i>`).join("")}</div>
+    <h2>${quiz ? "Quick check" : C.steps[step].h}</h2><div class="say" id="body">${quiz ? "" : C.steps[step].html}</div>
+    <div class="nav"><button class="btn" id="bk" ${step ? "" : "disabled"}>Back</button><button class="btn pri" id="nx">${step === n - 1 ? "Check myself" : "Next card"}</button></div></section>`;
+  $$("[data-c]").forEach(b => b.onclick = () => { chap = +b.dataset.c; step = 0; learn(); });
+  $("#bk").onclick = () => { step--; learn(); top_(); };
+  const nx = $("#nx");
+  if (!quiz) { nx.onclick = () => { step++; learn(); top_(); }; if (C.steps[step].init) C.steps[step].init(); return; }
+  nx.hidden = true;
+  const c = C.checks[step - n], last = step === total - 1;
+  ask($("#body"), {type: "choice", ask: c.ask, opts: shuffle([c.right, ...c.wrong]), ans: c.right, why: c.why, hint: "Not that one. Look again, or go Back to peek at the cards."}, ok => {
+    if (ok && !S.ch[chap]) addCoins(5);
+    if (last && !S.ch[chap]) { S.ch[chap] = true; addCoins(10); }
+    nx.hidden = false;
+    nx.textContent = !last ? "Next question" : chap < 5 ? `Next chapter: ${CHAPTERS[chap + 1].title}` : "Start the missions";
+    nx.onclick = () => { if (!last) step++; else if (chap < 5) { chap++; step = 0; } else return go("m1"); learn(); top_(); };
+    chrome();
+  }, 9);
+}
+
+/* ---------- question engine ---------- */
+/* types: choice {opts, ans} | type {fields:[thousandths], ask with {0},{1} slots} | order {cards, ans} */
+let Q = null;
+const near = (t, want) => /\d/.test(t) && Math.abs(parseFloat(t) * 1000 - want) < 1e-6;
+/* tries = wrong answers allowed before the answer is shown */
+function ask(host, q, done, tries = 2) {
+  let wrong = 0, over = false;
+  const finish = (ok, note) => {
+    over = true; Q = null;
+    const pad = $(".pad", host); if (pad) pad.hidden = true;
+    const m = $(".msg", host); m.className = "msg " + (ok ? "good" : "bad");
+    m.innerHTML = tries ? (ok ? pick(["Yes! ", "Nailed it! ", "Got it! "]) : "Here's how it works. ") + (note || "") + q.why : "";
+    done(ok && wrong === 0, ok);
+  };
+  const miss = () => {
+    wrong++;
+    if (wrong >= Math.max(1, tries)) return true;
+    const m = $(".msg", host); m.className = "msg bad"; m.innerHTML = q.hint;
+    host.classList.remove("shake"); void host.offsetWidth; host.classList.add("shake");
+    return false;
+  };
+  if (q.type === "choice") {
+    host.innerHTML = `<div class="q"><div class="ask">${q.ask}</div><div class="opts ${q.sym ? "sym" : ""}">${q.opts.map(o => `<button>${o}</button>`).join("")}</div><p class="msg" aria-live="polite"></p></div>`;
+    const bs = $$(".opts button", host);
+    bs.forEach((b, i) => b.onclick = () => {
+      if (over || b.classList.contains("wrong")) return;
+      const show = () => bs[q.opts.indexOf(q.ans)].classList.add("right");
+      if (q.opts[i] === q.ans) { if (tries) show(); else b.style.borderColor = "var(--act)"; finish(true); }
+      else { if (tries) b.classList.add("wrong"); else b.style.borderColor = "var(--act)"; if (miss()) { if (tries) show(); finish(false); } }
+    });
+    Q = {q};
+  } else if (q.type === "type") {
+    const val = q.fields.map(() => ""); let cur = 0;
+    host.innerHTML = `<div class="q"><div class="ask">${q.ask.replace(/\{(\d)\}/g, (_, i) => `<button class="fld" data-f="${i}" aria-label="Answer box ${+i + 1}"></button>`)}</div><p class="msg" aria-live="polite"></p><div class="pad">${["1","2","3","⌫","4","5","6",".","7","8","9","0"].map(k => `<button data-k="${k}" ${k === "⌫" ? 'aria-label="Delete"' : k === "." ? 'aria-label="Decimal point"' : ""}>${k}</button>`).join("")}<button class="ok" data-k="ok" style="grid-column:1/-1">Check</button></div></div>`;
+    const fs = $$(".fld", host).sort((a, b) => a.dataset.f - b.dataset.f);
+    const draw = () => fs.forEach((f, i) => { f.textContent = val[i]; f.classList.toggle("cur", i === cur && !over); });
+    fs.forEach((f, i) => f.onclick = () => { cur = i; draw(); });
+    const key = k => {
+      if (over) return;
+      if (k === "ok") {
+        const e = val.findIndex(v => !/\d/.test(v));
+        if (e >= 0) { cur = e; return draw(); }
+        const good = val.map((v, i) => near(v, q.fields[i]));
+        if (tries) fs.forEach((f, i) => { f.classList.toggle("ok", good[i]); f.classList.toggle("no", !good[i]); });
+        if (good.every(Boolean)) { finish(true, q.show && val[0] !== q.show ? `Same amount! On paper, write it as ${q.show}. ` : ""); return draw(); }
+        if (miss()) { if (tries) fs.forEach((f, i) => { val[i] = q.show || str(q.fields[i]); f.classList.add("ok"); f.classList.remove("no"); }); finish(false); return draw(); }
+        good.forEach((g, i) => { if (!g) val[i] = ""; }); cur = good.indexOf(false); return draw();
+      }
+      const f = fs[cur]; f.classList.remove("no", "ok");
+      if (k === "⌫") val[cur] = val[cur].slice(0, -1);
+      else if (k === "." ? !val[cur].includes(".") : val[cur].length < 8) val[cur] += k;
+      draw();
+    };
+    $$(".pad button", host).forEach(b => b.onclick = () => key(b.dataset.k));
+    Q = {q, key}; draw();
+  } else {
+    let got = [];
+    host.innerHTML = `<div class="q"><div class="ask">${q.ask}</div><div class="slots"></div><div class="cards">${q.cards.map(c => `<button>${c}</button>`).join("")}</div><p class="msg" aria-live="polite"></p><div class="row"><button class="btn" data-u>Undo</button><button class="btn pri" data-go>Check</button></div></div>`;
+    const bs = $$(".cards button", host);
+    const draw = () => {
+      $(".slots", host).innerHTML = q.cards.map((_, i) => `<span>${got[i] === undefined ? "" : q.cards[got[i]]}</span>`).join(q.down ? "&gt;" : "&lt;");
+      bs.forEach((b, i) => b.disabled = over || got.includes(i));
+      $("[data-go]", host).disabled = over || got.length < q.cards.length; $("[data-u]", host).disabled = over || !got.length;
+    };
+    bs.forEach((b, i) => b.onclick = () => { got.push(i); draw(); });
+    $("[data-u]", host).onclick = () => { got.pop(); draw(); };
+    $("[data-go]", host).onclick = () => {
+      if (got.every((g, i) => q.cards[g] === q.ans[i])) finish(true);
+      else if (miss()) { if (tries) got = q.ans.map(a => q.cards.indexOf(a)); finish(false); }
+      else got = [];
+      draw();
+    };
+    Q = {q}; draw();
+  }
+}
+document.addEventListener("keydown", e => {
+  if (!Q || !Q.key || e.ctrlKey || e.metaKey) return;
+  if (/^[0-9.]$/.test(e.key)) Q.key(e.key);
+  else if (e.key === "Backspace") { e.preventDefault(); Q.key("⌫"); }
+  else if (e.key === "Enter" && !(e.target.closest && e.target.closest("button:not(.fld)"))) { e.preventDefault(); Q.key("ok"); }
+});
+
+/* ---------- question makers ---------- */
+/* n with exactly `pl` decimal digits (last one not 0) and a whole part from lo to hi */
+function dec(pl, lo, hi) { let f; do f = ri(1, Math.pow(10, pl) - 1); while (f % 10 === 0); return ri(lo, hi) * 1000 + f * UNIT(-pl); }
+const GEN = {
+  shift() {
+    if (Math.random() < .35) {
+      const up = Math.random() < .5, n = pick([1, 1, 3, 5, 8]) * pick(up ? [1, 10, 100, 1000] : [10, 100, 1000, 10000]), a = up ? n * 10 : n / 10;
+      return {type: "type", ask: `10 times ${up ? "bigger" : "smaller"} than ${num(str(n))} is {0}`, fields: [a],
+        hint: `${up ? "Bigger: move the digit one step LEFT" : "Smaller: move the digit one step RIGHT"}. Which place does it land in?`,
+        why: `The digit moves one step ${up ? "left" : "right"}, so ${str(n)} becomes ${str(a)}.`};
+    }
+    const d = pick([1, 1, 1, 2, 4, 6, 7, 9]), big = d * pick([100, 1000, 10000, 100000]), v = [big, big / 10, big / 100], g = ri(0, 2);
+    let k = 0; const f = v.filter((_, i) => i !== g);
+    return {type: "type", ask: `Each box is 10 times smaller than the one before it. Fill in the chain.<div class="flow" style="margin-top:12px">${v.map((x, i) => i === g ? `<span class="bx">${num(str(x))}</span>` : `{${k++}}`).join("<small>÷ 10</small>")}</div>`, fields: f,
+      hint: g ? "Going backward (left) makes it 10 times BIGGER. Going forward makes it 10 times smaller." : "Move the digit one step right each time. Do you need a zero after the dot?",
+      why: `The chain is ${v.map(x => str(x)).join(" → ")}.`};
+  },
+  value() {
+    const pl = ri(1, 3), n = dec(pl, 1, pick([9, 99, 300])), s = str(n), ok = [];
+    [2, 1, 0, -1, -2, -3].forEach(p => { if (digitAt(n, p) && p >= -pl) ok.push(p); });
+    const p = pick(ok.filter(p => p < 0).concat(ok)), d = digitAt(n, p), dot = s.indexOf("."), i = p >= 0 ? dot - 1 - p : dot - p;
+    const show = num(s, "mid", {[i]: "u"}), v = d * UNIT(p);
+    if (Math.random() < .45) return {type: "choice", ask: `What <b>place</b> is the underlined digit in? ${show}`, opts: ["tens", "ones", "tenths", "hundredths", "thousandths", "hundreds"].filter(x => x === PLACE[p] || x !== (p === 2 ? "tens" : "hundreds")).slice(0, 6), ans: PLACE[p],
+      hint: "Start at the dot. Going right: tenths, hundredths, thousandths. Going left: ones, tens, hundreds.", why: `The ${d} is in the ${PLACE[p]} place. Its value is ${str(v)}.`};
+    return {type: "type", ask: `What is the <b>value</b> of the underlined digit? ${show} {0}`, fields: [v],
+      hint: `The place is ${PLACE[p]}. Keep the ${d} in its spot and turn the other digits into zeros.`, why: `${d} ${PLACE[p]} is ${str(v)}.`};
+  },
+  read() {
+    const pl = ri(1, 3), small = pl > 1 && Math.random() < .5;
+    const n = small ? ri(0, 40) * 1000 + ri(1, 9) * UNIT(-pl) : dec(pl, 0, 60), s = str(n, pl);
+    if (Math.random() < .5) return {type: "type", ask: `Write this number with digits:<br>“${words(s)}” {0}`, fields: [n],
+      hint: `The last word is ${PLACE[-pl]}, so you need ${pl} ${pl > 1 ? "spots" : "spot"} after the dot. ${n < 1000 ? "There's no “and”, so the whole part is 0." : "“And” is the dot."}`, why: `“${words(s)}” is ${s}.`};
+    const [w, f] = s.split("."), a = words(s), alt = new Set();
+    [1, 2, 3].forEach(k => { if (k !== pl) alt.add((+w ? sayWhole(+w) + " and " : "") + sayWhole(+f) + " " + PLACE[-k].slice(0, +f === 1 ? -1 : undefined)); });
+    alt.add(+w ? sayWhole(+w) + " and " + sayWhole(+f) + " " + ["tens", "hundreds", "thousands"][pl - 1] : sayWhole(+f));
+    return {type: "choice", ask: `How do you read ${num(s)} ?`, opts: shuffle([a, ...alt]), ans: a,
+      hint: "Look at the LAST digit. What place is it in?", why: `The last digit is in the ${PLACE[-pl]} place, so it's “${a}”.`};
+  },
+  compare() {
+    if (Math.random() < .4) {
+      const w = ri(0, 9) * 1000, t = ri(1, 8), set = new Set([w + t * 100, w + t * 10, w + t * 100 + ri(1, 9) * 10]);
+      while (set.size < 4) set.add(w + pick([t * 100 + ri(1, 9), (t + 1) * 100, dec(2, 0, 0)]));
+      const down = Math.random() < .35, a = [...set].sort((x, y) => down ? y - x : x - y), m = Math.max(...a.map(x => (str(x).split(".")[1] || "").length));
+      return {type: "order", down, ask: `Tap the numbers in order from <b>${down ? "greatest to least" : "least to greatest"}</b>.`, cards: shuffle(a).map(x => str(x)), ans: a.map(x => str(x)),
+        hint: `Fill in zeros so they all have ${m} digits after the dot, then compare from the left. Start with the ${down ? "greatest" : "least"}.`, why: `With zeros filled in: ${a.map(x => str(x, m)).join(down ? " > " : " < ")}.`};
+    }
+    const w = ri(0, 20) * 1000, t = ri(1, 9), k = ri(0, 3);
+    let [a, b] = k === 0 ? [str(w + t * 100), str(w + ri(1, 99) * 10, 2)] : k === 1 ? [str(w + t * 100, 1), str(w + t * 100, pick([2, 3]))] :
+      k === 2 ? [str(w + t * 100 + ri(1, 9)), str(w + t * 100 + ri(1, 9) * 10)] : [str(w + ri(1, 9) * 10, 2), str(w + ri(1, 9) * 100, 1)];
+    if (Math.random() < .5) [a, b] = [b, a];
+    const A = Math.round(parseFloat(a) * 1000), B = Math.round(parseFloat(b) * 1000), m = Math.max(a.split(".")[1].length, b.split(".")[1].length), g = A < B ? "&lt;" : A > B ? "&gt;" : "=";
+    return {type: "choice", sym: true, ask: `Which sign goes in the middle?<div class="flow" style="margin-top:10px">${num(a, "big")}<span class="bx">?</span>${num(b, "big")}</div>`, opts: ["&lt;", "=", "&gt;"], ans: g,
+      hint: `Give both numbers ${m} digits after the dot by adding zeros at the end. Then compare from the left.`, why: `${str(A, m)} ${g} ${str(B, m)}. ${g === "=" ? "Zeros on the end don't change the value." : ""}`};
+  },
+  round() {
+    const to = pick([0, 1, 1, 2]), pl = Math.min(3, to + ri(1, 2)), U = UNIT(-to);
+    let n = dec(pl, 0, 30);
+    if (to && Math.random() < .2) n = ri(1, 20) * 1000 + (to === 1 ? 900 : 90 + ri(0, 8) * 100) + UNIT(-to - 1) * ri(5, 9);
+    const s = str(n), a = Math.floor(n / U + .5) * U, dot = s.indexOf("."), u = to ? dot + to : dot - 1, nb = digitAt(n, -to - 1), d = digitAt(n, -to);
+    const name = to ? PLACE[-to].slice(0, -1) : "whole number", out = str(a, to);
+    return {type: "type", ask: `Round ${num(s)} to the nearest <b>${name}</b>. {0}`, fields: [a], show: out,
+      hint: `The ${name === "whole number" ? "ones" : PLACE[-to]} digit is ${d}. Its neighbor on the right is ${nb}. Does the ${d} stay or go up?`,
+      why: `The neighbor of the ${d} is ${nb}, so it ${nb < 5 ? "stays" : d === 9 ? "goes up, and 9 rolls over to 10" : "goes up"}. ${num(s, "", {[u]: "u"})} rounds to ${out}.`};
+  }
+};
+
+/* ---------- missions ---------- */
+const MISSIONS = [
+  {id: "m1", k: "shift", ch: 1, name: "Power Shift", skill: "10 times bigger and smaller", about: "The Shifter broke the place value track. Fix each chain."},
+  {id: "m2", k: "value", ch: 2, name: "Digit Detective", skill: "Place and value", about: "Find each digit's place and what it's worth."},
+  {id: "m3", k: "read", ch: 3, name: "Code Reader", skill: "Reading decimals", about: "Switch secret codes between words and digits."},
+  {id: "m4", k: "compare", ch: 4, name: "Line Up!", skill: "Comparing and ordering", about: "Watch out for the longer-is-bigger trap."},
+  {id: "m5", k: "round", ch: 5, name: "Rounding Rescue", skill: "Rounding", about: "Underline, look next door, decide."},
+  {id: "m6", name: "Final Showdown"}];
+const GOAL = 8;
+let view = "learn";
+const progress = () => Object.keys(S.ch).length + Object.keys(S.done).length;
+function addCoins(n) { S.coins += n; save(); chrome(); }
+function chrome() {
+  const p = progress();
+  $("#coins").textContent = S.coins + " dots";
+  $("#rank").textContent = p >= 12 ? "Patrol Captain" : p >= 8 ? "Super Agent" : p >= 4 ? "Agent" : "Rookie";
+  $("#tabs").innerHTML = [{id: "learn", name: "Learn"}, ...MISSIONS].map(m => `<button data-v="${m.id}" aria-pressed="${view === m.id}" class="${m.id === "learn" ? Object.keys(S.ch).length === 6 ? "done" : "" : S.done[m.id] ? "done" : ""}">${m.name}</button>`).join("");
+  $$("#tabs button").forEach(b => b.onclick = () => go(b.dataset.v));
+  const t = $("#tabs [aria-pressed=true]"), bar = $("#tabs"); bar.scrollLeft = t.offsetLeft - (bar.clientWidth - t.offsetWidth) / 2;
+}
+function top_() { const y = $("#main").getBoundingClientRect().top + scrollY; if (scrollY > y) scrollTo({top: y}); }
+function go(v) {
+  view = v; Q = null;
+  if (v === "learn") learn(); else { chrome(); v === "m6" ? showdown() : mission(MISSIONS.find(m => m.id === v)); }
+  top_();
+}
+function goChapter(i) { chap = i; step = 0; go("learn"); }
+function fresh(k, used) { let q, i = 0; do q = GEN[k](); while (used.has(q.ask) && i++ < 30); used.add(q.ask); return q; }
+function mission(m) {
+  let got = 0; const used = new Set();
+  const next = () => {
+    $("#main").innerHTML = `<section class="card"><div class="top"><h2>${m.name}</h2><b>${got} of ${GOAL} fixed</b></div><p>${m.about}</p><div class="gauge"><i style="width:${got / GOAL * 100}%"></i></div><div id="qh"></div><div class="nav"><button class="btn" id="rv">Review this chapter</button><button class="btn pri" id="nx" hidden>Next one</button></div></section>`;
+    $("#rv").onclick = () => goChapter(m.ch);
+    ask($("#qh"), fresh(m.k, used), (first, ok) => {
+      if (ok) { got++; addCoins(first ? 3 : 1); }
+      $(".gauge i").style.width = got / GOAL * 100 + "%"; $(".top b").textContent = `${got} of ${GOAL} fixed`;
+      const nx = $("#nx"); nx.hidden = false;
+      if (got >= GOAL) { S.done[m.id] = true; addCoins(10); nx.textContent = "Mission complete!"; nx.onclick = win; } else nx.onclick = () => { next(); top_(); };
+      nx.scrollIntoView({block: "nearest"});
+    });
+  };
+  const win = () => {
+    const n = MISSIONS[MISSIONS.indexOf(m) + 1];
+    $("#main").innerHTML = `<section class="card"><h2>${m.name}: complete!</h2>${scene(talk("s", "My beautiful mess! You fixed all of it!"), talk("d", `Great work, agent. ${n.id === "m6" ? "Only the Final Showdown is left." : "Ready for the next one?"}`))}<div class="nav"><button class="btn" id="ag">Play again</button><button class="btn pri" id="nm">Next: ${n.name}</button></div></section>`;
+    $("#ag").onclick = () => go(m.id); $("#nm").onclick = () => go(n.id); top_();
+  };
+  next();
+}
+/* the test: 15 questions, three per skill, no hints until the end */
+function showdown(redo) {
+  const sk = MISSIONS.slice(0, 5);
+  if (!redo) {
+    $("#main").innerHTML = `<section class="card"><h2>Final Showdown</h2>${scene(talk("s", "15 questions. No hints. You'll never beat me!"), talk("d", "You've got this. Take your time and use scratch paper. I'll show you every answer at the end."))}${S.best ? `<p>Your best score so far: <b>${S.best} of 15</b></p>` : ""}<div class="nav"><span></span><button class="btn pri" id="st">Start</button></div></section>`;
+    $("#st").onclick = () => { const used = new Set(); run(shuffle(sk.flatMap(m => [0, 1, 2].map(() => ({m, q: fresh(m.k, used)})))), true); };
+  } else run(redo, false);
+  function run(list, real) {
+    let i = 0; const miss = [];
+    const next = () => {
+      $("#main").innerHTML = `<section class="card"><div class="top"><h2>${real ? "Final Showdown" : "Fix the misses"}</h2><b>Question ${i + 1} of ${list.length}</b></div><div class="gauge"><i style="width:${i / list.length * 100}%"></i></div><div id="qh"></div></section>`;
+      ask($("#qh"), list[i].q, (first, ok) => {
+        if (!ok || !first) miss.push(list[i]);
+        i++;
+        const mv = () => { i < list.length ? next() : end(); top_(); };
+        if (real) return setTimeout(() => { if (view === "m6") mv(); }, 250);
+        const b = document.createElement("button"); b.className = "btn pri"; b.textContent = i < list.length ? "Next one" : "Finish"; b.onclick = mv; $("#qh").append(b);
+      }, real ? 0 : 2);
+    };
+    const end = () => {
+      const score = list.length - miss.length;
+      if (real) { S.best = Math.max(S.best, score); if (score >= 12) S.done.m6 = true; addCoins(score * 2); }
+      $("#main").innerHTML = `<section class="card"><h2>${real ? `You got ${score} of ${list.length}` : miss.length ? "Almost there" : "All fixed!"}</h2>
+        ${scene(!miss.length ? talk("s", "Every dot is back where it belongs. I quit!") : talk("d", real && score >= 12 ? "You beat the Shifter! Let's clean up the few that got away." : "Good try, agent. Look over these, then fix the misses."))}
+        ${real ? `<div class="res">${sk.map(m => { const x = 3 - miss.filter(z => z.m === m).length; return `<div><span>${m.skill}</span><span>${x} of 3 ${x < 3 ? `<button class="btn" data-ch="${m.ch}">Review</button>` : ""}</span></div>`; }).join("")}</div>` : ""}
+        ${miss.length ? `<h3>The ones to look at</h3><div class="res">${miss.map(z => `<div><span>${z.q.ask.replace(/\{\d\}/g, '<span class="bx">?</span>')}<br>${z.q.why}</span></div>`).join("")}</div>` : ""}
+        <div class="nav"><button class="btn" id="ag">New test</button>${miss.length ? '<button class="btn pri" id="fx">Fix my misses</button>' : `<a class="btn pri" style="text-decoration:none" href="../index.html">Back to Liv Level Up</a>`}</div></section>`;
+      $$("[data-ch]").forEach(b => b.onclick = () => goChapter(+b.dataset.ch));
+      $("#ag").onclick = () => showdown(); if (miss.length) $("#fx").onclick = () => showdown(miss);
+    };
+    next();
+  }
+}
+chap = Math.max(0, CHAPTERS.findIndex((_, i) => !S.ch[i]));
+learn();
+</script>
+</body>
+</html>
