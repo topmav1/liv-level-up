@@ -176,6 +176,16 @@ const LESSONS = [
     url: "word-dive/index.html",
     about: "Ride the submarine Blue Pickle and learn every Unit B word, word part and Riding Freedom word for Friday's quiz.",
     bits: ["8 story chapters with a picture for every word", "Flash cards with 3 check boxes, just like your study sheet", "Word Builder, sentence writing and a full practice quiz"]
+  },
+  {
+    id: "story-summit",
+    title: "Story Summit",
+    subject: "ELA",
+    color: "#A8570A",
+    icon: "mountain",
+    url: "story-summit/index.html",
+    about: "Every story is a mountain. Find the climax, the resolution and the theme, then write sentences that show a real difference.",
+    bits: ["6 short chapters with a story mountain you can climb", "Build It, Quote Match and Decoder missions", "Write It, plus a Summit Test with a brand-new story"]
   }
 ];
 const COMING = 1; // how many "coming soon" flags to show after the real lessons
@@ -189,6 +199,7 @@ const ICONS = {
   sprout: c => `<path d="M42 44V20" stroke="${c}" stroke-width="6" stroke-linecap="round"/><path d="M42 26c-14 0-20-8-20-18 12 0 20 6 20 18zM42 30c12 0 18-8 18-16-10 0-18 6-18 16z" fill="#fff" stroke="${c}" stroke-width="4" stroke-linejoin="round"/><path d="M12 44h60" stroke="${c}" stroke-width="5" stroke-linecap="round"/><path d="M42 44v26M42 52l-14 14M42 52l14 14M42 60l-8 14M42 60l8 14" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`,
   pencil: c => `<path d="M58 10l16 16-40 40-20 4 4-20z" fill="#fff" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><path d="M50 18l16 16M18 50l16 16" stroke="${c}" stroke-width="4"/><path d="M14 70l4-20 16 16z" fill="${c}"/><path d="M68 52l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FFC93C"/>`,
   submarine: c => `<path d="M34 32V20h10v-8h8v20" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><ellipse cx="45" cy="48" rx="31" ry="17" fill="#fff" stroke="${c}" stroke-width="5"/><circle cx="33" cy="47" r="5" fill="${c}"/><circle cx="48" cy="47" r="5" fill="${c}"/><circle cx="63" cy="47" r="5" fill="${c}"/><path d="M14 48H7M7 39v18" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`,
+  mountain: c => `<path d="M8 70L36 24l14 22 8-10 18 34z" fill="#fff" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><path d="M36 24l-10 17 7 4 5-5 6 5 4-3z" fill="${c}"/><path d="M36 24V8" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M37 8h16l-5 5 5 5H37z" fill="#FFC93C"/>`,
   compass: c => `<circle cx="42" cy="42" r="32" fill="#fff" stroke="${c}" stroke-width="6"/><path d="M42 16l8 26-8 26-8-26z" fill="${c}"/><path d="M42 42l8 0-8 26-8-26z" fill="#fff" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><circle cx="42" cy="42" r="4" fill="#fff" stroke="${c}" stroke-width="3"/>`,
   question: c => `<circle cx="42" cy="42" r="32" fill="#fff" stroke="${c}" stroke-width="6"/><text x="42" y="56" font-size="40" font-family="Fredoka,sans-serif" font-weight="700" text-anchor="middle" fill="${c}">?</text>`
 };
