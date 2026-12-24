@@ -6,6 +6,7 @@ A kid-friendly website with Liv's lessons. Open `index.html` (the trail map), pi
 - `word-detective/`: Word Detective Academy (vocabulary)
 - `explorers-quest/`: Explorer's Quest (social studies), with narrated chapter videos in `videos/`
 - `grammar-glow-up/`: Grammar Glow-Up (ELA grammar and vocab review)
+- `dot-patrol/`: Dot Patrol (math: decimal point, place value, reading, comparing and rounding decimals)
 
 ## Adding a lesson
 
