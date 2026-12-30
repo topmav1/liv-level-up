@@ -196,6 +196,16 @@ const LESSONS = [
     url: "dot-patrol/index.html",
     about: "Stop the Shifter! Learn what the decimal point does, then read, compare and round decimals like a pro.",
     bits: ["6 comic chapters you can slide, zoom and build", "5 missions: chains, place value, codes, ordering and rounding", "A 15-question Final Showdown that shows what to review"]
+  },
+  {
+    id: "bereshit-journey",
+    title: "Bereshit Journey",
+    subject: "Chumash",
+    color: "#1B4F9C",
+    icon: "tent",
+    url: "bereshit-journey/index.html",
+    about: "Get ready for the Sefer Bereshit exam: families, ages, who said it, places and lessons, just like the review sheets.",
+    bits: ["12 study sections with a family tree and memory tricks", "Hide the answers and test yourself", "Section quizzes, a practice exam and redo your misses"]
   }
 ];
 const COMING = 1; // how many "coming soon" flags to show after the real lessons
@@ -211,6 +221,7 @@ const ICONS = {
   submarine: c => `<path d="M34 32V20h10v-8h8v20" fill="none" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><ellipse cx="45" cy="48" rx="31" ry="17" fill="#fff" stroke="${c}" stroke-width="5"/><circle cx="33" cy="47" r="5" fill="${c}"/><circle cx="48" cy="47" r="5" fill="${c}"/><circle cx="63" cy="47" r="5" fill="${c}"/><path d="M14 48H7M7 39v18" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`,
   mountain: c => `<path d="M8 70L36 24l14 22 8-10 18 34z" fill="#fff" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><path d="M36 24l-10 17 7 4 5-5 6 5 4-3z" fill="${c}"/><path d="M36 24V8" stroke="${c}" stroke-width="4" stroke-linecap="round"/><path d="M37 8h16l-5 5 5 5H37z" fill="#FFC93C"/>`,
   dot: c => `<path d="M20 48L12 74l30-10 30 10-8-26z" fill="${c}"/><circle cx="42" cy="38" r="26" fill="#FFC93C" stroke="${c}" stroke-width="5"/><path d="M18 32q24-9 48 0v7q-10 9-21 2h-6q-11 7-21-2z" fill="${c}"/><circle cx="32" cy="35" r="4" fill="#fff"/><circle cx="52" cy="35" r="4" fill="#fff"/><path d="M34 51q8 7 16 0" fill="none" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`,
+  tent: c => `<path d="M10 70L42 22l32 48z" fill="#fff" stroke="${c}" stroke-width="5" stroke-linejoin="round"/><path d="M42 38L30 70h24z" fill="${c}"/><path d="M42 22V10" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="66" cy="18" r="7" fill="#FFC93C"/>`,
   compass: c => `<circle cx="42" cy="42" r="32" fill="#fff" stroke="${c}" stroke-width="6"/><path d="M42 16l8 26-8 26-8-26z" fill="${c}"/><path d="M42 42l8 0-8 26-8-26z" fill="#fff" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><circle cx="42" cy="42" r="4" fill="#fff" stroke="${c}" stroke-width="3"/>`,
   question: c => `<circle cx="42" cy="42" r="32" fill="#fff" stroke="${c}" stroke-width="6"/><text x="42" y="56" font-size="40" font-family="Fredoka,sans-serif" font-weight="700" text-anchor="middle" fill="${c}">?</text>`
 };

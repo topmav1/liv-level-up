@@ -7,6 +7,7 @@ A kid-friendly website with Liv's lessons. Open `index.html` (the trail map), pi
 - `explorers-quest/`: Explorer's Quest (social studies), with narrated chapter videos in `videos/`
 - `grammar-glow-up/`: Grammar Glow-Up (ELA grammar and vocab review)
 - `dot-patrol/`: Dot Patrol (math: decimal point, place value, reading, comparing and rounding decimals)
+- `bereshit-journey/`: Bereshit Journey (Chumash: Sefer Bereshit exam review)
 
 ## Adding a lesson
 
