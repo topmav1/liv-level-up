@@ -153,7 +153,7 @@ const ITEMS = [
 // 1 Family
 {s:1,n:"א",q:"בְּנֵי אָדָם",e:"children of Adam",a:"קַיִן, הֶבֶל, שֵׁת",b:"Kayin, Hevel, Shet",g:"f3"},
 {s:1,n:"ב",q:"אֵשֶׁת נֹחַ",e:"wife of Noach",a:"נַעֲמָה",b:"Naamah",g:"fw",y:"Her name is from Rashi."},
-{s:1,n:"ג",q:"בְּנֵי נֹחַ",e:"children of Noach",a:"שֵׁם, חָם, יֶפֶת",b:"Shem, Cham, Yefet",g:"f3"},
+{s:1,n:"ג",k:"h",q:"בְּנֵי הָרָן",e:"children of Haran",a:"לוֹט, מִלְכָּה, יִסְכָּה",b:"Lot, Milcah, Yiscah",g:"f3",y:"Haran was Avraham's brother. Rashi says Yiscah is Sarah. Milcah married Nachor."},
 {s:1,n:"ד",q:"בְּנֵי תֶּרַח",e:"children of Terach",a:"אַבְרָהָם, נָחוֹר, הָרָן",b:"Avraham, Nachor, Haran",g:"f3"},
 {s:1,n:"ה",q:"בְּנֵי לֵוִי",e:"children of Levi",a:"גֵּרְשׁוֹן, קְהָת, מְרָרִי",b:"Gershon, Kehat, Merari",g:"f3"},
 {s:1,n:"ו",q:"אֵם יִשְׁמָעֵאל",e:"mother of Yishmael",a:"הָגָר",b:"Hagar",g:"fw"},
@@ -189,7 +189,7 @@ const ITEMS = [
 {s:2,n:"ח",q:"מָכַר אֶת מְעָרַת הַמַּכְפֵּלָה לְאַבְרָהָם אָבִינוּ",e:"sold Me'arat HaMachpelah to Avraham",a:"עֶפְרוֹן",b:"Efron",g:"who"},
 {s:2,n:"ט",q:"נֶאֱסַר בְּמִצְרַיִם",e:"was put in jail in Egypt",a:"יוֹסֵף",b:"Yosef",g:"who",x:["י"],y:"Shimon was also locked up in Egypt, when the brothers came for food."},
 {s:2,n:"י",q:"סִפֵּר לְפַרְעֹה שֶׁיּוֹסֵף פּוֹתֵר חֲלוֹמוֹת",e:"told Pharaoh that Yosef interprets dreams",a:"שַׂר הַמַּשְׁקִים",b:"the chief butler",g:"who",x:["ט"]},
-{s:2,n:"יא",q:"הָעַמִּים שֶׁיָּצְאוּ מִלּוֹט",e:"the nations that came from Lot",a:"עַמּוֹן וּמוֹאָב",b:"Ammon and Moav",w:[["עֲמָלֵק וֶאֱדוֹם","Amalek and Edom"],["יִשְׁמָעֵאל וּמִדְיָן","Yishmael and Midyan"],["מִצְרַיִם וּכְנַעַן","Egypt and Canaan"]]},
+{s:2,n:"יא",d:1,q:"הָעַמִּים שֶׁיָּצְאוּ מִלּוֹט",e:"the nations that came from Lot",a:"עַמּוֹן וּמוֹאָב",b:"Ammon and Moav",w:[["עֲמָלֵק וֶאֱדוֹם","Amalek and Edom"],["יִשְׁמָעֵאל וּמִדְיָן","Yishmael and Midyan"],["מִצְרַיִם וּכְנַעַן","Egypt and Canaan"]]},
 {s:2,n:"יב",q:"נוֹלְדָה בֵּין הַחוֹמוֹת",e:"was born between the walls, at the border of Egypt",a:"יוֹכֶבֶד",b:"Yocheved",g:"whof",y:"She is person number 70 who came to Egypt. Later she was Moshe's mother."},
 {s:2,n:"יג",q:"תִּקֵּן זְמַן תְּפִלַּת מִנְחָה",e:"established Minchah",a:"יִצְחָק",b:"Yitzchak",w:[["אַבְרָהָם","Avraham"],["יַעֲקֹב","Yaakov"],["יוֹסֵף","Yosef"]],y:"He was praying in the field toward evening when Rivka arrived."},
 {s:2,n:"יד",q:"עֶבֶד נֶאֱמָן לְאַבְרָהָם אָבִינוּ",e:"Avraham's trustworthy servant",a:"אֱלִיעֶזֶר",b:"Eliezer",g:"who"},
@@ -381,7 +381,7 @@ const view=v=>{for(const x of ["study","home","quiz"])$(x).hidden=x!==v;$("t-stu
   const y=document.querySelector(".tabs").offsetTop;if(scrollY>y)scrollTo(0,y)};
 const g=(rows)=>`<div class="gen">${rows.map(([a,b,h])=>`<div class="${h?"hi":""}">${a}${b?`<small>${b}</small>`:""}</div>`).join("")}</div>`;
 const EXTRA={
- 1:[["The family line",g([["Adam + Chava","Kayin, Hevel, Shet"],["Noach + Naamah","Shem, Cham, Yefet"],["Terach","Avraham, Nachor, Haran"],["Avraham + Sarah","Yitzchak",1],["Avraham + Hagar","Yishmael"],["Betuel","Lavan, Rivka"],["Yitzchak + Rivka","Yaakov, Eisav",1],["Eisav","son Elifaz, grandson Amalek"],["Lavan","Rachel, Leah"]])],
+ 1:[["The family line",g([["Adam + Chava","Kayin, Hevel, Shet"],["Noach + Naamah","Shem, Cham, Yefet"],["Terach","Avraham, Nachor, Haran"],["Haran","Lot, Milcah, Yiscah"],["Nachor + Milcah","Betuel"],["Avraham + Sarah","Yitzchak",1],["Avraham + Hagar","Yishmael"],["Betuel","Lavan, Rivka"],["Yitzchak + Rivka","Yaakov, Eisav",1],["Eisav","son Elifaz, grandson Amalek"],["Lavan","Rachel, Leah"]])],
   ["Yaakov's family",g([["Leah","Reuven, Shimon, Levi, Yehuda, Yissachar, Zevulun, Dina",1],["Rachel","Yosef, Binyamin",1],["Bilhah, Rachel's maid","Dan, Naftali"],["Zilpah, Leah's maid","Gad, Asher"],["Levi","Gershon, Kehat, Merari"],["Yehuda + Tamar","Peretz, Zerach"],["Yosef + Osnat","Menashe, Efraim"]])]],
  3:[["How long they lived",`<div class="bars">${[["Yitzchak",180],["Avraham",175],["Yaakov",147],["Sarah",127],["Yosef",110]].map(([n,y])=>`<div>${n}<i style="width:${y/1.8}%">${y}</i></div>`).join("")}</div>`]],
  5:[["The 6 days",`<div class="days"><div>1<small>light</small></div><div>2<small>sky, water</small></div><div>3<small>land, plants</small></div><div>4<small>sun, moon, stars</small></div><div>5<small>birds, fish</small></div><div>6<small>animals, people</small></div></div>`]]
