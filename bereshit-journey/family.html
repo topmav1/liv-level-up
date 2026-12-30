@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bereshit Family Reunion</title>
+<meta name="claude:search" content="An interactive talking cartoon for learning the families in Sefer Bereshit. Characters such as Adam, Noach and Rivka pop in and introduce their families in 14 short scenes. The player is the photographer, puts Hebrew name tags back on, fills in exam blanks and collects family photos in an album, then plays a knock-knock review game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Noto+Serif+Hebrew:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14233B;--deep:#12305F;--blue:#1B4F9C;--sun:#FFC83D;--coral:#D9482F;--good:#17724A;--goodbg:#D9F2E4;--bad:#B3263A;--d:"Fredoka","Trebuchet MS",sans-serif;--b:"Nunito","Segoe UI",sans-serif;--h:"Noto Serif Hebrew","Times New Roman",serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#8CCBEF;color:var(--ink);font:700 17px/1.4 var(--b);overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{font-family:var(--d);line-height:1.1}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:4px solid var(--coral);outline-offset:2px}
+.he{font-family:var(--h);direction:rtl;unicode-bidi:isolate}
+main{max-width:1000px;margin:0 auto;padding:14px 14px 40px;display:grid;gap:12px}
+.btn{border:0;background:var(--blue);color:#fff;border-radius:14px;padding:10px 20px;min-height:50px;font:600 1.1rem var(--d)}
+.btn.c{background:var(--coral)}.btn.w{background:#fff;color:var(--blue)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.row.m{justify-content:center}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.top h2{font-size:1.35rem;color:var(--deep);flex:1;text-align:center}
+.top .btn{min-height:44px;padding:6px 14px;font-size:1rem}
+.stage{position:relative;border-radius:22px;overflow:hidden;background:#BDE3F7;min-height:min(56vh,470px);display:flex;flex-direction:column;border:5px solid #fff}
+.stage>svg.bg{position:absolute;inset:0;width:100%;height:100%}
+.bub{position:relative;margin:12px 12px 0;background:#fff;border-radius:18px;padding:12px 16px;min-height:78px;font-size:1.12rem;z-index:3}
+.bub b{display:block;font:600 1rem var(--d);color:var(--coral)}
+.cast{position:relative;flex:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:2px 4px;padding:10px 6px 10px;z-index:2}
+.ch{flex:0 0 auto;width:calc(100%/var(--n,5) - 5px);max-width:150px;border:0;background:none;padding:0;display:grid;justify-items:center;transition:transform .25s,filter .25s;transform-origin:50% 100%}
+.ch svg{width:100%;height:auto;display:block;overflow:visible}
+.ch.pop{animation:pop .55s cubic-bezier(.3,1.7,.5,1)}
+.ch.talk{transform:scale(1.13);z-index:2}.ch.talk .bod{animation:bob .45s infinite alternate ease-in-out}
+.ch.talk .mo{animation:mouth .19s infinite alternate}.ch.talk .arm{animation:wave .5s infinite alternate}
+.cast.dim .ch:not(.talk){filter:saturate(.55) brightness(.93)}
+.ch .eye{animation:blink 4.2s infinite}.ch .bod{transform-origin:60px 200px}.mo{transform-origin:60px 71px}.arm{transform-origin:86px 108px}.eye{transform-origin:60px 54px}
+.ch.no{animation:no .35s}.ch.yes{animation:jump .5s}
+.nm{background:#fff;border-radius:10px;padding:1px 9px;margin-top:-6px;position:relative;text-align:center;line-height:1.25;min-height:30px;min-width:46px;font-size:.88rem}
+.nm .he{display:block;font-size:1.08rem;color:var(--blue)}.nm.q{background:var(--sun);font:700 1.3rem var(--d)}
+@keyframes pop{0%{transform:translateY(120%) scale(.6)}100%{transform:none}}@keyframes bob{to{transform:translateY(-5px) rotate(1.5deg)}}
+@keyframes mouth{0%{transform:scaleY(.35)}100%{transform:scaleY(1.25)}}@keyframes wave{0%{transform:rotate(-8deg)}100%{transform:rotate(-42deg)}}
+@keyframes blink{0%,95%,100%{transform:none}97.5%{transform:scaleY(.08)}}@keyframes no{25%{transform:translateX(-9px)}75%{transform:translateX(9px)}}@keyframes jump{40%{transform:translateY(-26px)}}
+@keyframes flash{0%{opacity:1}100%{opacity:0}}@keyframes fall{to{transform:translateY(520px) rotate(500deg)}}
+.flash{position:absolute;inset:0;background:#fff;z-index:9;animation:flash .7s forwards;pointer-events:none}
+.conf{position:absolute;top:-16px;width:11px;height:16px;border-radius:3px;z-index:8;animation:fall 1.7s ease-in forwards;pointer-events:none}
+.tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tags button{border:3px solid var(--blue);background:#fff;border-radius:14px;padding:4px 18px;min-height:60px;min-width:104px;font-size:.95rem}
+.tags .he{display:block;font-size:1.4rem;color:var(--blue);line-height:1.35}
+.tags button.bad{border-color:var(--bad);animation:no .35s}.tags button.used{visibility:hidden}
+.line{background:#fff;border-radius:18px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;direction:rtl;justify-content:center}
+.line .he{font-size:1.5rem}.line small{direction:ltr;width:100%;text-align:center;font-size:.98rem}
+.slot{min-width:104px;min-height:52px;border-bottom:4px solid var(--ink);display:grid;place-items:center;font-family:var(--h);font-size:1.4rem}
+.slot.ok{background:var(--goodbg);border-color:var(--good);border-radius:10px 10px 0 0}
+.help{text-align:center;min-height:26px;color:var(--deep);font-size:1.05rem}
+.album{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.album button{border:0;background:#fff;border-radius:6px;padding:8px 8px 10px;text-align:center;display:grid;gap:6px;box-shadow:0 3px 0 #5E9FC4;font-size:.98rem;align-content:start}
+.pic{height:96px;background:#C5D3DE;border-radius:3px;overflow:hidden;display:flex;justify-content:center;align-items:flex-end;font:600 2.2rem var(--d);color:#6C8296}
+.pic.got{background:#BDE3F7}.pic svg{width:36%;max-width:52px;margin:0 -5px;height:auto}
+.pic:not(.got){align-items:center}
+.hero{display:grid;gap:10px;text-align:center;justify-items:center}.hero h1{font-size:clamp(2rem,7vw,3.1rem);color:var(--deep)}
+.hero p{max-width:52ch}.hero .cast{width:100%;max-width:640px;padding:0}
+a{color:var(--deep)}
+.door{width:150px;height:210px;background:#8A5327;border:8px solid #5F3515;border-radius:12px 12px 0 0;align-self:flex-end;animation:no .35s 3}
+@media(max-width:560px){.stage{min-height:400px}.stage.sm{min-height:250px}.slot{min-width:78px;font-size:1.2rem}.line .he{font-size:1.3rem}.bub{font-size:1.02rem}.nm{font-size:.78rem;padding:1px 5px}.nm .he{font-size:.98rem}.album{grid-template-columns:repeat(2,minmax(0,1fr))}.tags button{min-width:88px;padding:4px 10px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<nav style="background:#1d2b4f;padding:8px 14px"><a id="trail-home" href="../index.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 2px;color:#fff;font:700 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Liv Level Up</a></nav>
+
+<main id="home">
+  <div class="hero"><h1>The Bereshit Family Reunion</h1>
+    <div class="cast" id="hc" style="--n:5;flex-wrap:nowrap"></div>
+    <p>Everyone from Bereshit is coming, and you are the photographer. Meet the families, fix their name tags, and fill your photo album.</p>
+    <div class="row m"><button class="btn c" id="go"></button><button class="btn" id="knock">Knock knock game</button></div>
+    <p id="count"></p></div>
+  <div class="album" id="album"></div>
+  <p style="text-align:center"><a href="index.html">Back to all the Bereshit stops</a></p>
+</main>
+<main id="play" hidden>
+  <div class="top"><button class="btn w" id="quit">Album</button><h2 id="title"></h2><button class="btn w" id="snd" aria-pressed="true">Sound on</button></div>
+  <div class="stage" id="stage"><svg class="bg" id="bg" viewBox="0 0 800 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><div class="bub" id="bub" aria-live="polite"></div><div class="cast" id="cast"></div></div>
+  <div id="line" class="line" hidden></div>
+  <p class="help" id="help"></p>
+  <div class="tags" id="tags"></div>
+  <div class="row m" id="ctl"></div>
+</main>
+<audio id="au" preload="auto"></audio>
+<script>
+// Every item on the review sheets (pages 64-75).
+// s section, n letter on the sheet, q/e question Hebrew/English, a/b answer Hebrew/English, y memory help,
+// w wrong choices [Hebrew, English], g answer pool, x letters whose answers must not be offered as wrong, d dot beside it on the sheet
+const SECTIONS = [
+ {id:1,he:"מִשְׁפָּחוֹת",en:"Family",tip:"Read the first word carefully. בְּנֵי = children of, אֵשֶׁת = wife of, אֵם = mother, אָב = father, שִׁפְחָה = maidservant, בֶּן בְּנוֹ = grandson, בָּנוֹת = daughters."},
+ {id:2,he:"מִי?",en:"Who?",tip:"Say the name out loud before you look."},
+ {id:3,he:"כַּמָּה?",en:"How many?",tip:"Learn the ages as a countdown: Yitzchak 180, Avraham 175, Yaakov 147, Sarah 127, Yosef 110."},
+ {id:4,he:"בֶּן / בַּת כַּמָּה?",en:"How old?",tip:"Section 3 asks how long they lived. This one asks how old they were when it happened."},
+ {id:5,he:"מָה ה׳ בָּרָא בְּכָל יוֹם",en:"What Hashem created each day",tip:"Days 1, 2, 3 make the places. Days 4, 5, 6 fill them: 1 light and 4 sun, 2 sky and 5 birds and fish, 3 land and 6 animals and people."},
+ {id:6,he:"כִּתְבוּ",en:"Write it",tip:"These are the long answers. Copy each one once on paper tonight, then again from memory."},
+ {id:7,he:"מִי אָמַר אֶל מִי",en:"Who said to whom?",tip:"The first blank is the speaker. The second blank, after אֶל, is the listener."},
+ {id:8,he:"עַל מִי נֶאֱמַר?",en:"Who is it about?",tip:"This is not who said it. It is who the words describe."},
+ {id:9,he:"מַלְּאוּ",en:"Fill in the blank",tip:"Many of these ask why. Find the word כִּי, which means because."},
+ {id:10,he:"חֵטְא / עֹנֶשׁ",en:"Sin and punishment",tip:"חֵטְא = what they did wrong. עֹנֶשׁ = what happened to them because of it."},
+ {id:11,he:"אֵיפֹה?",en:"Where?",tip:"Picture each place with one thing in it: a ladder in Beit El, an ark on Ararat."},
+ {id:12,he:"מַהוּ הַלִּמּוּד הֶחָשׁוּב?",en:"What do we learn from it?",tip:"Learn the short Hebrew name of the lesson, then one sentence to explain it."},
+ {id:13,he:"עַמּוּד 64",en:"Page 64 extras",tip:"This page came just before the review. The three numbers on it are also in section 3."}
+];
+const ITEMS = [
+// 1 Family
+{s:1,n:"א",q:"בְּנֵי אָדָם",e:"children of Adam",a:"קַיִן, הֶבֶל, שֵׁת",b:"Kayin, Hevel, Shet",g:"f3"},
+{s:1,n:"ב",q:"אֵשֶׁת נֹחַ",e:"wife of Noach",a:"נַעֲמָה",b:"Naamah",g:"fw",y:"Her name is from Rashi."},
+{s:1,n:"ג",k:"h",q:"בְּנֵי הָרָן",e:"children of Haran",a:"לוֹט, מִלְכָּה, יִסְכָּה",b:"Lot, Milcah, Yiscah",g:"f3",y:"Haran was Avraham's brother. Rashi says Yiscah is Sarah. Milcah married Nachor."},
+{s:1,n:"ד",q:"בְּנֵי תֶּרַח",e:"children of Terach",a:"אַבְרָהָם, נָחוֹר, הָרָן",b:"Avraham, Nachor, Haran",g:"f3"},
+{s:1,n:"ה",q:"בְּנֵי לֵוִי",e:"children of Levi",a:"גֵּרְשׁוֹן, קְהָת, מְרָרִי",b:"Gershon, Kehat, Merari",g:"f3"},
+{s:1,n:"ו",q:"אֵם יִשְׁמָעֵאל",e:"mother of Yishmael",a:"הָגָר",b:"Hagar",g:"fw"},
+{s:1,n:"ז",d:1,q:"בְּנֵי יְהוּדָה וְתָמָר",e:"children of Yehuda and Tamar",a:"פֶּרֶץ, זֶרַח",b:"Peretz, Zerach",g:"f2",y:"They were twins. David HaMelech comes from Peretz."},
+{s:1,n:"ח",q:"אִמָּהוֹת",e:"the mothers",a:"שָׂרָה, רִבְקָה, רָחֵל, לֵאָה",b:"Sarah, Rivka, Rachel, Leah",w:[["שָׂרָה, רִבְקָה, בִּלְהָה, זִלְפָּה","Sarah, Rivka, Bilhah, Zilpah"],["חַוָּה, שָׂרָה, רָחֵל, לֵאָה","Chava, Sarah, Rachel, Leah"],["שָׂרָה, הָגָר, רָחֵל, לֵאָה","Sarah, Hagar, Rachel, Leah"]]},
+{s:1,n:"ט",q:"שִׁפְחַת רָחֵל",e:"maidservant of Rachel",a:"בִּלְהָה",b:"Bilhah",g:"fw"},
+{s:1,n:"י",q:"שִׁפְחַת לֵאָה",e:"maidservant of Leah",a:"זִלְפָּה",b:"Zilpah",g:"fw"},
+{s:1,n:"יא",q:"שִׁפְחַת שָׂרָה",e:"maidservant of Sarah",a:"הָגָר",b:"Hagar",g:"fw"},
+{s:1,n:"יב",q:"אָב שֶׁל רִבְקָה",e:"father of Rivka",a:"בְּתוּאֵל",b:"Betuel",w:[["לָבָן","Lavan"],["נָחוֹר","Nachor"],["תֶּרַח","Terach"]],y:"Lavan is her brother, not her father."},
+{s:1,n:"יג",q:"בְּנֵי בְּתוּאֵל",e:"children of Betuel",a:"לָבָן, רִבְקָה",b:"Lavan, Rivka",g:"f2"},
+{s:1,n:"יד",q:"אֵשֶׁת אָדָם הָרִאשׁוֹן",e:"wife of Adam",a:"חַוָּה",b:"Chava",g:"fw"},
+{s:1,n:"טו",q:"בְּנוֹת לָבָן",e:"daughters of Lavan",a:"רָחֵל, לֵאָה",b:"Rachel, Leah",g:"f2"},
+{s:1,n:"טז",q:"הָאֵם שֶׁל דִּינָה",e:"the mother of Dina",a:"לֵאָה",b:"Leah",g:"fw"},
+{s:1,n:"יז",q:"בְּנֵי זִלְפָּה",e:"children of Zilpah",a:"גָּד, אָשֵׁר",b:"Gad, Asher",g:"f2"},
+{s:1,n:"יח",q:"בֶּן בְּנוֹ שֶׁל עֵשָׂו",e:"grandson of Eisav",a:"עֲמָלֵק",b:"Amalek",w:[["אֱלִיפַז","Elifaz"],["יִשְׁמָעֵאל","Yishmael"],["לָבָן","Lavan"]],y:"Eisav, then Elifaz, then Amalek."},
+{s:1,n:"יט",q:"בְּנֵי בִּלְהָה",e:"children of Bilhah",a:"דָּן, נַפְתָּלִי",b:"Dan, Naftali",g:"f2"},
+{s:1,n:"כ",q:"אֵשֶׁת יוֹסֵף",e:"wife of Yosef",a:"אָסְנַת",b:"Osnat",g:"fw"},
+{s:1,n:"כא",q:"נְשֵׁי יַעֲקֹב",e:"wives of Yaakov",a:"רָחֵל, לֵאָה",b:"Rachel, Leah",g:"f2",y:"There are two blanks, so write Rachel and Leah. Bilhah and Zilpah were the maidservants he also married."},
+{s:1,n:"כב",q:"בְּנֵי יוֹסֵף",e:"children of Yosef",a:"מְנַשֶּׁה, אֶפְרַיִם",b:"Menashe, Efraim",g:"f2"},
+{s:1,n:"כג",q:"בְּנֵי יִצְחָק",e:"children of Yitzchak",a:"יַעֲקֹב, עֵשָׂו",b:"Yaakov, Eisav",g:"f2"},
+{s:1,n:"כד",q:"בְּנֵי אַבְרָהָם",e:"children of Avraham",a:"יִצְחָק, יִשְׁמָעֵאל",b:"Yitzchak, Yishmael",g:"f2"},
+{s:1,n:"כה",q:"בְּנֵי רָחֵל",e:"children of Rachel",a:"יוֹסֵף, בִּנְיָמִין",b:"Yosef, Binyamin",g:"f2"},
+{s:1,n:"כו",q:"בֵּן שֶׁל עֵשָׂו",e:"a son of Eisav",a:"אֱלִיפַז",b:"Elifaz",w:[["עֲמָלֵק","Amalek"],["בְּתוּאֵל","Betuel"],["זֶרַח","Zerach"]],y:"Elifaz is the son. Amalek is the grandson."},
+{s:1,n:"כז",q:"אָבוֹת",e:"the fathers",a:"אַבְרָהָם, יִצְחָק, יַעֲקֹב",b:"Avraham, Yitzchak, Yaakov",g:"f3"},
+// 2 Who
+{s:2,n:"א",q:"יָצָא עִם אַבְרָהָם לְהִלָּחֵם נֶגֶד ד׳ מְלָכִים",e:"went out with Avraham to fight the 4 kings",a:"אֱלִיעֶזֶר",b:"Eliezer",g:"who",y:"The pasuk says 318 men. Rashi: that was Eliezer alone, because his name adds up to 318."},
+{s:2,n:"ב",q:"בִּשְּׂרָה לְיַעֲקֹב שֶׁיּוֹסֵף חַי",e:"told Yaakov that Yosef is alive",a:"סֶרַח בַּת אָשֵׁר",b:"Serach bat Asher",g:"whof",y:"From the midrash. She was Yaakov's granddaughter."},
+{s:2,n:"ג",q:"יָעַץ לְהַשְׁלִיךְ אֶת יוֹסֵף אֶל הַבּוֹר",e:"suggested throwing Yosef into the pit",a:"רְאוּבֵן",b:"Reuven",w:[["יְהוּדָה","Yehuda"],["בִּנְיָמִין","Binyamin"],["אֱלִיעֶזֶר","Eliezer"]],y:"Reuven planned to come back and save him. Yehuda is the one who said to sell him."},
+{s:2,n:"ד",q:"מֶלֶךְ שֶׁלָּקַח אֶת שָׂרָה לְאַרְמוֹנוֹ",e:"king who took Sarah to his palace",a:"פַּרְעֹה",b:"Pharaoh",g:"who",y:"Avimelech, king of Gerar, also took her, so he is a correct answer too."},
+{s:2,n:"ה",q:"מֵינֶקֶת רִבְקָה",e:"Rivka's nurse",a:"דְּבוֹרָה",b:"Devorah",g:"whof"},
+{s:2,n:"ו",q:"הָרַג אֶת הֶבֶל",e:"killed Hevel",a:"קַיִן",b:"Kayin",g:"who"},
+{s:2,n:"ז",q:"תִּקֵּן זְמַן תְּפִלַּת עַרְבִית",e:"established Arvit",a:"יַעֲקֹב",b:"Yaakov",w:[["אַבְרָהָם","Avraham"],["יִצְחָק","Yitzchak"],["יוֹסֵף","Yosef"]],y:"The order of the avot is the order of the day: Avraham morning, Yitzchak afternoon, Yaakov night."},
+{s:2,n:"ח",q:"מָכַר אֶת מְעָרַת הַמַּכְפֵּלָה לְאַבְרָהָם אָבִינוּ",e:"sold Me'arat HaMachpelah to Avraham",a:"עֶפְרוֹן",b:"Efron",g:"who"},
+{s:2,n:"ט",q:"נֶאֱסַר בְּמִצְרַיִם",e:"was put in jail in Egypt",a:"יוֹסֵף",b:"Yosef",g:"who",x:["י"],y:"Shimon was also locked up in Egypt, when the brothers came for food."},
+{s:2,n:"י",q:"סִפֵּר לְפַרְעֹה שֶׁיּוֹסֵף פּוֹתֵר חֲלוֹמוֹת",e:"told Pharaoh that Yosef interprets dreams",a:"שַׂר הַמַּשְׁקִים",b:"the chief butler",g:"who",x:["ט"]},
+{s:2,n:"יא",d:1,q:"הָעַמִּים שֶׁיָּצְאוּ מִלּוֹט",e:"the nations that came from Lot",a:"עַמּוֹן וּמוֹאָב",b:"Ammon and Moav",w:[["עֲמָלֵק וֶאֱדוֹם","Amalek and Edom"],["יִשְׁמָעֵאל וּמִדְיָן","Yishmael and Midyan"],["מִצְרַיִם וּכְנַעַן","Egypt and Canaan"]]},
+{s:2,n:"יב",q:"נוֹלְדָה בֵּין הַחוֹמוֹת",e:"was born between the walls, at the border of Egypt",a:"יוֹכֶבֶד",b:"Yocheved",g:"whof",y:"She is person number 70 who came to Egypt. Later she was Moshe's mother."},
+{s:2,n:"יג",q:"תִּקֵּן זְמַן תְּפִלַּת מִנְחָה",e:"established Minchah",a:"יִצְחָק",b:"Yitzchak",w:[["אַבְרָהָם","Avraham"],["יַעֲקֹב","Yaakov"],["יוֹסֵף","Yosef"]],y:"He was praying in the field toward evening when Rivka arrived."},
+{s:2,n:"יד",q:"עֶבֶד נֶאֱמָן לְאַבְרָהָם אָבִינוּ",e:"Avraham's trustworthy servant",a:"אֱלִיעֶזֶר",b:"Eliezer",g:"who"},
+{s:2,n:"טו",q:"קָנוּ אֶת יוֹסֵף",e:"bought Yosef",a:"הַיִּשְׁמְעֵאלִים",b:"the Yishmaelim",w:[["הַפְּלִשְׁתִּים","the Plishtim"],["אַנְשֵׁי סְדוֹם","the people of Sedom"],["בְּנֵי חֵת","the children of Chet"]],y:"They paid 20 pieces of silver."},
+{s:2,n:"טז",q:"תִּקֵּן זְמַן תְּפִלַּת שַׁחֲרִית",e:"established Shacharit",a:"אַבְרָהָם",b:"Avraham",w:[["יִצְחָק","Yitzchak"],["יַעֲקֹב","Yaakov"],["יוֹסֵף","Yosef"]],y:"Avraham woke up early in the morning."},
+{s:2,n:"כ",q:"נִבְרְאָה מִצֶּלַע אָדָם הָרִאשׁוֹן",e:"was created from Adam's rib",a:"חַוָּה",b:"Chava",g:"whof"},
+// 3 How many
+{s:3,n:"א",q:"שָׁנִים חַי יַעֲקֹב בְּמִצְרַיִם",e:"years Yaakov lived in Egypt",b:"17",g:"yr",y:"Yosef was 17 when he was sold. Yaakov got 17 more years with him in Egypt."},
+{s:3,n:"ב",q:"זְמַן הָיוּ נֹחַ וּמִשְׁפַּחְתּוֹ בַּתֵּיבָה",e:"time Noach and his family were in the ark",a:"שָׁנָה",b:"1 year",w:[["","40 days"],["","150 days"],["","7 years"]],y:"The rain fell for 40 days, but they stayed inside for a full year."},
+{s:3,n:"ג",q:"שָׁנִים חַי אָדָם הָרִאשׁוֹן",e:"years Adam lived",b:"930",g:"yr",y:"Adam gave 70 years of his 1,000 to David HaMelech."},
+{s:3,n:"ד",q:"שָׁנִים חַי מְתוּשֶׁלַח",e:"years Metushelach lived",b:"969",g:"yr",y:"The longest life in the Torah."},
+{s:3,n:"ה",q:"בְּהֵמוֹת טְהוֹרוֹת נִכְנְסוּ לַתֵּיבָה",e:"pure animals that entered the ark",a:"שִׁבְעָה זוּגוֹת",b:"7 pairs of each kind",w:[["זוּג אֶחָד","1 pair of each kind"],["שְׁנֵי זוּגוֹת","2 pairs of each kind"],["עֲשָׂרָה זוּגוֹת","10 pairs of each kind"]],y:"Non-kosher animals: just 1 pair of each."},
+{s:3,n:"ו",q:"שָׁנִים הִתְאַבֵּל יַעֲקֹב עַל יוֹסֵף",e:"years Yaakov mourned for Yosef",b:"22",g:"yr",y:"Yosef was 17 when sold and 39 when they met again. 39 minus 17 is 22."},
+{s:3,n:"ז",q:"כֶּסֶף שִׁלְּמוּ הַיִּשְׁמְעֵאלִים עֲבוּר יוֹסֵף",e:"silver the Yishmaelim paid for Yosef",a:"עֶשְׂרִים כֶּסֶף",b:"20 pieces of silver",w:[["","400 pieces of silver"],["","10 pieces of silver"],["","30 pieces of silver"]],y:"400 is what Avraham paid Efron for the cave."},
+{s:3,n:"ח",q:"שָׁנִים בָּנָה נֹחַ אֶת הַתֵּיבָה",e:"years Noach built the ark",b:"120",g:"yr",y:"It took so long to give people time to ask why and do teshuvah."},
+{s:3,n:"ט",q:"יָמִים יָרְדוּ גִּשְׁמֵי הַמַּבּוּל",e:"days the rain of the flood fell",b:"40 days",w:[["","7 days"],["","150 days"],["","120 days"]]},
+{s:3,n:"י",q:"שָׁנִים יִהְיוּ עֲבָדִים בְּמִצְרַיִם",e:"years they will be slaves in Egypt",b:"400",g:"yr",y:"Hashem told Avraham 400 years, counted from Yitzchak's birth. They were really in Egypt 210 years. Check which number your teacher used."},
+{s:3,n:"יא",q:"שָׁנִים חָיְתָה שָׂרָה",e:"years Sarah lived",b:"127",g:"yr"},
+{s:3,n:"יב",q:"שָׁנִים חַי אַבְרָהָם",e:"years Avraham lived",b:"175",g:"yr"},
+{s:3,n:"יג",q:"שָׁנִים חַי יִצְחָק",e:"years Yitzchak lived",b:"180",g:"yr",y:"The longest life of the three avot."},
+{s:3,n:"יד",q:"שָׁנִים חַי יַעֲקֹב",e:"years Yaakov lived",b:"147",g:"yr",y:"He came to Egypt at 130 and lived there 17 years. 130 + 17 = 147."},
+{s:3,n:"טו",q:"שָׁנִים עָבַד יַעֲקֹב בִּשְׁבִיל לָבָן",e:"years Yaakov worked for Lavan",b:"20",g:"yr",y:"7 for Leah + 7 for Rachel + 6 for the sheep = 20."},
+{s:3,n:"טז",q:"נְפָשׁוֹת יָרְדוּ לְמִצְרַיִם",e:"people who went down to Egypt",b:"70",g:"yr"},
+{s:3,n:"יז",q:"שָׁנִים חַי יוֹסֵף",e:"years Yosef lived",b:"110",g:"yr"},
+{s:3,n:"יח",q:"שָׁנִים חַי נֹחַ",e:"years Noach lived",b:"950",g:"yr",y:"600 before the flood + 350 after = 950. Adam 930, Noach 950, Metushelach 969."},
+// 4 How old
+{s:4,n:"א",q:"הָיָה נֹחַ בְּהַתְחָלַת הַמַּבּוּל",e:"Noach when the flood began",b:"600",w:[["","500"],["","950"],["","120"]]},
+{s:4,n:"ב",q:"הָיָה יִשְׁמָעֵאל כְּשֶׁנִּמּוֹל",e:"Yishmael at his brit milah",b:"13",g:"age",y:"Avraham was 99 that same day."},
+{s:4,n:"ג",q:"הָיָה אַבְרָהָם בְּנִסָּיוֹן ״לֶךְ לְךָ״",e:"Avraham at the test of Lech Lecha",b:"75",g:"age"},
+{s:4,n:"ד",q:"הָיָה אַבְרָהָם בִּשְׁעַת הָעֲקֵדָה",e:"Avraham at the Akeidah",b:"137",g:"age",y:"Avraham was 100 when Yitzchak was born. 100 + 37 = 137."},
+{s:4,n:"ה",q:"הָיָה אַבְרָהָם בְּלֵידַת יִשְׁמָעֵאל",e:"Avraham when Yishmael was born",b:"86",g:"age",y:"86 + 13 = 99, the age he was at the brit milah."},
+{s:4,n:"ו",q:"הָיָה יִצְחָק כְּשֶׁהִתְחַתֵּן",e:"Yitzchak when he got married",b:"40",g:"age"},
+{s:4,n:"ז",q:"הָיוּ יַעֲקֹב וְעֵשָׂו בִּמְכִירַת הַבְּכוֹרָה",e:"Yaakov and Eisav at the sale of the birthright",b:"15",g:"age",y:"It was the day Avraham died. Yaakov was cooking lentils for the mourners."},
+{s:4,n:"ח",q:"הָיוּ יַעֲקֹב וְעֵשָׂו כְּשֶׁקִּבְּלוּ הַבְּרָכוֹת מִיִּצְחָק",e:"Yaakov and Eisav when they got the blessings from Yitzchak",b:"63",g:"age"},
+{s:4,n:"ט",q:"הָיְתָה שָׂרָה בְּלֵידַת יִצְחָק",e:"Sarah when Yitzchak was born",b:"90",g:"age",y:"Avraham was 100. Sarah was 10 years younger."},
+{s:4,n:"י",q:"הָיָה יוֹסֵף כְּשֶׁנִּמְכַּר",e:"Yosef when he was sold",b:"17",g:"age"},
+{s:4,n:"יא",q:"הָיָה יוֹסֵף כְּשֶׁנִּהְיָה מִשְׁנֶה לַמֶּלֶךְ",e:"Yosef when he became second to the king",b:"30",g:"age",y:"13 years after he was sold. 17 + 13 = 30."},
+{s:4,n:"יב",q:"הָיָה יִצְחָק כְּשֶׁנִּמּוֹל",e:"Yitzchak at his brit milah",a:"שְׁמוֹנָה יָמִים",b:"8 days",w:[["","13 years"],["","3 days"],["","8 years"]],y:"Days, not years! 13 years was Yishmael."},
+{s:4,n:"יג",q:"הָיָה יִצְחָק בִּשְׁעַת הָעֲקֵדָה",e:"Yitzchak at the Akeidah",b:"37",g:"age",y:"Sarah was 90 when he was born, and she died at 127, right after the Akeidah. 127 minus 90 is 37."},
+{s:4,n:"יד",q:"הָיָה יַעֲקֹב כְּשֶׁהִתְחַתֵּן עִם לֵאָה וְרָחֵל",e:"Yaakov when he married Leah and Rachel",b:"84",g:"age",y:"63 at the blessings + 14 learning Torah + 7 working = 84."},
+// 5 Days
+{s:5,n:"1",q:"יוֹם רִאשׁוֹן",e:"day 1",a:"אוֹר וְחֹשֶׁךְ",b:"light and darkness (and heaven and earth)",g:"day"},
+{s:5,n:"2",q:"יוֹם שֵׁנִי",e:"day 2",a:"רָקִיעַ",b:"the sky, dividing the water above and below",g:"day",y:"The only weekday without the words כי טוב."},
+{s:5,n:"3",q:"יוֹם שְׁלִישִׁי",e:"day 3",a:"יַבָּשָׁה, יַמִּים, עֵצִים וּדְשָׁאִים",b:"dry land, seas, trees and plants",g:"day"},
+{s:5,n:"4",q:"יוֹם רְבִיעִי",e:"day 4",a:"שֶׁמֶשׁ, יָרֵחַ וְכוֹכָבִים",b:"sun, moon and stars",g:"day"},
+{s:5,n:"5",q:"יוֹם חֲמִישִׁי",e:"day 5",a:"דָּגִים וְעוֹפוֹת",b:"fish and birds",g:"day"},
+{s:5,n:"6",q:"יוֹם שִׁשִּׁי",e:"day 6",a:"בְּהֵמוֹת, חַיּוֹת וְאָדָם",b:"animals and people",g:"day"},
+{s:5,n:"7",q:"שַׁבַּת קֹדֶשׁ",e:"Shabbat",a:"מְנוּחָה",b:"rest: Hashem stopped creating",g:"day"},
+// 6 Write (quiz items; the lists are taught in the guide)
+{s:6,n:"א",q:"בִּרְכַּת יַעֲקֹב לִמְנַשֶּׁה וְאֶפְרַיִם",e:"Yaakov's blessing to Menashe and Efraim",a:"יְשִׂמְךָ אֱלֹקִים כְּאֶפְרַיִם וְכִמְנַשֶּׁה",b:"May Hashem make you like Efraim and Menashe",w:[["לֶךְ לְךָ מֵאַרְצְךָ וּמִמּוֹלַדְתְּךָ","Go from your land and your birthplace"],["זוֹכֵר הַבְּרִית וְנֶאֱמָן בִּבְרִיתוֹ","Who remembers the covenant and keeps it"],["הַקֹּל קוֹל יַעֲקֹב","The voice is the voice of Yaakov"]],y:"Parents still say this on Friday night. The other bracha he gave them is הַמַּלְאָךְ הַגֹּאֵל."},
+{s:6,n:"א",k:1,q:"הַמַּלְאָךְ הַגֹּאֵל אֹתִי מִכָּל רָע ___",e:"Finish it: The angel who saves me from all evil...",a:"יְבָרֵךְ אֶת הַנְּעָרִים",b:"should bless the boys",w:[["אֶת קַשְׁתִּי נָתַתִּי בֶּעָנָן","I put My rainbow in the cloud"],["קַח נָא אֶת בִּנְךָ","please take your son"],["הֲשֹׁמֵר אָחִי אָנֹכִי","am I my brother's watchman"]]},
+{s:6,n:"ב",q:"בְּרָכָה שֶׁמְּבָרְכִים עַל הַקֶּשֶׁת",e:"The bracha on a rainbow ends with...",a:"זוֹכֵר הַבְּרִית, וְנֶאֱמָן בִּבְרִיתוֹ וְקַיָּם בְּמַאֲמָרוֹ",b:"Who remembers the covenant, is faithful to it and keeps His word",w:[["עוֹשֶׂה מַעֲשֵׂה בְרֵאשִׁית","Who makes the works of creation"],["שֶׁכֹּחוֹ וּגְבוּרָתוֹ מָלֵא עוֹלָם","Whose strength fills the world"],["בּוֹרֵא מְאוֹרֵי הָאֵשׁ","Who creates the lights of fire"]],y:"The rainbow is the sign of the brit, so the bracha is about remembering the brit. The first and last wrong choices are real brachot for other things."},
+{s:6,n:"ג",q:"הַנִּסָּיוֹן הָעֲשִׂירִי שֶׁל אַבְרָהָם",e:"Avraham's 10th and last test",a:"עֲקֵדַת יִצְחָק",b:"Akeidat Yitzchak",w:[["לֶךְ לְךָ","leaving his land"],["בְּרִית מִילָה","brit milah"],["רָעָב","the famine"]]},
+{s:6,n:"ג",k:1,q:"אֵיזֶה נִסָּיוֹן הוּא שֶׁל אַבְרָהָם?",e:"Which of these was one of Avraham's 10 tests?",a:"מִלְחֶמֶת הַמְּלָכִים",b:"the war with the kings",w:[["בְּנִיַּת הַתֵּיבָה","building the ark"],["חֲלוֹם הַסֻּלָּם","the dream of the ladder"],["מְכִירַת יוֹסֵף","the sale of Yosef"]]},
+{s:6,n:"ג",k:2,q:"אֵיזֶה לֹא נִסָּיוֹן שֶׁל אַבְרָהָם?",e:"Which of these was NOT one of Avraham's tests?",a:"נֶאֱבַק עִם הַמַּלְאָךְ",b:"wrestling with the angel",w:[["רָעָב","the famine"],["שָׂרָה נִלְקְחָה לְפַרְעֹה","Sarah was taken to Pharaoh"],["שִׁלּוּחַ הָגָר וְיִשְׁמָעֵאל","sending away Hagar and Yishmael"]],y:"Yaakov wrestled with the angel."},
+{s:6,n:"ד",q:"אֵיזוֹ מֵ-ז׳ מִצְווֹת בְּנֵי נֹחַ?",e:"Which one is one of the 7 mitzvot of Bnei Noach?",a:"לֹא לִגְנֹב",b:"do not steal",w:[["לִשְׁמֹר שַׁבָּת","keep Shabbat"],["לֶאֱכֹל מַצָּה","eat matzah"],["לְהַנִּיחַ תְּפִלִּין","put on tefillin"]]},
+{s:6,n:"ד",k:1,q:"אֵיזוֹ לֹא מֵ-ז׳ מִצְווֹת בְּנֵי נֹחַ?",e:"Which one is NOT one of the 7 mitzvot of Bnei Noach?",a:"לִשְׁמֹר שַׁבָּת",b:"keep Shabbat",w:[["לֹא לִרְצֹחַ","do not murder"],["אֵבֶר מִן הַחַי","do not eat a limb from a live animal"],["דִּינִים","set up courts"]]},
+{s:6,n:"ד",k:2,q:"דִּינִים",e:"In the 7 mitzvot of Bnei Noach, what does this mean?",a:"לְהָקִים בָּתֵּי דִּין",b:"set up courts of law",w:[["לֹא לַעֲבֹד עֲבוֹדָה זָרָה","do not serve idols"],["לֹא לְקַלֵּל אֶת ה׳","do not curse Hashem"],["לֹא לִגְנֹב","do not steal"]],y:"It is the one mitzvah of the 7 that says to do something. The other 6 say don't."},
+// 7 Who said to whom
+{s:7,n:"א",q:"קֵץ כָּל בָּשָׂר בָּא לְפָנַי כִּי מָלְאָה הָאָרֶץ חָמָס",e:"The end of all flesh has come before Me, for the earth is full of stealing",a:"ה׳ אֶל נֹחַ",b:"Hashem to Noach",g:"say"},
+{s:7,n:"ב",q:"לֶךְ לְךָ מֵאַרְצְךָ וּמִמּוֹלַדְתְּךָ",e:"Go out from your land and from your birthplace",a:"ה׳ אֶל אַבְרָהָם",b:"Hashem to Avraham",g:"say",x:["טז"]},
+{s:7,n:"ג",q:"הִנֵּה בַּעַל הַחֲלֹמוֹת הַלָּזֶה בָּא",e:"Here comes the dreamer",a:"הָאַחִים אֶל הָאַחִים",b:"the brothers to each other",g:"say",y:"In the pasuk: אִישׁ אֶל אָחִיו, each one to his brother. They saw Yosef coming."},
+{s:7,n:"ד",q:"אַיֵּה שָׂרָה אִשְׁתֶּךָ",e:"Where is Sarah your wife?",a:"הַמַּלְאָכִים אֶל אַבְרָהָם",b:"the angels to Avraham",g:"say",x:["טז"]},
+{s:7,n:"ה",q:"מְרַגְּלִים אַתֶּם, לִרְאוֹת אֶת עֶרְוַת הָאָרֶץ בָּאתֶם",e:"You are spies, you came to see the nakedness of the land",a:"יוֹסֵף אֶל הָאַחִים",b:"Yosef to his brothers",g:"say"},
+{s:7,n:"ו",q:"אֶעֱבָדְךָ שֶׁבַע שָׁנִים בְּרָחֵל בִּתְּךָ הַקְּטַנָּה",e:"I will work 7 years for Rachel your younger daughter",a:"יַעֲקֹב אֶל לָבָן",b:"Yaakov to Lavan",g:"say"},
+{s:7,n:"ז",q:"אַתָּה תִּהְיֶה עַל בֵּיתִי... רַק הַכִּסֵּא אֶגְדַּל מִמֶּךָּ",e:"You will be over my household. Only with the throne will I be greater than you",a:"פַּרְעֹה אֶל יוֹסֵף",b:"Pharaoh to Yosef",g:"say"},
+{s:7,n:"ח",q:"קַח נָא אֶת בִּנְךָ אֶת יְחִידְךָ",e:"Please take your son, your only one",a:"ה׳ אֶל אַבְרָהָם",b:"Hashem to Avraham",g:"say",x:["טז"],y:"Hashem gave the command. An angel stopped him at the end."},
+{s:7,n:"ט",q:"הַגְמִיאִינִי נָא מְעַט מַיִם מִכַּדֵּךְ",e:"Please give me a little water from your pitcher",a:"אֱלִיעֶזֶר אֶל רִבְקָה",b:"Eliezer to Rivka",g:"say"},
+{s:7,n:"י",q:"הַלְעִיטֵנִי נָא מִן הָאָדֹם הָאָדֹם הַזֶּה",e:"Please give me from this red stuff",a:"עֵשָׂו אֶל יַעֲקֹב",b:"Eisav to Yaakov",g:"say",y:"Eisav was tired and wanted the red lentil soup."},
+{s:7,n:"יא",q:"אֲנִי יוֹסֵף הַעוֹד אָבִי חָי",e:"I am Yosef, is my father still alive?",a:"יוֹסֵף אֶל הָאַחִים",b:"Yosef to his brothers",g:"say"},
+{s:7,n:"יב",q:"הַקֹּל קוֹל יַעֲקֹב וְהַיָּדַיִם יְדֵי עֵשָׂו",e:"The voice is the voice of Yaakov and the hands are the hands of Eisav",a:"יִצְחָק אֶל יַעֲקֹב",b:"Yitzchak to Yaakov",g:"say",y:"Yaakov was dressed up as Eisav, and Yitzchak could not see."},
+{s:7,n:"יג",q:"אִם מִחוּט וְעַד שְׂרוֹךְ נַעַל",e:"I will not take so much as a thread or a sandal strap of what is yours",a:"אַבְרָהָם אֶל מֶלֶךְ סְדוֹם",b:"Avraham to the king of Sedom",g:"say",y:"After winning the war, Avraham would not take any prize."},
+{s:7,n:"יד",q:"שִׁמְעוּ נָא הַחֲלוֹם הַזֶּה אֲשֶׁר חָלָמְתִּי",e:"Please listen to this dream that I dreamt",a:"יוֹסֵף אֶל הָאַחִים",b:"Yosef to his brothers",g:"say"},
+{s:7,n:"טו",d:1,q:"קָטֹנְתִּי מִכֹּל הַחֲסָדִים",e:"I am small from all the kindness",a:"יַעֲקֹב אֶל ה׳",b:"Yaakov to Hashem",g:"say",y:"Yaakov was davening before he met Eisav."},
+{s:7,n:"טז",q:"אַל תִּשְׁלַח יָדְךָ אֶל הַנַּעַר",e:"Don't send your hand to the child",a:"הַמַּלְאָךְ אֶל אַבְרָהָם",b:"the angel to Avraham",g:"say",x:["ב","ח","ד"]},
+{s:7,n:"יז",q:"הֲשֹׁמֵר אָחִי אָנֹכִי",e:"Am I my brother's watchman?",a:"קַיִן אֶל ה׳",b:"Kayin to Hashem",g:"say",y:"Hashem had asked him, Where is Hevel your brother?"},
+// 8 About whom
+{s:8,n:"א",q:"כִּי עֲקָרָה הִוא",e:"she had no children",a:"רִבְקָה",b:"Rivka",w:[["לֵאָה","Leah"],["חַוָּה","Chava"],["הָגָר","Hagar"]],y:"These exact words are said about Rivka, when Yitzchak davened for her. Sarah and Rachel were also akarot, but in different words."},
+{s:8,n:"ב",q:"רֹעֵה צֹאן",e:"shepherd",a:"הֶבֶל",b:"Hevel",w:[["קַיִן","Kayin"],["עֵשָׂו","Eisav"],["נֹחַ","Noach"]],y:"Kayin worked the ground. Hevel watched the sheep."},
+{s:8,n:"ג",q:"מְרַגְּלִים",e:"spies",a:"הָאַחִים שֶׁל יוֹסֵף",b:"Yosef's brothers",w:[["הַמַּלְאָכִים","the angels"],["אַנְשֵׁי סְדוֹם","the people of Sedom"],["הַיִּשְׁמְעֵאלִים","the Yishmaelim"]]},
+{s:8,n:"ד",d:1,q:"אַבְרֵךְ",e:"young boy",a:"יוֹסֵף",b:"Yosef",g:"abt",y:"The Egyptians called this in front of his chariot. Rashi: אָב in wisdom and רַךְ (young) in years."},
+{s:8,n:"ה",q:"וַיָּגֶל אֶת הָאֶבֶן מֵעַל פִּי הַבְּאֵר",e:"he rolled the stone from on top of the well",a:"יַעֲקֹב",b:"Yaakov",g:"abt",y:"He did it alone when he saw Rachel coming with the sheep."},
+{s:8,n:"ו",q:"אִישׁ יֹדֵעַ צַיִד אִישׁ שָׂדֶה",e:"a man who knows how to hunt, a man of the field",a:"עֵשָׂו",b:"Eisav",g:"abt"},
+{s:8,n:"ז",d:1,q:"וַיִּשְׁכָּחֵהוּ",e:"he forgot him",a:"שַׂר הַמַּשְׁקִים",b:"the chief butler (he forgot Yosef)",w:[["שַׂר הָאוֹפִים","the chief baker"],["פַּרְעֹה","Pharaoh"],["רְאוּבֵן","Reuven"]],y:"The words \"he forgot\" are underlined on the sheet, so the question is who forgot. The one who was forgotten is Yosef."},
+{s:8,n:"ח",q:"פֶּרֶא אָדָם",e:"wild man",a:"יִשְׁמָעֵאל",b:"Yishmael",g:"abt"},
+{s:8,n:"ט",q:"רָעִים וְחַטָּאִים לַה׳ מְאֹד",e:"bad and sinners to Hashem",a:"אַנְשֵׁי סְדוֹם",b:"the people of Sedom",w:[["הָאַחִים שֶׁל יוֹסֵף","Yosef's brothers"],["הַיִּשְׁמְעֵאלִים","the Yishmaelim"],["בְּנֵי חֵת","the children of Chet"]]},
+{s:8,n:"י",q:"שֶׁאָמַר הַרְבֵּה וַאֲפִלּוּ מְעַט לֹא עָשָׂה",e:"he said a lot but even a little he didn't do",a:"עֶפְרוֹן",b:"Efron",g:"abt",y:"First he offered the cave for free. Then he took 400 silver coins."},
+{s:8,n:"יא",q:"אִישׁ תָּם יֹשֵׁב אֹהָלִים",e:"a man without faults, living in tents",a:"יַעֲקֹב",b:"Yaakov",g:"abt",x:["יג"],y:"The tents are the tents of Torah, of Shem and Ever."},
+{s:8,n:"יב",q:"וַתְּהִי נְצִיב מֶלַח",e:"and she became a pillar of salt",a:"אֵשֶׁת לוֹט",b:"Lot's wife",w:[["הָגָר","Hagar"],["דִּינָה","Dina"],["אֵשֶׁת פּוֹטִיפַר","Potifar's wife"]],y:"She looked back at Sedom."},
+{s:8,n:"יג",q:"אִישׁ צַדִּיק תָּמִים הָיָה בְּדֹרֹתָיו",e:"he was a righteous man, flawless in his generation",a:"נֹחַ",b:"Noach",g:"abt",x:["יא"]},
+{s:8,n:"יד",q:"וְעֵינֵי ___ רַכּוֹת",e:"and her eyes were weak",a:"לֵאָה",b:"Leah",w:[["רָחֵל","Rachel"],["רִבְקָה","Rivka"],["שָׂרָה","Sarah"]],y:"She cried because people said she would have to marry Eisav."},
+{s:8,n:"טו",q:"עִם לָבָן גַּרְתִּי וְתַרְיַ״ג מִצְווֹת שָׁמַרְתִּי",e:"with Lavan I lived and 613 mitzvot I kept",a:"יַעֲקֹב",b:"Yaakov",g:"abt",y:"The letters of גרתי add up to 613, like תרי״ג."},
+{s:8,n:"יט",d:1,q:"עָרוּם מִכֹּל חַיַּת הַשָּׂדֶה",e:"slyest of all the animals",a:"הַנָּחָשׁ",b:"the snake",w:[["הָעוֹרֵב","the raven"],["הַיּוֹנָה","the dove"],["הָאַיִל","the ram"]]},
+// 9 Fill in
+{s:9,n:"א",q:"רָחֵל גָּנְבָה אֶת הַתְּרָפִים שֶׁל לָבָן כִּי ___",e:"Rachel stole Lavan's idols because...",a:"רָצְתָה שֶׁלָּבָן לֹא יַעֲבֹד עֲבוֹדָה זָרָה",b:"she wanted to stop her father from serving idols",w:[["רָצְתָה לִמְכֹּר אוֹתָם","she wanted to sell them"],["הֵם הָיוּ שֶׁלָּהּ","they belonged to her"],["יַעֲקֹב אָמַר לָהּ","Yaakov told her to"]]},
+{s:9,n:"ב",q:"___ עָרַב אֶת עַצְמוֹ בְּעַד בִּנְיָמִין",e:"___ made himself responsible for Binyamin",a:"יְהוּדָה",b:"Yehuda",w:[["רְאוּבֵן","Reuven"],["שִׁמְעוֹן","Shimon"],["יוֹסֵף","Yosef"]],y:"Reuven offered too, but Yaakov said no to him and yes to Yehuda."},
+{s:9,n:"ג",q:"הָעוֹפוֹת שֶׁשָּׁלַח נֹחַ מִן הַתֵּיבָה (2)",e:"the 2 birds Noach sent from the ark",a:"עוֹרֵב, יוֹנָה",b:"raven, dove",w:[["נֶשֶׁר, יוֹנָה","eagle, dove"],["עוֹרֵב, נֶשֶׁר","raven, eagle"],["תּוֹר, יוֹנָה","turtledove, dove"]],y:"The raven went first. The dove came back with an olive leaf. This line has no letter on the sheet."},
+{s:9,n:"ד",q:"אוֹת הַבְּרִית שֶׁהקב״ה עָשָׂה עִם נֹחַ ___",e:"the sign of the covenant Hashem made with Noach",a:"קֶשֶׁת",b:"rainbow",w:[["מִילָה","brit milah"],["שַׁבָּת","Shabbat"],["עָנָן","a cloud"]]},
+{s:9,n:"ה",q:"אַבְרָהָם יָרַד לְמִצְרַיִם כִּי הָיָה ___",e:"Avraham went down to Egypt because there was...",a:"רָעָב",b:"a famine",w:[["מִלְחָמָה","a war"],["מַבּוּל","a flood"],["חֲתֻנָּה","a wedding"]]},
+{s:9,n:"ו",q:"אַבְרָהָם גֵּרַשׁ אֶת ___ כִּי ___",e:"Avraham chased away ___ because ___",a:"הָגָר וְיִשְׁמָעֵאל, כִּי יִשְׁמָעֵאל הָיָה מְצַחֵק",b:"Hagar and Yishmael, because Yishmael behaved badly",w:[["לוֹט, כִּי הָלַךְ לִסְדוֹם","Lot, because he went to Sedom"],["אֱלִיעֶזֶר, כִּי לֹא מָצָא אִשָּׁה","Eliezer, because he didn't find a wife"],["עֵשָׂו, כִּי מָכַר אֶת הַבְּכוֹרָה","Eisav, because he sold the birthright"]],y:"Sarah saw he was a bad influence on Yitzchak, and Hashem told Avraham to listen to her."},
+{s:9,n:"ז",q:"אַבְרָהָם הִשְׁבִּיעַ אֶת אֱלִיעֶזֶר שֶׁ___",e:"Avraham made Eliezer promise that he...",a:"לֹא יִקַּח אִשָּׁה לְיִצְחָק מִבְּנוֹת כְּנַעַן",b:"would not take a wife for Yitzchak from the girls of Canaan",w:[["יִקְבֹּר אוֹתוֹ בְּמִצְרַיִם","would bury him in Egypt"],["יִקְנֶה אֶת הַמְּעָרָה","would buy the cave"],["יַחֲזִיר אֶת יִצְחָק לְחָרָן","would bring Yitzchak back to Charan"]],y:"She had to come from Avraham's own family."},
+{s:9,n:"ח",q:"שְׁלֹשָׁה דְּבָרִים שֶׁחָזְרוּ לְאֹהֶל שָׂרָה כְּשֶׁנִּכְנְסָה רִבְקָה",e:"3 things that returned to Sarah's tent when Rivka entered",a:"נֵר דָּלוּק, בְּרָכָה בָּעִסָּה, עָנָן עַל הָאֹהֶל",b:"a candle that stayed lit, a blessing in the dough, a cloud on the tent",w:[["קֶשֶׁת, עָנָן, גֶּשֶׁם","a rainbow, a cloud, rain"],["דּוֹרוֹן, תְּפִלָּה, מִלְחָמָה","gifts, prayer, war"],["זָהָב, כֶּסֶף, גְּמַלִּים","gold, silver, camels"]],y:"The candle burned from one Friday night to the next."},
+{s:9,n:"ט",q:"עֵשָׂו מָכַר אֶת הַבְּכוֹרָה בִּשְׁבִיל ___",e:"Eisav sold the birthright for...",a:"לֶחֶם וּנְזִיד עֲדָשִׁים",b:"bread and lentil soup",w:[["עֶשְׂרִים כֶּסֶף","20 pieces of silver"],["כְּתֹנֶת פַּסִּים","a striped coat"],["בָּשָׂר וְיַיִן","meat and wine"]]},
+{s:9,n:"י",q:"ה׳ הִבְטִיחַ לְיַעֲקֹב בַּחֲלוֹם שֶׁ___",e:"Hashem promised Yaakov in the dream that...",a:"יִתֵּן לוֹ אֶת הָאָרֶץ, וְיִשְׁמֹר אוֹתוֹ",b:"He would give him and his children the land, and watch over him and bring him back",w:[["יִהְיֶה מֶלֶךְ בְּמִצְרַיִם","he would be king in Egypt"],["לֹא יָבִיא עוֹד מַבּוּל","there would never be another flood"],["לָבָן יִתֵּן לוֹ אֶת רָחֵל","Lavan would give him Rachel"]],y:"Also: his children will be like the dust of the earth."},
+{s:9,n:"יא",q:"יַעֲקֹב הֵכִין אֶת עַצְמוֹ לִקְרַאת עֵשָׂו בְּ___",e:"Yaakov prepared to meet Eisav with 3 things",a:"דּוֹרוֹן, תְּפִלָּה, מִלְחָמָה",b:"gifts, prayer, war",w:[["תּוֹרָה, עֲבוֹדָה, חֶסֶד","Torah, service, kindness"],["נֵר, עִסָּה, עָנָן","candle, dough, cloud"],["דּוֹרוֹן, שִׁירָה, רִיצָה","gifts, singing, running"]]},
+{s:9,n:"יב",q:"אָסוּר לִבְנֵי יִשְׂרָאֵל לֶאֱכֹל אֶת ___ מִכָּל בְּהֵמָה",e:"Bnei Yisrael may not eat ___ from any animal",a:"גִּיד הַנָּשֶׁה",b:"the sinew of the thigh",w:[["הַלֵּב","the heart"],["הַכָּבֵד","the liver"],["הַלָּשׁוֹן","the tongue"]],y:"The angel hurt Yaakov's thigh when they wrestled."},
+{s:9,n:"יג",q:"יַעֲקֹב שָׁלַח אֶת בָּנָיו לְמִצְרַיִם לְ___",e:"Yaakov sent his sons to Egypt to...",a:"לִקְנוֹת אֹכֶל",b:"buy food, because there was a famine",w:[["לְחַפֵּשׂ אֶת יוֹסֵף","look for Yosef"],["לִמְכֹּר צֹאן","sell sheep"],["לִרְאוֹת אֶת פַּרְעֹה","see Pharaoh"]]},
+{s:9,n:"יד",q:"כְּשֶׁיַּעֲקֹב וְיוֹסֵף נִפְגְּשׁוּ בְּמִצְרַיִם, יוֹסֵף ___ וְיַעֲקֹב ___",e:"When they met in Egypt, Yosef ___ and Yaakov ___",a:"יוֹסֵף בָּכָה, וְיַעֲקֹב קָרָא קְרִיאַת שְׁמַע",b:"Yosef cried, and Yaakov said Shema",w:[["יוֹסֵף קָרָא שְׁמַע, וְיַעֲקֹב בָּכָה","Yosef said Shema, and Yaakov cried"],["יוֹסֵף צָחַק, וְיַעֲקֹב רָקַד","Yosef laughed, and Yaakov danced"],["יוֹסֵף בָּרַח, וְיַעֲקֹב יָשַׁן","Yosef ran away, and Yaakov slept"]]},
+{s:9,n:"טו",q:"יוֹסֵף שָׁלַח עֲגָלוֹת לְיַעֲקֹב, סִימָן לְ___",e:"Yosef sent wagons to Yaakov, a sign of...",a:"עֶגְלָה עֲרוּפָה",b:"eglah arufah, the Torah topic they learned together before Yosef left",w:[["כְּתֹנֶת פַּסִּים","the striped coat"],["חֲלוֹם הַכּוֹכָבִים","the dream of the stars"],["קֶשֶׁת","the rainbow"]],y:"עֲגָלָה (wagon) sounds like עֶגְלָה (calf)."},
+{s:9,n:"טז",q:"יַעֲקֹב רָצָה לְסַפֵּר לְבָנָיו אֶת ___ לִפְנֵי מוֹתוֹ",e:"Before he died, Yaakov wanted to tell his sons...",a:"הַקֵּץ (אַחֲרִית הַיָּמִים)",b:"the end of days, when Mashiach will come",w:[["מְכִירַת יוֹסֵף","who sold Yosef"],["מְקוֹם הַזָּהָב","where the gold was"],["חֲלוֹם הַסֻּלָּם","the dream of the ladder"]],y:"The Shechinah left him, so he gave them brachot instead."},
+{s:9,n:"יז",q:"הַשְּׁבוּעָה שֶׁיַּעֲקֹב הִשְׁבִּיעַ אֶת יוֹסֵף, וְיוֹסֵף הִשְׁבִּיעַ אֶת אֶחָיו",e:"the promise Yaakov asked of Yosef, and Yosef asked of his brothers, before they died",a:"לֹא לִקְבֹּר אוֹתָם בְּמִצְרַיִם, אֶלָּא בְּאֶרֶץ יִשְׂרָאֵל",b:"not to leave them buried in Egypt, but to bury them in Eretz Yisrael",w:[["לֹא לָרִיב","not to fight"],["לִבְנוֹת לָהֶם פִּירָמִידָה","to build them a pyramid"],["לְהִשָּׁאֵר בְּמִצְרַיִם","to stay in Egypt forever"]],y:"Yaakov was taken right away. Yosef's bones were taken out later, with Moshe."},
+{s:9,n:"יח",q:"יַעֲקֹב בָּכָה כְּשֶׁרָאָה אֶת רָחֵל כִּי ___",e:"Yaakov cried when he saw Rachel because...",a:"רָאָה בְּרוּחַ הַקֹּדֶשׁ שֶׁהִיא לֹא תִּקָּבֵר אִתּוֹ",b:"he saw with ruach hakodesh that she would not be buried with him",w:[["הָאֶבֶן הָיְתָה כְּבֵדָה","the stone was heavy"],["לָבָן כָּעַס עָלָיו","Lavan was angry at him"],["הוּא אָבַד בַּדֶּרֶךְ","he got lost on the way"]],y:"Rashi's second reason: he came with empty hands, because Elifaz took everything he had."},
+{s:9,n:"יט",q:"הקב״ה יָצַר אֶת הָאָדָם מִ___",e:"Hashem created Adam from...",a:"עָפָר מִן הָאֲדָמָה",b:"dust of the earth",w:[["מַיִם","water"],["אֵשׁ","fire"],["צֵלָע","a rib"]],y:"אָדָם comes from אֲדָמָה. Chava is the one made from the rib."},
+// 10 Sin / punishment
+{s:10,n:"א",q:"חֵטְא דּוֹר הַמַּבּוּל",e:"sin of the flood generation",a:"חָמָס (גֶּזֶל)",b:"stealing",g:"sin",y:"They did other sins too, but the decree was sealed because of stealing."},
+{s:10,n:"ב",q:"חֵטְא שַׂר הַמַּשְׁקִים",e:"sin of the chief butler",a:"זְבוּב בַּכּוֹס שֶׁל פַּרְעֹה",b:"a fly in Pharaoh's cup",g:"sin"},
+{s:10,n:"ג",q:"חֵטְא שַׂר הָאוֹפִים",e:"sin of the chief baker",a:"אֶבֶן קְטַנָּה בַּלֶּחֶם",b:"a pebble in the bread",g:"sin",y:"Butler: drink, fly. Baker: bread, pebble."},
+{s:10,n:"ד",q:"חֵטְא אָדָם וְחַוָּה",e:"sin of Adam and Chava",a:"אָכְלוּ מֵעֵץ הַדַּעַת",b:"they ate from the Tree of Knowledge",g:"sin"},
+{s:10,n:"ה",q:"חֵטְא קַיִן",e:"sin of Kayin",a:"הָרַג אֶת הֶבֶל אָחִיו",b:"he killed his brother Hevel",g:"sin"},
+{s:10,n:"ו",q:"חֵטְא דּוֹר הַפַּלָּגָה",e:"sin of the generation of the tower",a:"בָּנוּ מִגְדָּל לְהִלָּחֵם בַּה׳",b:"they built a tower to fight against Hashem",g:"sin"},
+{s:10,n:"ז",q:"עֹנֶשׁ דּוֹר הַפַּלָּגָה",e:"punishment of the generation of the tower",a:"ה׳ בִּלְבֵּל אֶת שְׂפָתָם וְהֵפִיץ אוֹתָם",b:"Hashem mixed up their languages and scattered them",g:"pun",y:"פלגה means splitting up."},
+{s:10,n:"ח",q:"עֹנֶשׁ אָדָם",e:"punishment of Adam",a:"לַעֲבֹד קָשֶׁה בִּשְׁבִיל לֶחֶם",b:"he has to work hard for bread",g:"pun",y:"בְּזֵעַת אַפֶּיךָ תֹּאכַל לֶחֶם, by the sweat of your face. He was also sent out of Gan Eden."},
+{s:10,n:"ט",q:"עֹנֶשׁ חַוָּה",e:"punishment of Chava",a:"צַעַר לֵידָה",b:"pain in having children",g:"pun"},
+{s:10,n:"י",q:"עֹנֶשׁ הַנָּחָשׁ",e:"punishment of the snake",a:"הוֹלֵךְ עַל הַבֶּטֶן וְאוֹכֵל עָפָר",b:"it crawls on its belly and eats dust",g:"pun",y:"It lost its legs, and people and snakes became enemies."},
+{s:10,n:"יא",q:"עֹנֶשׁ שַׂר הָאוֹפִים",e:"punishment of the chief baker",a:"תָּלוּ אוֹתוֹ",b:"he was hanged",g:"pun",y:"The butler got his job back. Yosef predicted both."},
+// 11 Where
+{s:11,n:"א",q:"גָּר לָבָן",e:"Lavan lived",a:"חָרָן",b:"Charan",g:"plc",x:["ד"]},
+{s:11,n:"ב",q:"חָלַם יַעֲקֹב אֶת חֲלוֹם הַסֻּלָּם",e:"Yaakov dreamed about the ladder",a:"בֵּית אֵל",b:"Beit El",g:"plc",x:["ו"],y:"He woke up and named it Beit El, house of Hashem. Some say it was Har HaMoriah."},
+{s:11,n:"ג",q:"נָחָה הַתֵּיבָה",e:"the ark rested",a:"הָרֵי אֲרָרָט",b:"the mountains of Ararat",g:"plc"},
+{s:11,n:"ד",d:1,q:"גָּרוּ תֶּרַח וּמִשְׁפַּחְתּוֹ",e:"Terach and his family lived",a:"אוּר כַּשְׂדִּים",b:"Ur Kasdim",g:"plc",x:["א"],y:"Later they moved to Charan."},
+{s:11,n:"ה",q:"בָּא הקב״ה לְבַקֵּר אֶת אַבְרָהָם אַחֲרֵי בְּרִית מִילָתוֹ",e:"Hashem came to visit Avraham after his brit milah",a:"אֵלוֹנֵי מַמְרֵא",b:"Elonei Mamre",g:"plc",x:["ט"]},
+{s:11,n:"ו",q:"עָקַד אַבְרָהָם אֶת יִצְחָק",e:"Avraham tied up Yitzchak on the altar",a:"הַר הַמּוֹרִיָּה",b:"Har HaMoriah",g:"plc",x:["ב"],y:"The Beit HaMikdash was built there later."},
+{s:11,n:"ז",d:1,q:"נֶאֱבַק יַעֲקֹב עִם הַמַּלְאָךְ",e:"Yaakov fought with the angel",a:"מַעֲבַר יַבֹּק",b:"the Yabok crossing",g:"plc",y:"Yaakov named the place Peniel. יבק and יעקב share letters, and so does נאבק."},
+{s:11,n:"ח",q:"בְּנֵי יִשְׂרָאֵל גָּרוּ בְּמִצְרַיִם",e:"Bnei Yisrael lived in Egypt",a:"אֶרֶץ גֹּשֶׁן",b:"Goshen",g:"plc"},
+{s:11,n:"ט",q:"נִקְבְּרוּ יַעֲקֹב וְלֵאָה",e:"Yaakov and Leah were buried",a:"מְעָרַת הַמַּכְפֵּלָה",b:"Me'arat HaMachpelah, in Chevron",g:"plc",x:["ה"],y:"Four couples: Adam and Chava, Avraham and Sarah, Yitzchak and Rivka, Yaakov and Leah."},
+{s:11,n:"י",q:"בָּחַר לוֹט לָשֶׁבֶת כְּשֶׁנִּפְרַד מֵאַבְרָהָם",e:"Lot chose to live when he separated from Avraham",a:"סְדוֹם",b:"Sedom",g:"plc"},
+{s:11,n:"יא",q:"נִקְבְּרָה רָחֵל אִמֵּנוּ",e:"Rachel was buried",a:"בֵּית לֶחֶם",b:"Beit Lechem, on the road to Efrat",g:"plc"},
+// 12 Lessons
+{s:12,n:"א",q:"וַתְּמַהֵר וַתְּעַר כַּדָּהּ... וַתִּשְׁאַב לְכָל גְּמַלָּיו",e:"Quickly emptying her jar, she drew for all his camels",a:"חֶסֶד",b:"Do kindness quickly and do extra, even for animals",g:"les",x:["ד","ט","טז","יג","ג"],y:"Eliezer asked only for a little water for himself."},
+{s:12,n:"ב",q:"אֲשֶׁר אֵינֶנָּה טְהֹרָה",e:"That is not pure",a:"לָשׁוֹן נְקִיָּה",b:"Use clean, nice language",g:"les",y:"The Torah wrote extra letters so it would not have to say \"impure\"."},
+{s:12,n:"ג",q:"וַיֹּאמֶר יִשְׂרָאֵל אֶל יוֹסֵף... וְאֶשְׁלָחֲךָ... הִנֵּנִי",e:"Yisrael said to Yosef, I will send you. He answered, I am ready",a:"כִּבּוּד אָב",b:"Honor your parents, even when it is hard",g:"les",x:["ט","א"],y:"Yosef knew his brothers hated him, and he still went right away."},
+{s:12,n:"ד",q:"וְהוּא יֹשֵׁב פֶּתַח הָאֹהֶל כְּחֹם הַיּוֹם",e:"He was sitting at the entrance of the tent in the heat of the day",a:"הַכְנָסַת אוֹרְחִים",b:"Welcome guests",g:"les",x:["א","טז"],y:"Avraham was looking for guests even though he was in pain."},
+{s:12,n:"ה",q:"וַתִּקַּח הַצָּעִיף וַתִּתְכָּס",e:"She took her scarf and covered herself",a:"צְנִיעוּת",b:"Be modest",g:"les",y:"Rivka did this when she first saw Yitzchak."},
+{s:12,n:"ו",q:"וְאָנֹכִי עָפָר וָאֵפֶר",e:"And I am dust and ashes",a:"עֲנָוָה",b:"Be humble",g:"les",x:["יז"],y:"Avraham said this while asking Hashem to save Sedom."},
+{s:12,n:"ז",q:"וַתֹּאמֶר הַפַּעַם אוֹדֶה אֶת ה׳",e:"She said, this time I will thank Hashem",a:"הַכָּרַת הַטּוֹב",b:"Say thank you to Hashem",g:"les",y:"Leah said it when Yehuda was born. יְהוּדָה comes from אוֹדֶה."},
+{s:12,n:"ח",q:"וְאֶת יְהוּדָה שָׁלַח לְפָנָיו... לְהוֹרֹת",e:"He sent Yehuda before him, to point the way",a:"לִמּוּד תּוֹרָה",b:"Torah comes first: set up a place to learn before anything else",g:"les",y:"לְהוֹרֹת is like תּוֹרָה. Yehuda went to set up a beit midrash."},
+{s:12,n:"ט",q:"וַיַּשְׁכֵּם אַבְרָהָם בַּבֹּקֶר",e:"Avraham woke up early in the morning",a:"זְרִיזִים מַקְדִּימִים לְמִצְווֹת",b:"Hurry to do a mitzvah",g:"les",x:["א","ג"]},
+{s:12,n:"י",q:"בַּת בְּתוּאֵל הָאֲרַמִּי... אֲחוֹת לָבָן",e:"The daughter of Betuel, the sister of Lavan",a:"לֹא לִלְמֹד מִמַּעֲשֵׂי רְשָׁעִים",b:"You can be good even when people around you are bad",g:"les",y:"Rivka grew up with wicked people and did not copy them."},
+{s:12,n:"יא",q:"וְאֶת לֵאָה וִילָדֶיהָ אַחֲרֹנִים",e:"And Leah and her children last",a:"אַחֲרוֹן אַחֲרוֹן חָבִיב",b:"The later in line, the more precious",g:"les",y:"Yaakov put Rachel and Yosef at the very back, the safest spot."},
+{s:12,n:"יב",q:"וַעֲלוּ אֶל אָבִי",e:"And go up to my father",a:"אֶרֶץ יִשְׂרָאֵל גְּבוֹהָה מִכָּל הָאֲרָצוֹת",b:"Eretz Yisrael is higher than all other lands",g:"les",y:"That is why we say \"make aliyah\", go up."},
+{s:12,n:"יג",q:"רָחֵל מָסְרָה אֶת הַסִּימָנִים לְלֵאָה",e:"Rachel gave over the signs to Leah",a:"לֹא לְבַיֵּשׁ",b:"Never embarrass someone, even if you have to give something up",g:"les",x:["א"]},
+{s:12,n:"יד",q:"יַעֲקֹב חָזַר בִּשְׁבִיל הַפַּכִּים הַקְּטַנִּים",e:"Yaakov returned for small jugs",a:"צַדִּיקִים שׁוֹמְרִים עַל הַמָּמוֹן שֶׁלָּהֶם",b:"Take care of your things and don't waste, even small things",g:"les",y:"Tzaddikim earn everything honestly, so it is precious to them."},
+{s:12,n:"טו",q:"וַיִּשְׁתַּחוּ יִשְׂרָאֵל עַל רֹאשׁ הַמִּטָּה",e:"Yisrael bowed at the head of the bed",a:"הַשְּׁכִינָה לְמַעְלָה מֵרֹאשׁ הַחוֹלֶה",b:"The Shechinah is above the head of a sick person",g:"les",x:["טז"]},
+{s:12,n:"טז",q:"וַיֵּרָא אֵלָיו ה׳ בְּאֵלֹנֵי מַמְרֵא",e:"Hashem appeared to him in Elonei Mamre",a:"בִּקּוּר חוֹלִים",b:"Visit the sick",g:"les",x:["ד","א","טו"],y:"It was the third day after the brit milah. The next words, sitting at the tent door, teach about guests."},
+{s:12,n:"יז",q:"נַעֲשֶׂה אָדָם",e:"Let us make man",a:"לְהִתְיָעֵץ עִם אֲחֵרִים",b:"Be humble and ask others, even people smaller than you",g:"les",x:["ו"],y:"Hashem spoke with the angels first, even though He did not need their help."},
+// 13 Page 64
+{s:13,n:"א",q:"הִנֵּה אָבִיךָ חֹלֶה, וַיִּקַּח אֶת שְׁנֵי בָנָיו",e:"Your father is ill. So he took his two sons with him",a:"בִּקּוּר חוֹלִים",b:"Visit the sick",g:"les",x:["ד","א","טו","טז","ג"],y:"You already wrote this one on the page."},
+{s:13,n:"ב",q:"יוֹסֵף קָבַר אֶת יַעֲקֹב בְּאֶרֶץ כְּנַעַן",e:"Yosef buried his father in Eretz Canaan",a:"חֶסֶד שֶׁל אֱמֶת",b:"True kindness: taking care of someone who can never pay you back",g:"les",x:["א","ג"],y:"You wrote חסד on the page. It is also honoring his father: Yosef was a ruler and went himself."},
+{s:13,n:"ג",q:"וַיִּשְׁתַּחוּ יִשְׂרָאֵל עַל רֹאשׁ הַמִּטָּה",e:"Yisrael bowed at the head of the bed",a:"הַשְּׁכִינָה לְמַעְלָה מֵרֹאשׁ הַחוֹלֶה",b:"The Shechinah is above the head of a sick person",g:"les",x:["טז"],y:"The same as section 12."},
+{s:13,n:"ד",q:"וַיִּתְחַזֵּק יִשְׂרָאֵל וַיֵּשֶׁב עַל הַמִּטָּה",e:"Yisrael summoned his strength and sat up in bed",a:"כָּבוֹד לַמַּלְכוּת",b:"Give honor to a king or ruler",g:"les",x:["ג"],y:"Yosef was his son, but he was also a ruler."}
+];
+const LISTS = {
+ menashe:["יְשִׂמְךָ אֱלֹקִים כְּאֶפְרַיִם וְכִמְנַשֶּׁה","הַמַּלְאָךְ הַגֹּאֵל אֹתִי מִכָּל רָע יְבָרֵךְ אֶת הַנְּעָרִים, וְיִקָּרֵא בָהֶם שְׁמִי וְשֵׁם אֲבֹתַי אַבְרָהָם וְיִצְחָק, וְיִדְגּוּ לָרֹב בְּקֶרֶב הָאָרֶץ"],
+ rainbow:"בָּרוּךְ אַתָּה ה׳ אֱלֹקֵינוּ מֶלֶךְ הָעוֹלָם, זוֹכֵר הַבְּרִית, וְנֶאֱמָן בִּבְרִיתוֹ, וְקַיָּם בְּמַאֲמָרוֹ",
+ tests:[["לֶךְ לְךָ","Leave your land"],["רָעָב","A famine in Canaan"],["שָׂרָה נִלְקְחָה לְפַרְעֹה","Sarah is taken to Pharaoh"],["מִלְחֶמֶת הַמְּלָכִים","War with the 4 kings"],["נָשָׂא אֶת הָגָר","He marries Hagar",1],["בְּרִית מִילָה","Brit milah at age 99"],["שָׂרָה נִלְקְחָה לַאֲבִימֶלֶךְ","Sarah is taken to Avimelech"],["שִׁלּוּחַ הָגָר","Sending Hagar away"],["שִׁלּוּחַ יִשְׁמָעֵאל","Sending Yishmael away",1],["עֲקֵדַת יִצְחָק","Akeidat Yitzchak"]],
+ noach:[["עֲבוֹדָה זָרָה","Do not serve idols"],["קִלְלַת ה׳","Do not curse Hashem"],["שְׁפִיכוּת דָּמִים","Do not murder"],["גִּלּוּי עֲרָיוֹת","No forbidden marriages"],["גֶּזֶל","Do not steal"],["אֵבֶר מִן הַחַי","Do not eat a limb from a live animal"],["דִּינִים","Set up courts"]]
+};
+function wrongs(it){ // up to 3 wrong choices that are not also right
+  if(it.w) return it.w;
+  const base = it.g==="les" ? 12 : it.s, seen = new Set([(it.a||"")+it.b]), pool=[];
+  for(const o of ITEMS){
+    if(o.g!==it.g || o.s!==base || o===it || (it.x||[]).includes(o.n)) continue;
+    const k=(o.a||"")+o.b; if(seen.has(k)) continue; seen.add(k); pool.push([o.a||"",o.b]);
+  }
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]]}
+  return pool.slice(0,3);
+}
+
+// The Family Reunion: cast, scenes and exam lines. Spoken text is also what voice.py records (audio/<id>.mp3).
+// look: r robe, r2 trim, h hair, b beard (0 none, 1 short, 2 long), c head cover (veil|turban|cap|crown|leaf|band|0), sk skin, p prop, k kid size
+const CAST = {
+ adam:{he:"אָדָם",en:"Adam",v:"am_michael",r:"#6BA547",r2:"#3F7A2A",h:"#6B3F1D",b:1,c:"leaf",sk:"#E8B58A"},
+ chava:{he:"חַוָּה",en:"Chava",v:"af_heart",f:1,r:"#8CC152",r2:"#E9573F",h:"#5A3216",c:"leaf",sk:"#EDBE95"},
+ kayin:{he:"קַיִן",en:"Kayin",v:"am_adam",r:"#C98F35",r2:"#7A5220",h:"#3B2412",b:0,c:"band",sk:"#D99F70",p:"wheat",k:1,q:"I'm the farmer. I grow the vegetables."},
+ hevel:{he:"הֶבֶל",en:"Hevel",v:"am_puck",r:"#F2EAD8",r2:"#6FA3C8",h:"#8A5327",b:0,c:0,sk:"#EDBE95",p:"sheep",k:1,q:"I'm the shepherd with the sheep."},
+ shet:{he:"שֵׁת",en:"Shet",v:"af_sky",r:"#5D9CEC",r2:"#2D5FA0",h:"#6B3F1D",b:0,c:0,sk:"#E8B58A",p:"star",k:1,q:"I'm the youngest. Everybody today comes from me."},
+ noach:{he:"נֹחַ",en:"Noach",v:"am_santa",r:"#4A7FB0",r2:"#23466E",h:"#E6E6E6",b:2,c:"turban",sk:"#E3AC80",p:"hammer"},
+ naamah:{he:"נַעֲמָה",en:"Naamah",v:"bf_emma",f:1,r:"#B26FC4",r2:"#6E3A80",h:"#A9A9A9",c:"veil",sk:"#E8B58A",q:"I found the hammer. My husband built the ark."},
+ shem:{he:"שֵׁם",en:"Shem",v:"am_eric",r:"#3FA796",r2:"#1E6B5E",h:"#3B2412",b:1,c:"cap",sk:"#D99F70",p:"scroll",q:"Avraham's family comes from me."},
+ cham:{he:"חָם",en:"Cham",v:"am_fenrir",r:"#E67E3C",r2:"#8F4313",h:"#1F1410",b:1,c:0,sk:"#D99F70",p:"basket",q:"I'm on feeding duty. Lions first."},
+ yefet:{he:"יֶפֶת",en:"Yefet",v:"bm_fable",r:"#F2C230",r2:"#9A7410",h:"#B5702A",b:0,c:"band",sk:"#F0C8A2",p:"broom",q:"I'm on sweeping duty."},
+ terach:{he:"תֶּרַח",en:"Terach",v:"bm_george",r:"#7D5BA6",r2:"#F2C230",h:"#CFCFCF",b:2,c:"turban",sk:"#D99F70",p:"idol"},
+ avraham:{he:"אַבְרָהָם",en:"Avraham",v:"am_michael",r:"#F4F0E4",r2:"#1B4F9C",h:"#DADADA",b:2,c:"turban",sk:"#E3AC80",p:"staff",q:"I told Dad there is only one Hashem."},
+ nachor:{he:"נָחוֹר",en:"Nachor",v:"bm_lewis",r:"#C0553B",r2:"#70270F",h:"#4A2C14",b:1,c:"cap",sk:"#D99F70",q:"I'm brother number two. I marry Milcah."},
+ haran:{he:"הָרָן",en:"Haran",v:"am_liam",r:"#2F8F9D",r2:"#0F4F59",h:"#3B2412",b:1,c:"band",sk:"#D99F70",q:"I'm brother number three. I have 3 kids of my own."},
+ lot:{he:"לוֹט",en:"Lot",v:"am_echo",r:"#8AA33B",r2:"#4C5D14",h:"#3B2412",b:0,c:"cap",sk:"#E3AC80",p:"bag",k:1,q:"I travel with my uncle Avraham."},
+ milcah:{he:"מִלְכָּה",en:"Milcah",v:"af_nova",f:1,r:"#E58FB1",r2:"#9C3A63",h:"#3B2412",c:"veil",sk:"#E8B58A",k:1,q:"I marry Nachor. My name sounds like queen."},
+ yiscah:{he:"יִסְכָּה",en:"Yiscah",v:"af_bella",f:1,r:"#F0B44C",r2:"#A3660E",h:"#2A1A10",c:"veil",sk:"#EDBE95",p:"star",k:1,q:"Rashi says my other name is Sarah."},
+ sarah:{he:"שָׂרָה",en:"Sarah",v:"af_bella",f:1,r:"#F0B44C",r2:"#A3660E",h:"#BDBDBD",c:"veil",sk:"#EDBE95",p:"lamp",q:"I had a baby at 90, and I laughed."},
+ hagar:{he:"הָגָר",en:"Hagar",v:"af_kore",f:1,r:"#4DB6AC",r2:"#F2C230",h:"#1F1410",c:"band",sk:"#D99F70",p:"jug",q:"I was Sarah's maidservant. My son is Yishmael."},
+ yitzchak:{he:"יִצְחָק",en:"Yitzchak",v:"am_puck",r:"#7FB3E6",r2:"#2D5FA0",h:"#6B3F1D",b:1,c:"turban",sk:"#E8B58A",q:"My name means he will laugh."},
+ yishmael:{he:"יִשְׁמָעֵאל",en:"Yishmael",v:"am_onyx",r:"#A0673A",r2:"#4F2C10",h:"#1F1410",b:1,c:"band",sk:"#D99F70",p:"bow",q:"I'm Yitzchak's big brother, and I have a bow."},
+ betuel:{he:"בְּתוּאֵל",en:"Betuel",v:"bm_daniel",r:"#5F7D4E",r2:"#2F4722",h:"#9A9A9A",b:2,c:"turban",sk:"#D99F70",q:"I'm the father of Lavan and Rivka."},
+ lavan:{he:"לָבָן",en:"Lavan",v:"bm_lewis",r:"#FAFAFA",r2:"#D9A21C",h:"#4A2C14",b:1,c:"turban",sk:"#E3AC80",p:"gold",q:"Ooh, is that gold? Let me hold it for you."},
+ rivka:{he:"רִבְקָה",en:"Rivka",v:"af_sarah",f:1,r:"#E0719A",r2:"#8F2F56",h:"#5A3216",c:"veil",sk:"#EDBE95",p:"jug",q:"Are your camels thirsty? I'll help!"},
+ eisav:{he:"עֵשָׂו",en:"Eisav",v:"am_onyx",r:"#B5402A",r2:"#5F1A0C",h:"#C4461F",b:2,c:0,sk:"#E39A72",p:"bow",q:"I'm red, hairy, and I came out first."},
+ yaakov:{he:"יַעֲקֹב",en:"Yaakov",v:"am_eric",r:"#3F73B8",r2:"#F4F0E4",h:"#5A3216",b:1,c:"turban",sk:"#E8B58A",p:"scroll",q:"I held my brother's heel. I love to learn."},
+ elifaz:{he:"אֱלִיפַז",en:"Elifaz",v:"am_fenrir",r:"#8C6A3F",r2:"#3F2B10",h:"#A83B1B",b:1,c:"band",sk:"#D99F70",q:"I'm Eisav's son."},
+ amalek:{he:"עֲמָלֵק",en:"Amalek",v:"am_adam",r:"#4A4A55",r2:"#B5402A",h:"#5F1A0C",b:0,c:"band",sk:"#D99F70",p:"bow",k:1,q:"Eisav is my grandpa. I'm trouble."},
+ rachel:{he:"רָחֵל",en:"Rachel",v:"af_heart",f:1,r:"#E9573F",r2:"#F2C230",h:"#3B2412",c:"veil",sk:"#EDBE95",p:"sheep",q:"I'm the shepherd. Yaakov rolled a stone for me."},
+ leah:{he:"לֵאָה",en:"Leah",v:"af_nova",f:1,r:"#6C8FD6",r2:"#2B4687",h:"#5A3216",c:"veil",sk:"#E8B58A",p:"flower",q:"I'm the older sister. I married Yaakov first."},
+ bilhah:{he:"בִּלְהָה",en:"Bilhah",v:"af_river",f:1,r:"#F08A6C",r2:"#A33B1D",h:"#1F1410",c:"band",sk:"#E3AC80",p:"basket",q:"I'm on Team Rachel."},
+ zilpah:{he:"זִלְפָּה",en:"Zilpah",v:"af_jessica",f:1,r:"#8FA9E0",r2:"#3C5AA0",h:"#2A1A10",c:"band",sk:"#E3AC80",p:"jug",q:"I'm on Team Leah."},
+ dan:{he:"דָּן",en:"Dan",v:"am_liam",r:"#4F8FBF",r2:"#1D4A6E",h:"#3B2412",b:0,c:"cap",sk:"#E3AC80",p:"scales",k:1,q:"My name means judge."},
+ naftali:{he:"נַפְתָּלִי",en:"Naftali",v:"am_echo",r:"#D9812B",r2:"#7A420D",h:"#8A5327",b:0,c:"band",sk:"#E8B58A",p:"deer",k:1,q:"I'm as fast as a deer."},
+ gad:{he:"גָּד",en:"Gad",v:"am_puck",r:"#7A8C5A",r2:"#3E4A26",h:"#3B2412",b:0,c:"cap",sk:"#D99F70",p:"star",k:1,q:"My name means good luck."},
+ asher:{he:"אָשֵׁר",en:"Asher",v:"bm_fable",r:"#F2C230",r2:"#6B7F1E",h:"#6B3F1D",b:0,c:0,sk:"#E8B58A",p:"jug",k:1,q:"My name means happy. Try my olive oil!"},
+ yosef:{he:"יוֹסֵף",en:"Yosef",v:"am_michael",r:"stripes",r2:"#F2C230",h:"#3B2412",b:0,c:"band",sk:"#EDBE95",q:"Do you like my coat?"},
+ binyamin:{he:"בִּנְיָמִין",en:"Binyamin",v:"af_sky",r:"#9B6BC0",r2:"#5B2F7D",h:"#5A3216",b:0,c:0,sk:"#EDBE95",p:"star",k:1,q:"I'm brother number 12, the baby."},
+ dina:{he:"דִּינָה",en:"Dina",v:"af_jessica",f:1,r:"#F28FB0",r2:"#B2406A",h:"#5A3216",c:"veil",sk:"#E8B58A",p:"flower",k:1,q:"I'm the girl with all the brothers."},
+ levi:{he:"לֵוִי",en:"Levi",v:"am_eric",r:"#F4F0E4",r2:"#2F8F9D",h:"#3B2412",b:1,c:"turban",sk:"#E3AC80",p:"harp"},
+ gershon:{he:"גֵּרְשׁוֹן",en:"Gershon",v:"am_puck",r:"#B26FC4",r2:"#5B2F7D",h:"#5A3216",b:0,c:"cap",sk:"#E8B58A",p:"cloth",k:1,q:"My family will carry the curtains."},
+ kehat:{he:"קְהָת",en:"Kehat",v:"am_liam",r:"#D9A21C",r2:"#7A5A08",h:"#3B2412",b:0,c:"cap",sk:"#D99F70",p:"ark",k:1,q:"My family will carry the Aron."},
+ merari:{he:"מְרָרִי",en:"Merari",v:"am_fenrir",r:"#8A5327",r2:"#4A2A10",h:"#1F1410",b:0,c:"cap",sk:"#D99F70",p:"board",k:1,q:"My family will carry the heavy boards."},
+ yehuda:{he:"יְהוּדָה",en:"Yehuda",v:"am_onyx",r:"#C0392B",r2:"#F2C230",h:"#3B2412",b:1,c:"crown",sk:"#D99F70",p:"lion"},
+ tamar:{he:"תָּמָר",en:"Tamar",v:"bf_isabella",f:1,r:"#4FA96A",r2:"#1F6238",h:"#3B2412",c:"veil",sk:"#E3AC80",q:"I'm the mother of the twins."},
+ peretz:{he:"פֶּרֶץ",en:"Peretz",v:"am_puck",r:"#E67E3C",r2:"#8F4313",h:"#3B2412",b:0,c:0,sk:"#E8B58A",p:"crownp",k:1,q:"I pushed out first. King David comes from me."},
+ zerach:{he:"זֶרַח",en:"Zerach",v:"af_sky",r:"#5D9CEC",r2:"#C0392B",h:"#8A5327",b:0,c:0,sk:"#E8B58A",p:"string",k:1,q:"They tied a red string on my hand."},
+ osnat:{he:"אָסְנַת",en:"Osnat",v:"bf_isabella",f:1,r:"#FAFAFA",r2:"#2F8F9D",h:"#1F1410",c:"crown",sk:"#E3AC80",q:"I'm Yosef's wife, in Egypt."},
+ menashe:{he:"מְנַשֶּׁה",en:"Menashe",v:"am_liam",r:"#3FA796",r2:"#F2C230",h:"#1F1410",b:0,c:"band",sk:"#D99F70",k:1,q:"I'm the firstborn."},
+ efraim:{he:"אֶפְרַיִם",en:"Efraim",v:"af_sky",r:"#E58FB1",r2:"#7A3A9C",h:"#1F1410",b:0,c:"band",sk:"#D99F70",p:"scroll",k:1,q:"I'm younger, but Grandpa put my name first."}
+};
+// lines: [who, words]. tags: who loses a name tag. ask: exam lines on this scene [letter key, who asks, words]
+const SCENES = [
+ {t:"Adam's garden",bg:"garden",lines:[
+  ["adam","Hey! I'm Adam, the first person ever. No birthday cake, because nobody had invented a baker yet."],
+  ["chava","And I'm Chava, Adam's wife. He's so happy you came. It used to be just us!"],
+  ["adam","Come meet our 3 boys! Boys, say hello!"],
+  ["kayin","I'm Kayin. I'm the farmer. Does anybody want a cucumber?"],
+  ["hevel","I'm Hevel, the shepherd, and this is my sheep. She says hello too."],
+  ["shet","And I'm Shet, the youngest! Everybody in the whole world today comes from me."]],
+  tags:["kayin","hevel","shet","chava"],ask:[["א","adam","Quick! Who are my 3 sons?"],["יד","adam","And what is my wife's name?"]]},
+ {t:"All aboard the ark",bg:"ark",lines:[
+  ["noach","Ahoy! I'm Noach. I built this ark for 120 years, and now I can't find my hammer."],
+  ["naamah","It's in your hand, dear. Hello! I'm Naamah, Noach's wife."],
+  ["noach","Boys! Roll call!"],
+  ["shem","Shem is here! One day, Avraham's family will come from me."],
+  ["cham","Cham is here! I'm on feeding duty. The lions always go first."],
+  ["yefet","Yefet is here. I'm on sweeping duty. There are so many animals. So much sweeping."]],
+  tags:["naamah","shem","cham","yefet"],ask:[["ב","noach","What is my wife's name? She found my hammer!"]]},
+ {t:"Terach's idol shop",bg:"shop",lines:[
+  ["terach","Welcome to my idol shop! I'm Terach. Nothing here works, and there are no refunds."],
+  ["avraham","I'm Avraham. Dad, a statue can't even scratch its own nose. There is only one Hashem!"],
+  ["nachor","I'm Nachor, brother number two. I just sweep up when Avraham breaks things."],
+  ["haran","And I'm Haran, brother number three. Remember my name. My kids are coming up next!"]],
+  tags:["avraham","nachor","haran"],ask:[["ד","terach","Three sons, and one keeps breaking my idols! Who are they?"]]},
+ {t:"Haran's house",bg:"house",lines:[
+  ["haran","It's me again, Haran, Avraham's brother. I also have 3 kids: one boy and two girls."],
+  ["lot","I'm Lot! I go everywhere with my uncle Avraham."],
+  ["milcah","I'm Milcah. It sounds like queen, thank you very much. I marry Nachor."],
+  ["yiscah","And I'm Yiscah. Want to hear a secret? Rashi says I have another name, and you know it. Sarah!"]],
+  tags:["lot","milcah","yiscah"],ask:[["גh","haran","Who are my 3 children?"]]},
+ {t:"Avraham's tent",bg:"tent",lines:[
+  ["avraham","Shalom! Come in, come in! Are you hungry? Everyone who visits my tent gets lunch."],
+  ["sarah","I'm Sarah, Avraham's wife. When I heard I would have a baby at 90, I laughed."],
+  ["yitzchak","That baby was me! I'm Yitzchak. My name means, he will laugh."],
+  ["hagar","I'm Hagar. I was Sarah's maidservant, and I'm the mother of Yishmael."],
+  ["yishmael","I'm Yishmael, the big brother. Stand back, I'm practicing with my bow!"]],
+  tags:["sarah","yitzchak","hagar","yishmael"],ask:[["כד","avraham","Who are my 2 sons?"],["ו","yishmael","Who is my mother?"],["יא","sarah","Who was my maidservant?"]]},
+ {t:"Betuel's well",bg:"well",lines:[
+  ["betuel","Good evening. I'm Betuel. My father is Nachor, and I have 2 famous children."],
+  ["lavan","I'm Lavan. Ooh, is that gold? Let me hold it for you. I promise to give it back."],
+  ["rivka","Lavan! Don't listen to my brother. I'm Rivka. Are your 10 camels thirsty? I'll get water for all of them!"]],
+  tags:["betuel","lavan","rivka"],ask:[["יב","rivka","Who is my father? Careful! It is not Lavan."],["יג","betuel","Who are my 2 children?"]]},
+ {t:"The very different twins",bg:"tent",lines:[
+  ["yitzchak","Remember me? Yitzchak! Rivka and I had twins, and they are not alike at all."],
+  ["eisav","I'm Eisav! I'm red, I'm hairy, and I came out first. What's for lunch?"],
+  ["yaakov","I'm Yaakov. I came out holding his heel. I like learning in the tent."],
+  ["elifaz","I'm Elifaz. My dad is Eisav. Yes, the hairy one!"],
+  ["amalek","And I'm Amalek. Elifaz is my dad, so Eisav is my grandpa. I'm trouble."]],
+  tags:["eisav","yaakov","elifaz","amalek"],ask:[["כג","yitzchak","Who are my twin sons?"],["כו","eisav","What is my son's name?"],["יח","eisav","And what is my grandson's name?"]]},
+ {t:"Lavan's daughters",bg:"well",lines:[
+  ["lavan","It's me again, Lavan. I have 2 daughters. Sometimes I mix them up. On purpose."],
+  ["rachel","I'm Rachel, and I'm a shepherd. Yaakov rolled a giant stone off the well for me."],
+  ["leah","I'm Leah, the older sister. I married Yaakov first. Surprise!"],
+  ["bilhah","I'm Bilhah, Rachel's maidservant. Go, Team Rachel!"],
+  ["zilpah","I'm Zilpah, Leah's maidservant. Go, Team Leah!"]],
+  tags:["rachel","leah","bilhah","zilpah"],ask:[["טו","lavan","Who are my 2 daughters?"],["כא","yaakov","Who are my wives? There are 2 blanks."],["ט","rachel","Who is my maidservant?"],["י","leah","And who is my maidservant?"]]},
+ {t:"Team Bilhah and Team Zilpah",bg:"camp",lines:[
+  ["bilhah","Hi, it's Bilhah! These are my 2 boys."],
+  ["dan","I'm Dan. My name means judge. I judge that bedtime is cancelled!"],
+  ["naftali","I'm Naftali. I'm as fast as a deer. Did you see me run? No? Exactly."],
+  ["zilpah","And I'm Zilpah! Here are my 2 boys."],
+  ["gad","I'm Gad. My name means good luck. Good luck on your test!"],
+  ["asher","I'm Asher. My name means happy. Try my olive oil, it's the best!"]],
+  tags:["dan","naftali","gad","asher"],ask:[["יט","bilhah","Who are my 2 boys?"],["יז","zilpah","Who are my 2 boys?"]]},
+ {t:"The striped coat",bg:"camp",lines:[
+  ["rachel","Rachel here. I have 2 boys."],
+  ["yosef","I'm Yosef. Do you like my coat? My brothers don't."],
+  ["binyamin","I'm Binyamin, the baby. Brother number 12!"],
+  ["leah","I'm Leah. I have 6 boys and one girl."],
+  ["dina","That's me, Dina! One girl, and so many brothers. Do you know how long I wait for the bathroom?"]],
+  tags:["yosef","binyamin","dina"],ask:[["כה","rachel","Who are my 2 boys?"],["טז","dina","Who is my mother?"]]},
+ {t:"Levi's moving company",bg:"desert",lines:[
+  ["levi","I'm Levi. One day, my 3 sons' families will carry the Mishkan through the desert."],
+  ["gershon","I'm Gershon! We carry the curtains. Nice and soft."],
+  ["kehat","I'm Kehat! We carry the holy Aron."],
+  ["merari","I'm Merari. We carry the heavy boards. Of course we do."]],
+  tags:["gershon","kehat","merari"],ask:[["ה","levi","Who are my 3 sons?"]]},
+ {t:"Twins again!",bg:"house",lines:[
+  ["yehuda","I'm Yehuda. Kings will come from my family."],
+  ["tamar","And I'm Tamar. We have twins, and even being born was a race."],
+  ["zerach","I'm Zerach. I put my hand out first, so they tied a red string on it."],
+  ["peretz","Then I'm Peretz, and I pushed right past him! King David comes from me."]],
+  tags:["tamar","zerach","peretz"],ask:[["ז","tamar","Who are the twins Yehuda and I had?"]]},
+ {t:"Yosef in Egypt",bg:"egypt",lines:[
+  ["yosef","It's Yosef! I moved to Egypt. Now I'm second to the king. Nice hat, right?"],
+  ["osnat","I'm Osnat. I'm Yosef's wife, and I live here in Egypt."],
+  ["menashe","I'm Menashe, the firstborn."],
+  ["efraim","I'm Efraim. I'm younger, but Grandpa Yaakov put my name first."]],
+  tags:["osnat","menashe","efraim"],ask:[["כ","yosef","What is my wife's name?"],["כב","yosef","Who are my 2 sons?"]]},
+ {t:"The big family photo",bg:"party",lines:[
+  ["avraham","Everybody squeeze in for the big photo! Fathers on this side. I'm number one, Avraham."],
+  ["yitzchak","Number two, Yitzchak!"],
+  ["yaakov","Number three, Yaakov!"],
+  ["sarah","Mothers on this side! Sarah."],
+  ["rivka","Rivka!"],
+  ["rachel","Rachel!"],
+  ["leah","And Leah! Now everybody say, Bereshit!"]],
+  tags:[],ask:[["כז","avraham","Who are the 3 fathers?"],["ח","sarah","And who are the 4 mothers?"]]}
+];
+// exam letter key -> answer characters
+const ANSWERS = {"א":["kayin","hevel","shet"],"ב":["naamah"],"גh":["lot","milcah","yiscah"],"ד":["avraham","nachor","haran"],"ה":["gershon","kehat","merari"],"ו":["hagar"],"ז":["peretz","zerach"],"ח":["sarah","rivka","rachel","leah"],"ט":["bilhah"],"י":["zilpah"],"יא":["hagar"],"יב":["betuel"],"יג":["lavan","rivka"],"יד":["chava"],"טו":["rachel","leah"],"טז":["leah"],"יז":["gad","asher"],"יח":["amalek"],"יט":["dan","naftali"],"כ":["osnat"],"כא":["rachel","leah"],"כב":["menashe","efraim"],"כג":["yaakov","eisav"],"כד":["yitzchak","yishmael"],"כה":["yosef","binyamin"],"כו":["elifaz"],"כז":["avraham","yitzchak","yaakov"]};
+const HOST = {start:"Welcome to the Bereshit family reunion! You are the photographer. Meet each family, then help me, because their name tags keep falling off!",tags:"Oh no! The name tags fell off! Who is who?",snap:"Say Bereshit! What a great family photo."};
+
+{
+const $=i=>document.getElementById(i),H=s=>`<span class="he">${s}</span>`;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// ---------- drawing ----------
+const PROP={
+ wheat:`<g stroke="#C9971C" stroke-width="3" fill="#F2C230"><path d="M102 170V112"/><ellipse cx="97" cy="112" rx="4" ry="8"/><ellipse cx="107" cy="112" rx="4" ry="8"/><ellipse cx="102" cy="100" rx="4" ry="9"/><ellipse cx="97" cy="127" rx="4" ry="8"/><ellipse cx="107" cy="127" rx="4" ry="8"/></g>`,
+ sheep:`<g><path d="M90 190v10M108 190v10" stroke="#333" stroke-width="4"/><g fill="#fff" stroke="#D8D8D8"><circle cx="88" cy="180" r="10"/><circle cx="100" cy="174" r="12"/><circle cx="111" cy="181" r="10"/><circle cx="99" cy="185" r="11"/></g><ellipse cx="82" cy="172" rx="8" ry="9" fill="#444"/><circle cx="80" cy="170" r="2" fill="#fff"/></g>`,
+ star:`<path d="M102 118l4 9 10 1-7 7 2 10-9-5-9 5 2-10-7-7 10-1z" fill="#FFC83D" stroke="#C98F10" stroke-width="1.5"/>`,
+ hammer:`<path d="M102 158V112" stroke="#8A5327" stroke-width="6" stroke-linecap="round"/><rect x="88" y="98" width="29" height="15" rx="3" fill="#7C8794"/>`,
+ scroll:`<rect x="86" y="112" width="30" height="34" fill="#FFF4D6"/><rect x="82" y="107" width="7" height="44" rx="3" fill="#A0673A"/><rect x="113" y="107" width="7" height="44" rx="3" fill="#A0673A"/><path d="M93 120h16M93 128h16M93 136h11" stroke="#8A7650" stroke-width="2"/>`,
+ basket:`<path d="M86 134q16-26 32 0" fill="none" stroke="#8A5327" stroke-width="4"/><path d="M83 134h38l-6 24H89z" fill="#C98F35"/><circle cx="95" cy="132" r="6" fill="#D9482F"/><circle cx="107" cy="131" r="6" fill="#8CC152"/>`,
+ broom:`<path d="M102 174V100" stroke="#8A5327" stroke-width="5"/><path d="M92 172h20l5 26H87z" fill="#E9B65A"/>`,
+ idol:`<rect x="90" y="150" width="25" height="8" fill="#777"/><path d="M93 150v-26q10-12 19 0v26z" fill="#9AA3AD"/><circle cx="99" cy="128" r="2"/><circle cx="106" cy="128" r="2"/><path d="M98 137h9" stroke="#333" stroke-width="2"/>`,
+ staff:`<path d="M104 200V96q0-14 12-12" fill="none" stroke="#8A5327" stroke-width="6" stroke-linecap="round"/>`,
+ bag:`<path d="M88 158q-4-26 14-30 18 4 14 30z" fill="#B97A42"/><path d="M95 128h14" stroke="#6B3D1A" stroke-width="5"/>`,
+ lamp:`<path d="M88 140h28q-4 16-14 16t-14-16z" fill="#C98F35"/><path d="M102 137q-9-10 0-22 9 12 0 22z" fill="#FFC83D" stroke="#E67E3C" stroke-width="2"/>`,
+ jug:`<path d="M95 112h14l-2 10q12 8 8 26H89q-4-18 8-26z" fill="#C0703A"/><path d="M110 122q14 4 4 18" fill="none" stroke="#8F4B1E" stroke-width="4"/>`,
+ bow:`<path d="M98 98q28 30 0 64" fill="none" stroke="#8A5327" stroke-width="5"/><path d="M98 98v64" stroke="#eee" stroke-width="2"/>`,
+ gold:`<g fill="#FFC83D" stroke="#C98F10" stroke-width="2"><circle cx="94" cy="142" r="9"/><circle cx="110" cy="142" r="9"/><circle cx="102" cy="130" r="9"/></g>`,
+ flower:`<path d="M102 160v-34" stroke="#3E9B63" stroke-width="4"/><g fill="#F28FB0"><circle cx="102" cy="112" r="7"/><circle cx="93" cy="119" r="7"/><circle cx="111" cy="119" r="7"/><circle cx="97" cy="128" r="7"/><circle cx="107" cy="128" r="7"/></g><circle cx="102" cy="120" r="5" fill="#FFC83D"/>`,
+ scales:`<path d="M102 158v-46M86 116h32" stroke="#8A6A10" stroke-width="4"/><path d="M79 134h16q-8 10-16 0zM109 134h16q-8 10-16 0z" fill="#F2C230"/><path d="M86 116l-6 18M86 116l7 18M118 116l-7 18M118 116l6 18" stroke="#8A6A10"/>`,
+ deer:`<g fill="#B5702A"><ellipse cx="104" cy="176" rx="15" ry="9"/><path d="M92 178l-5-22 8 2 5 14z"/><ellipse cx="87" cy="155" rx="8" ry="6"/></g><path d="M89 149q-6-8-2-15M89 149q4-7 8-11M95 184v15M113 184v15" stroke="#6B3D1A" stroke-width="3" fill="none"/>`,
+ harp:`<path d="M90 154q-4-40 26-46-2 26-10 46z" fill="none" stroke="#C98F10" stroke-width="5"/><path d="M96 152l2-30M101 152l4-36" stroke="#fff" stroke-width="2"/>`,
+ cloth:`<path d="M86 116h32v34q-8 6-16 0-8-6-16 0z" fill="#7B4FB5"/><path d="M86 126h32" stroke="#D9A21C" stroke-width="4"/>`,
+ ark:`<rect x="84" y="128" width="36" height="22" fill="#F2C230" stroke="#A3780E" stroke-width="2"/><path d="M78 146h48" stroke="#A3780E" stroke-width="4"/><path d="M88 127q6-13 13-3 7-10 14 3" fill="none" stroke="#A3780E" stroke-width="4"/>`,
+ board:`<rect x="96" y="92" width="14" height="106" rx="2" fill="#B97A42" stroke="#6B3D1A" stroke-width="2"/>`,
+ lion:`<circle cx="104" cy="136" r="17" fill="#C9761C"/><circle cx="104" cy="137" r="11" fill="#F2C230"/><circle cx="100" cy="134" r="1.8"/><circle cx="108" cy="134" r="1.8"/><path d="M101 141q3 3 6 0" stroke="#333" fill="none" stroke-width="1.6"/>`,
+ crownp:`<path d="M88 146v-24l8 9 7-13 7 13 8-9v24z" fill="#FFC83D" stroke="#C98F10" stroke-width="2"/>`,
+ string:`<path d="M89 112q8 5 14 0" stroke="#D9202F" stroke-width="5" fill="none"/>`
+};
+let uid=0;
+function draw(id){const gid="st"+(++uid);
+  const c=CAST[id],sk=c.sk,S=c.r==="stripes",robe=S?`url(#${gid})`:c.r,k=c.k?"translate(16 54) scale(.73)":"";
+  const veil=c.c==="veil",hd={
+   veil:`<path d="M28 62Q24 14 60 14t32 48l-6-3Q84 32 60 32T34 59z" fill="${c.r2}"/>`,
+   turban:`<path d="M31 44Q30 14 60 13t29 31Q60 32 31 44z" fill="${c.r2}"/><path d="M34 34q26-12 52 2M40 24q22-8 42 6" stroke="#fff" stroke-opacity=".45" stroke-width="3" fill="none"/>`,
+   cap:`<path d="M34 38Q36 18 60 18t26 20Q60 28 34 38z" fill="${c.r2}"/>`,
+   band:`<path d="M31 44q29-14 58 0l-1-8Q60 22 32 36z" fill="${c.r2}"/>`,
+   crown:`<path d="M36 34V12l12 10 12-14 12 14 12-10v22Q60 24 36 34z" fill="#FFC83D" stroke="#C98F10" stroke-width="2"/>`,
+   leaf:`<g fill="#5FA83B"><ellipse cx="38" cy="32" rx="9" ry="5" transform="rotate(-45 38 32)"/><ellipse cx="51" cy="23" rx="9" ry="5" transform="rotate(-18 51 23)"/><ellipse cx="68" cy="23" rx="9" ry="5" transform="rotate(18 68 23)"/><ellipse cx="82" cy="32" rx="9" ry="5" transform="rotate(45 82 32)"/></g>`,0:""}[c.c||0];
+  const back=veil?`<path d="M26 58Q24 12 60 12t34 46q4 40-2 58H28q-6-18-2-58z" fill="${c.r2}"/>`:c.f?`<path d="M28 54Q28 18 60 18t32 36q6 40-4 56H32q-10-16-4-56z" fill="${c.h}"/>`:`<path d="M30 56Q28 19 60 19t30 37l-4 8H34z" fill="${c.h}"/>`;
+  const fringe=veil?`<path d="M35 48q8-16 25-16t25 16q-12-10-25-10t-25 10z" fill="${c.h}"/>`:`<path d="M32 48Q36 24 60 24t28 24q-14-12-28-11T32 48z" fill="${c.h}"/>`;
+  const beard=c.b?`<path d="M33 60q2 ${c.b>1?52:32} 27 ${c.b>1?58:36}q25-${c.b>1?6:4} 27-${c.b>1?58:36}-6 6-14 5-6-3-13-3t-13 3q-8 1-14-5z" fill="${c.h}"/>`:"";
+  return `<svg viewBox="0 0 130 204" aria-hidden="true">${S?`<defs><linearGradient id="${gid}" x1="0" x2="26" y1="0" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="repeat"><stop offset="0" stop-color="#D9482F"/><stop offset=".25" stop-color="#D9482F"/><stop offset=".25" stop-color="#FFC83D"/><stop offset=".5" stop-color="#FFC83D"/><stop offset=".5" stop-color="#3E9B63"/><stop offset=".75" stop-color="#3E9B63"/><stop offset=".75" stop-color="#1B4F9C"/><stop offset="1" stop-color="#1B4F9C"/></linearGradient></defs>`:""}<g transform="${k}"><g class="bod">
+  ${back}<ellipse cx="47" cy="199" rx="12" ry="5" fill="#6B3D1A"/><ellipse cx="73" cy="199" rx="12" ry="5" fill="#6B3D1A"/>
+  <path d="M42 92h36q12 4 15 28l7 76H20l7-76q3-24 15-28z" fill="${robe}"/><path d="M23 188h74l1 8H22z" fill="${c.r2}"/><path d="M29 138q31 9 62 0v10q-31 9-62 0z" fill="${c.r2}"/>
+  <path d="M33 104q-16 22-10 42" stroke="${S?"#D9482F":c.r}" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="24" cy="150" r="8" fill="${sk}"/>
+  ${c.p?PROP[c.p]:""}<g class="arm"><path d="M86 106q14 14 14 30" stroke="${S?"#1B4F9C":c.r}" stroke-width="15" stroke-linecap="round" fill="none"/><circle cx="101" cy="141" r="8" fill="${sk}"/></g>
+  <rect x="52" y="80" width="16" height="16" fill="${sk}"/><circle cx="60" cy="54" r="29" fill="${sk}"/><circle cx="31" cy="57" r="5" fill="${sk}"/><circle cx="89" cy="57" r="5" fill="${sk}"/>
+  ${fringe}${beard}<g class="eye"><ellipse cx="49" cy="54" rx="6.5" ry="7.5" fill="#fff"/><ellipse cx="71" cy="54" rx="6.5" ry="7.5" fill="#fff"/><circle cx="50" cy="55" r="3.6" fill="#2A1A10"/><circle cx="70" cy="55" r="3.6" fill="#2A1A10"/>${c.f?`<path d="M42 50l-4-3M78 50l4-3" stroke="#2A1A10" stroke-width="2"/>`:""}</g>
+  <path d="M43 43q6-4 12-1M65 42q6-3 12 1" stroke="${c.h}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="41" cy="65" r="4.5" fill="#E9573F" opacity=".25"/><circle cx="79" cy="65" r="4.5" fill="#E9573F" opacity=".25"/><path d="M58 60q2 4 5 1" stroke="#00000055" stroke-width="2" fill="none"/>
+  <path class="mo" d="M51 69q9 11 18 0z" fill="#8E1B2D" stroke="#6B1220" stroke-width="1.5" stroke-linejoin="round"/>${hd}</g></g></svg>`;
+}
+const hill=(a,b)=>`<path d="M0 500V390q200-60 420-14t380-20v144z" fill="${a}"/><path d="M0 500v-62q260-30 460 0t340-14v76z" fill="${b}"/>`;
+const tree=(x,y,f)=>`<rect x="${x-9}" y="${y}" width="18" height="90" fill="#7A5230"/><circle cx="${x}" cy="${y-20}" r="58" fill="#4F9A3C"/><circle cx="${x-34}" cy="${y+4}" r="36" fill="#5FAE49"/><circle cx="${x+34}" cy="${y+4}" r="36" fill="#5FAE49"/>${f?[[-28,-30],[20,-44],[34,4],[-40,8],[2,-6]].map(p=>`<circle cx="${x+p[0]}" cy="${y+p[1]}" r="8" fill="#D9482F"/>`).join(""):""}`;
+const sun=`<circle cx="700" cy="150" r="44" fill="#FFC83D"/>`;
+const BG={
+ garden:`<rect width="800" height="500" fill="#A9DCF5"/>${sun}${hill("#8CC869","#6DB04C")}${tree(110,280,1)}${tree(690,300,1)}<g fill="#F28FB0"><circle cx="250" cy="420" r="8"/><circle cx="520" cy="410" r="8"/><circle cx="600" cy="450" r="8"/></g>`,
+ ark:`<rect width="800" height="500" fill="#7FA6C4"/><g stroke="#DCEBF5" stroke-width="4">${Array.from({length:26},(_,i)=>`<path d="M${i*33} ${(i*97)%240}l-8 26"/>`).join("")}</g><path d="M0 330h800v170H0z" fill="#A66A35"/><path d="M0 370h800M0 420h800M0 465h800" stroke="#7A4A20" stroke-width="5"/><path d="M0 300h800v30H0z" fill="#7A4A20"/><g fill="#7A4A20"><rect x="70" y="190" width="20" height="120"/><rect x="710" y="190" width="20" height="120"/></g>`,
+ shop:`<rect width="800" height="500" fill="#E8CFA0"/><rect y="400" width="800" height="100" fill="#B98A50"/><g fill="#8A5A2B"><rect x="40" y="250" width="220" height="14"/><rect x="540" y="250" width="220" height="14"/></g>${[80,150,220,580,650,720].map(x=>`<path d="M${x-20} 250v-46q20-26 40 0v46z" fill="#97A1AB"/><circle cx="${x-7}" cy="212" r="3"/><circle cx="${x+7}" cy="212" r="3"/><path d="M${x-7} 228h14" stroke="#333" stroke-width="3"/>`).join("")}<path d="M0 0h800v40q-50 34-100 0-50 34-100 0-50 34-100 0-50 34-100 0-50 34-100 0-50 34-100 0-50 34-100 0-50 34-100 0z" fill="#7D5BA6"/>`,
+ house:`<rect width="800" height="500" fill="#F3D9B0"/><rect y="400" width="800" height="100" fill="#C08B50"/><g fill="#A9DCF5" stroke="#A66A35" stroke-width="10"><path d="M90 330V220q50-60 100 0v110z"/><path d="M610 330V220q50-60 100 0v110z"/></g><rect x="260" y="420" width="280" height="50" rx="25" fill="#B2406A"/>`,
+ tent:`<rect width="800" height="500" fill="#F9C98A"/>${sun}${hill("#E9B65A","#D99A3C")}<path d="M60 420L400 120l340 300z" fill="#FFF7E6"/><path d="M400 120l340 300H560z" fill="#E6D8BC"/><path d="M400 190L300 420h200z" fill="#7A5230"/>`,
+ well:`<rect width="800" height="500" fill="#F7B98F"/>${sun}${hill("#D9B26A","#C4964A")}<g><rect x="60" y="350" width="150" height="76" rx="10" fill="#9AA3AD"/><ellipse cx="135" cy="350" rx="75" ry="18" fill="#7C8794"/><ellipse cx="135" cy="350" rx="56" ry="11" fill="#1B4F9C"/><path d="M76 350V240M194 350V240M66 240h138" stroke="#7A5230" stroke-width="10"/></g><path d="M600 420v-70q-8-30 20-30 10-34 36-34t30 34q34 0 30 40v60h-12v-50h-60v50h-12v-50" fill="#C98F35"/><path d="M604 340q-22-10-20-54l-22-4q0-16 22-16 18 0 18 24 0 26 18 34z" fill="#C98F35"/>`,
+ camp:`<rect width="800" height="500" fill="#A9DCF5"/>${sun}${hill("#B9C964","#9DB04C")}<path d="M20 410l100-140 100 140z" fill="#E9573F"/><path d="M590 410l90-130 100 130z" fill="#5D9CEC"/><path d="M330 370l70-96 74 96z" fill="#F2C230"/><g fill="#7A3A2A"><path d="M120 310l-24 100h48zM680 316l-22 94h44zM400 306l-16 64h32z"/></g>`,
+ desert:`<rect width="800" height="500" fill="#FBD7A0"/>${sun}${hill("#EDBE6A","#DDA347")}<g transform="translate(300 230)"><rect width="200" height="130" fill="#B2406A"/><path d="M0 0h200v26H0z" fill="#1B4F9C"/><path d="M0 0v130M40 0v130M80 0v130M120 0v130M160 0v130M200 0v130" stroke="#F2C230" stroke-width="7"/></g>`,
+ egypt:`<rect width="800" height="500" fill="#A9DCF5"/>${sun}<path d="M60 400l170-230 170 230z" fill="#F4D58A"/><path d="M230 170l170 230h-90z" fill="#D9A94E"/><path d="M420 400l130-170 130 170z" fill="#F4D58A"/><path d="M550 230l130 170h-70z" fill="#D9A94E"/><path d="M0 380h800v120H0z" fill="#E9C77A"/><path d="M0 440q200-20 400 0t400 0v60H0z" fill="#3F8FC4"/>`,
+ party:`<rect width="800" height="500" fill="#8FC7F0"/>${hill("#8CC869","#6DB04C")}<path d="M0 60q200 90 400 0t400 0" fill="none" stroke="#fff" stroke-width="4"/>${Array.from({length:14},(_,i)=>{const x=30+i*57,y=60+45*Math.abs(Math.sin(x/400*Math.PI));return `<path d="M${x-14} ${y}h28l-14 32z" fill="${["#D9482F","#FFC83D","#3E9B63","#1B4F9C"][i%4]}"/>`}).join("")}`
+};
+// ---------- saved progress, shared with the main Bereshit page ----------
+let st={ok:{},miss:{},fam:{}};
+try{const o=JSON.parse(localStorage.getItem("bereshit-journey")||"{}");st={...o,ok:o.ok||{},miss:o.miss||{},fam:o.fam||{}}}catch(e){}
+const save=()=>{try{localStorage.setItem("bereshit-journey",JSON.stringify(st))}catch(e){}};
+// ---------- sound: one audio element, unlocked by the first tap ----------
+const au=$("au");let sound=true,token=0,timer=0;
+function say(id,text,done){
+  const t=++token;clearTimeout(timer);au.pause();
+  const end=()=>{if(t===token){clearTimeout(timer);token++;done&&done()}};
+  const wait=1400+text.length*58;
+  if(!sound){timer=setTimeout(end,wait);return}
+  au.onended=end;au.onerror=()=>{if(t===token)timer=setTimeout(end,wait)};
+  au.src=(window.AUDIO||{})[id]||`audio/${id}.mp3`;const p=au.play();if(p)p.catch(()=>{if(t===token){clearTimeout(timer);timer=setTimeout(end,wait)}});
+  timer=setTimeout(end,wait+9000); // never get stuck if the sound does not finish
+}
+const hush=()=>{token++;clearTimeout(timer);au.pause()};
+$("snd").onclick=()=>{sound=!sound;$("snd").textContent=sound?"Sound on":"Sound off";$("snd").setAttribute("aria-pressed",sound);if(!sound&&!au.paused){au.pause();clearTimeout(timer);const f=au.onended;timer=setTimeout(()=>f&&f(),1500)}};
+// ---------- stage ----------
+const label=id=>`${H(CAST[id].he)}${CAST[id].en}`;
+function add(id,named=true){
+  let e=$("c-"+id);if(e)return e;
+  e=document.createElement("div");e.className="ch pop";e.id="c-"+id;e.innerHTML=draw(id)+`<div class="nm">${named?label(id):""}</div>`;$("cast").append(e);size();
+  setTimeout(()=>e.classList.remove("pop"),600);return e;
+}
+let small=false; // one row while Liv answers, so the blanks and names fit on a phone
+const size=()=>{const n=$("cast").children.length,m=innerWidth<560&&!small?4:7;$("stage").classList.toggle("sm",small);$("cast").style.setProperty("--n",n<=m?Math.max(n,3):Math.min(m,Math.ceil(n/2)))};
+const talk=id=>{document.querySelectorAll("#cast .ch").forEach(e=>e.classList.toggle("talk",e.id==="c-"+id));$("cast").classList.toggle("dim",!!id)};
+const bub=(who,text)=>{$("bub").innerHTML=who?`<b>${CAST[who].en}</b>${text}`:text};
+const bump=(e,c)=>{if(!e)return;e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),520)};
+const ctl=(...b)=>{$("ctl").innerHTML="";b.forEach(([t,f,c])=>{const x=document.createElement("button");x.className="btn "+(c||"");x.textContent=t;x.onclick=f;$("ctl").append(x)})};
+function party(){const s=$("stage");for(let i=0;i<34;i++){const c=document.createElement("i");c.className="conf";c.style.cssText=`left:${Math.random()*100}%;background:${["#D9482F","#FFC83D","#3E9B63","#1B4F9C","#F28FB0"][i%5]};animation-delay:${Math.random()*.4}s`;s.append(c);setTimeout(()=>c.remove(),2300)}}
+let S=0,P=0,run=0;
+const clear=()=>{$("tags").innerHTML="";$("line").hidden=true;$("help").textContent="";$("ctl").innerHTML=""};
+function open(i){
+  small=false;run++;document.querySelectorAll(".conf").forEach(c=>c.remove());S=i;P=0;const s=SCENES[i];$("home").hidden=true;$("play").hidden=false;$("title").textContent=s.t;$("bg").innerHTML=BG[s.bg];$("cast").innerHTML="";clear();scrollTo(0,0);line();
+}
+function line(){
+  const s=SCENES[S];if(P>=s.lines.length)return s.tags.length?tags():ask(0);
+  const [w,t]=s.lines[P];add(w);talk(w);bub(w,t);
+  $("help").textContent=`${P+1} of ${s.lines.length}`;
+  const next=()=>{P++;line()};
+  ctl(...(P?[["Back",()=>{P--;line()},"w"]]:[]),["Next",next,"c"]);
+  say(`s${S}-${P}`,t,()=>{talk(0);timer=setTimeout(next,500)});
+}
+// Liv's part 1: put the name tags back
+function tags(){
+  const s=SCENES[S],who=shuffle(s.tags);clear();talk(0);
+  s.tags.forEach(id=>{const n=add(id).querySelector(".nm");n.className="nm q";n.textContent="?"});
+  $("tags").innerHTML=shuffle(s.tags).map(id=>`<button data-c="${id}">${label(id)}</button>`).join("");
+  let i=0;
+  const turn=()=>{const id=who[i];talk(id);bub(0,`<b>Who am I?</b>${CAST[id].q}`);$("help").textContent="Tap the right name tag"};
+  bub(0,HOST.tags);say("host-tags",HOST.tags);
+  
+  let ready=false;const my=run;setTimeout(()=>{if(my===run){ready=true;turn()}},2600);
+  $("tags").onclick=e=>{const b=e.target.closest("button");if(!b||!ready||i>=who.length)return;const id=who[i],c=$("c-"+id);
+    if(b.dataset.c===id){b.classList.add("used");const n=c.querySelector(".nm");n.className="nm";n.innerHTML=label(id);bump(c,"yes");i++;
+      if(i<who.length)turn();else{talk(0);bub(0,"You fixed all the name tags!");$("help").textContent="";$("tags").innerHTML="";ctl(["Now fill in the test line",()=>ask(0),"c"])}}
+    else{bump(b,"bad");bump(c,"no");$("help").textContent=`Not ${CAST[b.dataset.c].en}. Try again!`}};
+}
+// Liv's part 2: the exact line from the review sheet, with blanks
+const item=k=>ITEMS.find(i=>i.s===1&&i.n+(i.k||"")===k);
+function blanks(k,voice,who,text,done){
+  small=true;size();
+  const it=item(k),ans=ANSWERS[k];clear();talk(who);bub(who,text);say(voice,text,()=>talk(0));
+  const same=Object.keys(CAST).filter(c=>!ans.includes(c)&&!(k==="כא"&&(c==="bilhah"||c==="zilpah"))&&!(k==="כז"&&c==="adam"));
+  const here=[...new Set(SCENES[S].lines.map(l=>l[0]))].filter(c=>same.includes(c)&&c!==who),girl=ans.every(a=>CAST[a].f);
+  const alike=shuffle(same.filter(c=>c!==who&&(!girl||CAST[c].f)));
+  const opts=shuffle([...ans,...[...new Set([...shuffle(here),...alike])].slice(0,Math.max(3,6-ans.length))]);
+  $("line").hidden=false;$("line").innerHTML=H(it.q)+ans.map(()=>`<span class="slot"></span>`).join("")+`<small>${it.e}</small>`;
+  $("help").textContent=ans.length>1?`Tap ${ans.length} names`:"Tap 1 name";
+  $("tags").innerHTML=opts.map(id=>`<button data-c="${id}">${label(id)}</button>`).join("");
+  let n=0,bad=false;
+  $("tags").onclick=e=>{const b=e.target.closest("button");if(!b||n>=ans.length)return;const id=b.dataset.c;
+    if(ans.includes(id)){const s=$("line").querySelectorAll(".slot")[n++];s.textContent=CAST[id].he;s.classList.add("ok");b.classList.add("used");bump($("c-"+id),"yes");
+      if(n===ans.length){const key="1-"+k;if(bad){st.miss[key]=1;delete st.ok[key]}else{st.ok[key]=1;delete st.miss[key]}save();$("tags").innerHTML="";party();$("help").textContent=it.y||"That's it!";done(!bad)}
+    }else{bad=true;bump(b,"bad");$("help").textContent=`${CAST[id].en} is not in this blank. Try again!`}};
+}
+function ask(j){
+  const s=SCENES[S];if(j>=s.ask.length)return snap();
+  const [k,w,t]=s.ask[j];add(w);blanks(k,`q${S}-${j}`,w,t,()=>ctl([j+1<s.ask.length?"Next question":"Take the family photo",()=>ask(j+1),"c"]));
+}
+function snap(){
+  clear();talk(0);const f=document.createElement("div");f.className="flash";$("stage").append(f);setTimeout(()=>f.remove(),800);
+  st.fam[S]=1;save();bub(0,HOST.snap);say("host-snap",HOST.snap);party();document.querySelectorAll("#cast .ch").forEach(e=>bump(e,"yes"));
+  const last=S===SCENES.length-1;
+  ctl(["See my album",home,"w"],last?["Play the knock knock game",knock,"c"]:["Meet the next family",()=>open(S+1),"c"]);
+}
+// Review game: a random relative knocks and asks an exam line
+function knock(){run++;
+  const all=SCENES.flatMap((s,i)=>s.ask.map((a,j)=>({i,j,a})));
+  const L=shuffle(all).sort((x,y)=>(st.miss["1-"+y.a[0]]||0)-(st.miss["1-"+x.a[0]]||0)).slice(0,10);let n=0,right=0;
+  $("home").hidden=true;$("play").hidden=false;$("title").textContent="Knock knock!";scrollTo(0,0);
+  const go=()=>{
+    clear();if(n>=L.length){$("cast").innerHTML="";SCENES[13].lines.forEach(l=>add(l[0]));talk(0);party();bub(0,`You got ${right} of ${L.length} on the first try!`);ctl(["See my album",home,"w"],["Play again",knock,"c"]);return}
+    const {i,j,a:[k,w,t]}=L[n];S=i;$("bg").innerHTML=BG.house;$("cast").innerHTML=`<div class="door"></div>`;bub(0,`Knock knock! Who's there? (${n+1} of ${L.length})`);hush();
+    timer=setTimeout(()=>{$("cast").innerHTML="";add(w);blanks(k,`q${i}-${j}`,w,t,ok=>{if(ok)right++;n++;ctl([n<L.length?"Next knock":"See my score",go,"c"])})},1100);
+  };go();
+}
+function home(){
+  run++;hush();$("play").hidden=true;$("home").hidden=false;const got=SCENES.filter((_,i)=>st.fam[i]).length,nx=SCENES.findIndex((_,i)=>!st.fam[i]);
+  $("go").textContent=!got?"Start the party":nx<0?"Watch from the start":`Next family: ${SCENES[nx].t}`;
+  $("go").onclick=()=>{const i=nx<0?0:nx;if(got){open(i);return}
+    open(0);hush();$("cast").innerHTML="";bub(0,HOST.start);$("help").textContent="";ctl(["Let's go",line,"c"]);say("host-start",HOST.start,()=>{timer=setTimeout(line,400)})};
+  $("count").textContent=got?`${got} of ${SCENES.length} family photos`:"";
+  $("album").innerHTML=SCENES.map((s,i)=>`<button data-i="${i}"><span class="pic ${st.fam[i]?"got":""}">${st.fam[i]?[...new Set(s.lines.map(l=>l[0]))].slice(0,4).map(draw).join(""):"?"}</span>${s.t}</button>`).join("");
+}
+$("album").onclick=e=>{const b=e.target.closest("button");if(b)open(+b.dataset.i)};
+$("quit").onclick=home;$("knock").onclick=knock;
+$("hc").innerHTML=["noach","adam","chava","rivka","yosef"].map(i=>`<div class="ch">${draw(i)}</div>`).join("");
+home();
+}
+</script>
+</body>
+</html>
