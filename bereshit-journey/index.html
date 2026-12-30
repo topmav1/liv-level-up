@@ -76,6 +76,7 @@ main{max-width:940px;margin:0 auto;padding:18px 16px 60px;display:grid;gap:16px}
 .pick button.full{border-color:var(--good);background:var(--goodbg)}.mini{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px;display:block}.mini i{display:block;height:100%;background:var(--good)}
 .steps{display:flex;gap:5px}.steps i{flex:1;height:8px;border-radius:4px;background:var(--line)}.steps .on{background:var(--sun)}
 .nav{display:flex;gap:10px;flex-wrap:wrap}.nav .grow{flex:1 1 160px}
+.fam{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;background:var(--coral);color:#fff;border-radius:18px;padding:16px 20px;text-decoration:none;font-weight:700}.fam b{font:600 1.5rem var(--d)}.fam span{grid-column:1}.fam i{grid-area:1/2/3/3;background:var(--sun);color:#2B1C00;border-radius:12px;padding:12px 22px;font:600 1.15rem var(--d)}
 .pick small{display:block;color:var(--muted);font-weight:700}
 .score{font:700 3.2rem/1 var(--d);color:var(--blue)}
 label{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px}input{width:22px;height:22px;accent-color:var(--blue)}
@@ -101,6 +102,7 @@ label{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px}i
 <nav class="tabs"><div role="tablist"><button role="tab" id="t-study" aria-selected="true">Study guide</button><button role="tab" id="t-quiz" aria-selected="false">Quiz</button></div></nav>
 
 <main id="study">
+  <a class="fam" id="fam" href="family.html"><b>The Family Reunion</b><span>A talking cartoon! Adam, Noach, Rivka and everyone else introduce their families, and you fix their name tags.</span><i>Play</i></a>
   <div class="pick" id="chips"></div>
   <section class="card" id="sec" hidden></section>
 </main>
@@ -372,7 +374,7 @@ function wrongs(it){ // up to 3 wrong choices that are not also right
 const $=i=>document.getElementById(i), H=s=>s?`<span class="he">${s}</span>`:"";
 const key=it=>it.s+"-"+it.n+(it.k||"");
 let st={ok:{},miss:{}};
-try{const o=JSON.parse(localStorage.getItem("bereshit-journey")||"{}");st={ok:o.ok||{},miss:o.miss||{}}}catch(e){}
+try{const o=JSON.parse(localStorage.getItem("bereshit-journey")||"{}");st={...o,ok:o.ok||{},miss:o.miss||{}}}catch(e){}
 const save=()=>{try{localStorage.setItem("bereshit-journey",JSON.stringify(st))}catch(e){}};
 const of=id=>ITEMS.filter(i=>i.s===id), known=id=>of(id).filter(i=>st.ok[key(i)]).length;
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -403,12 +405,12 @@ function screens(id){
   return out;
 }
 function chips(){
-  $("chips").hidden=false;$("sec").hidden=true;document.querySelector(".hero").hidden=false;
+  $("chips").hidden=$("fam").hidden=false;$("sec").hidden=true;document.querySelector(".hero").hidden=false;
   $("chips").innerHTML=SECTIONS.map(s=>{const k=known(s.id),t=of(s.id).length;return `<button data-s="${s.id}" class="${k===t?"full":""}">${s.id===13?"":s.id+". "}${s.en}<small>${k} of ${t} right</small><span class="mini"><i style="width:${k/t*100}%"></i></span></button>`}).join("");
 }
 function study(id,at=0){
   cur=id;step=at;const s=SECTIONS[id-1],all=screens(id),x=all[at],last=at===all.length-1;
-  $("chips").hidden=true;$("sec").hidden=false;document.querySelector(".hero").hidden=true;
+  $("chips").hidden=$("fam").hidden=true;$("sec").hidden=false;document.querySelector(".hero").hidden=true;
   const list=()=>`<ul class="items ${hidden?"hide":""}" id="items">${x.q.map(i=>`<li><div class="q">${H((id===5?"":i.n+") ")+i.q)}<small>${i.e}${i.d?`<span class="dot" title="Has a dot on the sheet"></span>`:""}</small></div><button class="a" type="button">${H(i.a)}<b>${i.b}</b>${i.y?`<i>${i.y}</i>`:""}</button></li>`).join("")}</ul>`;
   $("sec").innerHTML=`<div class="row"><button class="btn" id="all">All stops</button><span class="note">Screen ${at+1} of ${all.length}</span></div>
   <div class="steps">${all.map((_,i)=>`<i class="${i<=at?"on":""}"></i>`).join("")}</div>
