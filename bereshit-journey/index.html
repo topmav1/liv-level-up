@@ -28,10 +28,6 @@ button{font:inherit;color:inherit;cursor:pointer}
 .tabs button{flex:1;border:0;border-radius:12px;min-height:46px;background:#2A4B80;color:#fff;font-weight:800}
 .tabs button[aria-selected=true]{background:var(--sun);color:#2B1C00}
 main{max-width:940px;margin:0 auto;padding:18px 16px 60px;display:grid;gap:16px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{border:2px solid var(--line);background:var(--paper);border-radius:12px;min-height:44px;padding:4px 12px;font-weight:800;font-size:.95rem}
-.chips button[aria-current=true]{background:var(--blue);border-color:var(--blue);color:#fff}
-.chips small{font-weight:700;opacity:.8;margin-left:4px}
 .card{background:var(--paper);border-radius:18px;padding:18px;display:grid;gap:14px;box-shadow:0 2px 0 var(--line)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;align-items:baseline}
 .head h2{font-size:1.6rem}.head .he{font-size:1.5rem;color:var(--blue)}
@@ -77,6 +73,9 @@ main{max-width:940px;margin:0 auto;padding:18px 16px 60px;display:grid;gap:16px}
 .why{border-radius:12px;padding:12px 14px;font-weight:700}.why.g{background:var(--goodbg);color:#0D5736}.why.n{background:var(--badbg);color:#861B2B}
 .pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
 .pick button{border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:10px 14px;text-align:left;font-weight:800}
+.pick button.full{border-color:var(--good);background:var(--goodbg)}.mini{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px;display:block}.mini i{display:block;height:100%;background:var(--good)}
+.steps{display:flex;gap:5px}.steps i{flex:1;height:8px;border-radius:4px;background:var(--line)}.steps .on{background:var(--sun)}
+.nav{display:flex;gap:10px;flex-wrap:wrap}.nav .grow{flex:1 1 160px}
 .pick small{display:block;color:var(--muted);font-weight:700}
 .score{font:700 3.2rem/1 var(--d);color:var(--blue)}
 label{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px}input{width:22px;height:22px;accent-color:var(--blue)}
@@ -86,7 +85,7 @@ label{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px}i
 <nav style="background:#1d2b4f;padding:8px 14px"><a id="trail-home" href="../index.html" style="display:inline-flex;align-items:center;gap:6px;padding:6px 2px;color:#fff;font:700 15px/1.2 Nunito,system-ui,sans-serif;text-decoration:none"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Liv Level Up</a></nav>
 
 <header class="hero">
-  <div class="t"><h1>Bereshit Journey</h1><p>Everything on your review sheets, from the first day to Yosef in Egypt. Study a section, hide the answers, then quiz yourself.</p></div>
+  <div class="t"><h1>Bereshit Journey</h1><p>Pick a stop. Learn 4 things, do a quick check, move on.</p></div>
   <svg viewBox="0 0 1000 230" preserveAspectRatio="xMidYMax slice" role="img" aria-label="The ark on a mountain under a rainbow, Avraham's tent, Yaakov's ladder and the pyramids of Egypt">
     <circle cx="70" cy="56" r="34" fill="#FFC83D"/>
     <g fill="none" stroke-width="9"><path d="M120 190a130 130 0 0 1 260 0" stroke="#D9482F"/><path d="M129 190a121 121 0 0 1 242 0" stroke="#FFC83D"/><path d="M138 190a112 112 0 0 1 224 0" stroke="#3E9B63"/><path d="M147 190a103 103 0 0 1 206 0" stroke="#1B4F9C"/></g>
@@ -102,8 +101,8 @@ label{display:flex;gap:10px;align-items:center;font-weight:700;min-height:44px}i
 <nav class="tabs"><div role="tablist"><button role="tab" id="t-study" aria-selected="true">Study guide</button><button role="tab" id="t-quiz" aria-selected="false">Quiz</button></div></nav>
 
 <main id="study">
-  <div class="chips" id="chips"></div>
-  <section class="card" id="sec"></section>
+  <div class="pick" id="chips"></div>
+  <section class="card" id="sec" hidden></section>
 </main>
 
 <main id="home" hidden>
@@ -382,46 +381,59 @@ const view=v=>{for(const x of ["study","home","quiz"])$(x).hidden=x!==v;$("t-stu
   const y=document.querySelector(".tabs").offsetTop;if(scrollY>y)scrollTo(0,y)};
 const g=(rows)=>`<div class="gen">${rows.map(([a,b,h])=>`<div class="${h?"hi":""}">${a}${b?`<small>${b}</small>`:""}</div>`).join("")}</div>`;
 const EXTRA={
- 1:`<div class="tree"><h3>The family line, top to bottom</h3>
- ${g([["Adam + Chava","Kayin, Hevel, Shet"],["Noach + Naamah","Shem, Cham, Yefet"],["Terach","Avraham, Nachor, Haran"]])}
- ${g([["Avraham + Sarah","Yitzchak",1],["Avraham + Hagar","Yishmael"],["Nachor's son Betuel","Lavan, Rivka"]])}
- ${g([["Yitzchak + Rivka","Yaakov, Eisav",1],["Eisav","son Elifaz, grandson Amalek"],["Lavan","Rachel, Leah"]])}
- <h3>Yaakov's children by mother</h3>
- ${g([["Leah","Reuven, Shimon, Levi, Yehuda, Yissachar, Zevulun, Dina",1],["Rachel","Yosef, Binyamin",1],["Bilhah (Rachel's maid)","Dan, Naftali"],["Zilpah (Leah's maid)","Gad, Asher"]])}
- ${g([["Levi","Gershon, Kehat, Merari"],["Yehuda + Tamar","Peretz, Zerach"],["Yosef + Osnat","Menashe, Efraim"]])}</div>`,
- 3:`<div class="bars">${[["Yitzchak",180],["Avraham",175],["Yaakov",147],["Sarah",127],["Yosef",110]].map(([n,y])=>`<div>${n}<i style="width:${y/1.8}%">${y}</i></div>`).join("")}</div>`,
- 5:`<div class="days"><div>1<small>light</small></div><div>2<small>sky, water</small></div><div>3<small>land, plants</small></div><div>4<small>sun, moon, stars</small></div><div>5<small>birds, fish</small></div><div>6<small>animals, people</small></div></div>`
+ 1:[["The family line",g([["Adam + Chava","Kayin, Hevel, Shet"],["Noach + Naamah","Shem, Cham, Yefet"],["Terach","Avraham, Nachor, Haran"],["Avraham + Sarah","Yitzchak",1],["Avraham + Hagar","Yishmael"],["Betuel","Lavan, Rivka"],["Yitzchak + Rivka","Yaakov, Eisav",1],["Eisav","son Elifaz, grandson Amalek"],["Lavan","Rachel, Leah"]])],
+  ["Yaakov's family",g([["Leah","Reuven, Shimon, Levi, Yehuda, Yissachar, Zevulun, Dina",1],["Rachel","Yosef, Binyamin",1],["Bilhah, Rachel's maid","Dan, Naftali"],["Zilpah, Leah's maid","Gad, Asher"],["Levi","Gershon, Kehat, Merari"],["Yehuda + Tamar","Peretz, Zerach"],["Yosef + Osnat","Menashe, Efraim"]])]],
+ 3:[["How long they lived",`<div class="bars">${[["Yitzchak",180],["Avraham",175],["Yaakov",147],["Sarah",127],["Yosef",110]].map(([n,y])=>`<div>${n}<i style="width:${y/1.8}%">${y}</i></div>`).join("")}</div>`]],
+ 5:[["The 6 days",`<div class="days"><div>1<small>light</small></div><div>2<small>sky, water</small></div><div>3<small>land, plants</small></div><div>4<small>sun, moon, stars</small></div><div>5<small>birds, fish</small></div><div>6<small>animals, people</small></div></div>`]]
 };
-const li=a=>`<ol class="list">${a.map(x=>`<li><span>${x[1]}</span>${H(x[0])}</li>`).join("")}</ol>`;
-const WRITE=()=>`
- <h3>א. Yaakov's blessing to Menashe and Efraim</h3><p>The short one, which parents say on Friday night:</p><div class="big he">${LISTS.menashe[0]}</div><p>The long one:</p><div class="big he">${LISTS.menashe[1]}</div><p class="note">Learn the one in your notebook first.</p>
- <h3>ב. The bracha on a rainbow</h3><div class="big he">${LISTS.rainbow}</div><p class="note">Some siddurim say נאמן without the ו.</p>
- <h3>ג. Avraham's 10 tests</h3>${li(LISTS.tests)}<p class="note">This is the Rambam's list. Other lists put in the furnace at Ur Kasdim and Hashem telling Avraham about the slavery in Egypt, in place of marrying Hagar, and count sending away Hagar and Yishmael as one test. If your notebook has a different list, learn that one.</p>
- <h3>ד. The 7 mitzvot of Bnei Noach</h3>${li(LISTS.noach)}`;
-function chips(){ $("chips").innerHTML=SECTIONS.map(s=>`<button data-s="${s.id}" aria-current="${s.id===cur}">${s.id===13?"":s.id+". "}${s.en}</button>`).join("") }
-function study(id){
-  cur=id; chips(); const s=SECTIONS[id-1], c=$("sec");
-  const rows=id===6?WRITE():`<div class="row"><button class="btn" id="hide" aria-pressed="${hidden}">${hidden?"Show all answers":"Hide the answers and test me"}</button></div>
-  <ul class="items ${hidden?"hide":""}" id="items">${of(id).map(i=>`<li><div class="q">${H((id===5?"":i.n+") ")+i.q)}<small>${i.e}${i.d?`<span class="dot" title="Has a dot on the sheet"></span>`:""}</small></div><button class="a" type="button">${H(i.a)}<b>${i.b}</b>${i.y?`<i>${i.y}</i>`:""}</button></li>`).join("")}</ul>
-  ${of(id).some(i=>i.d)?`<p class="note"><span class="dot" style="margin:0 6px 0 0"></span>These have a dark dot next to them on your sheet.</p>`:""}`;
-  c.innerHTML=`<div class="head"><h2>${s.en}</h2>${H(s.he)}</div><p class="tip">${s.tip}</p>${EXTRA[id]||""}${rows}
-  <div class="row"><button class="btn c" id="qme">Quiz me on this</button>${id<13?`<button class="btn" id="nx">Next: ${SECTIONS[id].en}</button>`:""}</div>`;
-  if($("hide"))$("hide").onclick=()=>{hidden=!hidden;$("items").classList.toggle("hide",hidden);$("hide").textContent=hidden?"Show all answers":"Hide the answers and test me";$("hide").setAttribute("aria-pressed",hidden);document.querySelectorAll(".a.open").forEach(a=>a.classList.remove("open"))};
-  if($("items"))$("items").onclick=e=>{const a=e.target.closest(".a");if(a)a.classList.toggle("open")};
-  $("qme").onclick=()=>start(shuffle(of(id)));
-  if($("nx"))$("nx").onclick=()=>{study(id+1);$("chips").scrollIntoView()};
+const li=(a,n=1)=>`<ol class="list" style="counter-reset:n ${n-1}">${a.map(x=>`<li><span>${x[1]}</span>${H(x[0])}</li>`).join("")}</ol>`;
+const WRITE=()=>[
+ ["Blessing for Menashe and Efraim",`<p>The short one, which parents say on Friday night:</p><div class="big he">${LISTS.menashe[0]}</div><p>The long one:</p><div class="big he">${LISTS.menashe[1]}</div><p class="note">Learn the one in your notebook first.</p>`,"א"],
+ ["The bracha on a rainbow",`<div class="big he">${LISTS.rainbow}</div><p class="note">Some siddurim say נאמן without the ו.</p>`,"ב"],
+ ["Avraham's tests, 1 to 5",li(LISTS.tests.slice(0,5)),0],
+ ["Avraham's tests, 6 to 10",li(LISTS.tests.slice(5),6)+`<p class="note">This is the Rambam's list. If your notebook has a different list, learn that one.</p>`,"ג"],
+ ["7 mitzvot of Bnei Noach",li(LISTS.noach),"ד"]];
+const SIZE=4;
+let step=0;
+// Screens of one section: pictures first, then the questions 4 at a time
+function screens(id){
+  if(id===6)return WRITE().map(([t,h,n])=>({t,h,q:n?of(6).filter(i=>i.n===n):[]}));
+  const out=(EXTRA[id]||[]).map(([t,h])=>({t,h,q:[]})), all=of(id), parts=Math.ceil(all.length/SIZE);
+  for(let p=0,at=0;p<parts;p++){const c=Math.ceil((all.length-at)/(parts-p));out.push({q:all.slice(at,at+c),items:1});at+=c}
+  return out;
 }
+function chips(){
+  $("chips").hidden=false;$("sec").hidden=true;document.querySelector(".hero").hidden=false;
+  $("chips").innerHTML=SECTIONS.map(s=>{const k=known(s.id),t=of(s.id).length;return `<button data-s="${s.id}" class="${k===t?"full":""}">${s.id===13?"":s.id+". "}${s.en}<small>${k} of ${t} right</small><span class="mini"><i style="width:${k/t*100}%"></i></span></button>`}).join("");
+}
+function study(id,at=0){
+  cur=id;step=at;const s=SECTIONS[id-1],all=screens(id),x=all[at],last=at===all.length-1;
+  $("chips").hidden=true;$("sec").hidden=false;document.querySelector(".hero").hidden=true;
+  const list=()=>`<ul class="items ${hidden?"hide":""}" id="items">${x.q.map(i=>`<li><div class="q">${H((id===5?"":i.n+") ")+i.q)}<small>${i.e}${i.d?`<span class="dot" title="Has a dot on the sheet"></span>`:""}</small></div><button class="a" type="button">${H(i.a)}<b>${i.b}</b>${i.y?`<i>${i.y}</i>`:""}</button></li>`).join("")}</ul>`;
+  $("sec").innerHTML=`<div class="row"><button class="btn" id="all">All stops</button><span class="note">Screen ${at+1} of ${all.length}</span></div>
+  <div class="steps">${all.map((_,i)=>`<i class="${i<=at?"on":""}"></i>`).join("")}</div>
+  <div class="head"><h2>${x.t||s.en}</h2>${H(s.he)}</div>${at===0?`<p class="tip">${s.tip}</p>`:""}
+  ${x.items?list()+`<label><input type="checkbox" id="hide" ${hidden?"checked":""}>Hide the answers</label>`:x.h}
+  <div class="nav">${at?`<button class="btn" id="bk">Back</button>`:""}${x.q.length?`<button class="btn c grow" id="qme">Quick check (${x.q.length})</button>`:""}<button class="btn ${x.q.length?"":"c grow"}" id="nx">${last?"Finish":"Next"}</button></div>`;
+  if($("hide"))$("hide").onchange=e=>{hidden=e.target.checked;$("items").classList.toggle("hide",hidden);document.querySelectorAll(".a.open").forEach(a=>a.classList.remove("open"))};
+  if($("items"))$("items").onclick=e=>{const a=e.target.closest(".a");if(a)a.classList.toggle("open")};
+  $("all").onclick=chips; if($("bk"))$("bk").onclick=()=>study(id,at-1);
+  if($("qme"))$("qme").onclick=()=>start(shuffle(x.q),1);
+  $("nx").onclick=forward; scrollTo(0,0);
+}
+const forward=()=>{view("study");step+1<screens(cur).length?study(cur,step+1):(chips(),scrollTo(0,0))};
 $("chips").onclick=e=>{const b=e.target.closest("button");if(b)study(+b.dataset.s)};
 const missed=()=>ITEMS.filter(i=>st.miss[key(i)]);
 function home(){
   const m=missed().length; $("miss").hidden=!m; $("miss").textContent=`Practice my misses (${m})`;
-  $("pick").innerHTML=SECTIONS.map(s=>`<button data-s="${s.id}">${s.en}<small>${known(s.id)} of ${of(s.id).length} right so far</small></button>`).join(""); view("home");
+  $("pick").innerHTML=SECTIONS.map(s=>`<button data-s="${s.id}">${s.en}<small>${known(s.id)} of ${of(s.id).length} right so far</small></button>`).join(""); document.querySelector(".hero").hidden=true;view("home");
 }
 $("pick").onclick=e=>{const b=e.target.closest("button");if(b)start(shuffle(of(+b.dataset.s)))};
 $("mock").onclick=()=>start(SECTIONS.slice(0,12).flatMap(s=>shuffle(of(s.id)).slice(0,3)));
 $("miss").onclick=()=>start(shuffle(missed()));
 let L=[],n=0,sc=0,bad=[];
-function start(l){L=l;n=0;sc=0;bad=[];$("qc").hidden=false;$("end").hidden=true;view("quiz");ask()}
+let check=0;
+function start(l,c=0){check=c;document.querySelector(".hero").hidden=true;L=l;n=0;sc=0;bad=[];$("qc").hidden=false;$("end").hidden=true;view("quiz");ask()}
 function ask(){
   const it=L[n], s=SECTIONS[it.s-1];
   $("qn").textContent=`Question ${n+1} of ${L.length}`;$("qs").textContent=`${sc} right`;$("qb").style.width=n/L.length*100+"%";
@@ -441,12 +453,15 @@ function pick(b,ok){
   $("qs").textContent=`${sc} right`;$("next").hidden=false;$("next").textContent=n+1<L.length?"Next":"See my score";$("next").focus({preventScroll:true});$("next").scrollIntoView({block:"nearest"});
 }
 $("next").onclick=()=>{if(++n<L.length)ask();else{
-  $("qc").hidden=true;$("end").hidden=false;$("fs").textContent=`${sc} / ${L.length}`;$("redo").hidden=!bad.length;
+  $("qc").hidden=true;$("end").hidden=false;$("fs").textContent=`${sc} / ${L.length}`;$("redo").hidden=!bad.length;$("more").textContent=check?"Keep going":"More quizzes";$("tos").textContent=check?"See those again":"Back to the study guide";
   $("fm").textContent=bad.length?`You have ${bad.length} to practice. Redo them now, while they are fresh.`:"Every one right. Yasher koach!"}};
-$("redo").onclick=()=>start(shuffle(bad));
-$("more").onclick=$("stop").onclick=$("t-quiz").onclick=home;
-$("tos").onclick=$("t-study").onclick=()=>{study(cur);view("study")};
-study(1);
+$("redo").onclick=()=>start(shuffle(bad),check);
+$("more").onclick=()=>check?forward():home();
+$("stop").onclick=()=>{if(check){study(cur,step);view("study")}else home()};
+$("t-quiz").onclick=home;
+$("tos").onclick=()=>{check?study(cur,step):chips();view("study")};
+$("t-study").onclick=()=>{chips();view("study")};
+chips();
 }
 </script>
 </body>
